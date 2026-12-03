@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدائرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#07070d; --gold:#d4af37; --gold2:#f3dc8a; --text:#f4efe0; --muted:#9a9686; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+    font-family:'Tajawal',sans-serif; color:var(--text);
+    background:
+      radial-gradient(circle at 20% 10%, #2a1f5a55, transparent 45%),
+      radial-gradient(circle at 80% 90%, #d4af3722, transparent 40%),
+      var(--bg);
+  }
+  .card{
+    width:100%; max-width:430px; background:linear-gradient(160deg,#16162a,#0d0d18);
+    border:1px solid #d4af3755; border-radius:24px; padding:30px 24px; text-align:center;
+    box-shadow:0 0 60px #d4af3718, inset 0 0 30px #ffffff05; animation:rise .8s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  h1{font-size:28px;font-weight:800;letter-spacing:1px;
+     background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:6px 0 22px;font-size:14px}
+  .door{width:90px;height:130px;margin:0 auto 20px;border:3px solid var(--gold);border-radius:45px 45px 6px 6px;
+        box-shadow:0 0 30px #d4af3766, inset 0 0 25px #d4af3733;display:flex;align-items:center;justify-content:center;font-size:26px}
+  input,textarea{
+    width:100%; background:#1d1d33; border:1px solid #d4af3744; color:var(--text);
+    border-radius:14px; padding:14px; font:inherit; font-size:16px; text-align:center; outline:none; margin-bottom:12px;
+  }
+  textarea{text-align:right;min-height:110px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 12px #d4af3744}
+  button{
+    width:100%; border:0; border-radius:14px; padding:14px; font:inherit; font-weight:800; font-size:17px; cursor:pointer;
+    color:#1a1400; background:linear-gradient(90deg,var(--gold),var(--gold2)); transition:transform .15s, box-shadow .15s;
+  }
+  button.ghost{background:transparent;color:var(--gold);border:1px solid #d4af3788;margin-top:10px}
+  button:active{transform:scale(.97)}
+  button:hover{box-shadow:0 0 22px #d4af3788}
+  .hidden{display:none !important}
+  .msg{font-size:20px;line-height:1.9;margin:10px 0 22px}
+  .name{font-size:14px;color:var(--gold);margin-bottom:6px}
+  .photo-wrap{position:relative;width:100%;border-radius:16px;overflow:hidden;margin:14px 0;border:1px solid #d4af3755;background:#1d1d33;min-height:160px}
+  .photo-wrap img{width:100%;display:block;filter:blur(28px) brightness(.8);transform:scale(1.15);transition:filter 1.6s ease, transform 1.6s ease}
+  .photo-wrap .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;transition:opacity .8s}
+  .photo-wrap .missing{padding:40px 10px;color:var(--muted);font-size:13px}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .small{font-size:13px;color:var(--muted);margin:4px 0 8px;min-height:18px}
+  .final{font-size:26px;font-weight:800;line-height:1.8;margin-bottom:20px;
+         background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- الشاشة 1: كتابة الاسم -->
+  <section id="s-name">
+    <div class="door">✦</div>
+    <h1>THE INNER CIRCLE</h1>
+    <p class="sub">مفاجأة صغيرة للشلة</p>
+    <h2 style="margin-bottom:6px">هل أنت مستعد؟</h2>
+    <p class="sub">اكتب اسمك واكتشف وش مجهز لك…</p>
+    <input id="nameInput" placeholder="اكتب اسمك هنا" autocomplete="off">
+    <button id="goBtn">✨ اكتشف مفاجأتك</button>
+  </section>
+
+  <!-- الشاشة 2: الرسالة -->
+  <section id="s-msg" class="hidden">
+    <div class="name" id="who"></div>
+    <div class="msg" id="msgText"></div>
+
+    <div id="masoudBox" class="hidden">
+      <div class="photo-wrap" id="photoWrap">
+        <img id="photo" alt="">
+        <div class="lock" id="lock">🔒</div>
+      </div>
+      <input id="pass" type="text" placeholder="اكتب كلمة السر" autocomplete="off">
+      <button id="passBtn">افتح الصورة</button>
+      <p class="small" id="passErr"></p>
+    </div>
+
+    <div id="writeBox" class="hidden">
+      <textarea id="writeText" placeholder="اكتب لي شي…"></textarea>
+      <button id="sendBtn">أرسل الرسالة 📩</button>
+    </div>
+
+    <button id="writeToggle" class="ghost">✉️ اكتب لي شي</button>
+    <button id="doneBtn" style="margin-top:10px">تم ✓</button>
+  </section>
+
+  <!-- الشاشة 3: النهاية -->
+  <section id="s-end" class="hidden">
+    <div class="final">انقلع<br>وش تبي بعد؟ 😂</div>
+    <button id="backBtn" class="ghost">↩ رجعني</button>
+  </section>
+
+</div>
+
+<script>
+/* ========= إعدادات: عدّلها أنت ========= */
+const MASOUD_PASSWORD = "جلخ";           // كلمة سر صورة مسعود
+const NTFY_TOPIC = "circle-d7f37724b15506d7e794"; // اسم قناة الإشعارات (سري، لا تشاركه)
+const PHOTO_NAMES = ["masoud.jpg","masoud.jpeg","masoud.png","masoud.webp","masoud.JPG","masoud.PNG"]; // يجرب بالترتيب
+/* ====================================== */
+
+const norm = s => s.trim().toLowerCase()
+  .replace(/[\u064B-\u0652\u0640]/g,'')
+  .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'');
+
+const friends = {
+  "ريان":   { show:"ريان",   msg:"أدري إنك كتبت اسمه من فضولك 😏 بس مالك علاقة فيه. هو لي." },
+  "مسعود":  { show:"مسعود",  msg:"أحبك، رغم فرق العمر بيننا. وصورتك بالقلب محفوظة 🤍", masoud:true },
+  "حذيفه":  { show:"حذيفة",  msg:"أحبك، رغم قلة اهتمامك 😅" },
+  "حمد":    { show:"حمد",    msg:"أحبك مررررة 💛" },
+  "قتيبه":  { show:"قتيبة",  msg:"سحبنا عن بعض مرة، بس أحبك ✨" },
+  "يزن":    { show:"يزن",    msg:"تراه أنا بي 😎 إذا حاب تقول لي شي، اكتبه هنا وبتوصلني:", yazan:true }
+};
+
+const $ = id => document.getElementById(id);
+const show = id => { ['s-name','s-msg','s-end'].forEach(x=>$(x).classList.add('hidden')); $(id).classList.remove('hidden'); };
+let current = null;
+
+/* تحميل صورة مسعود: يجرب أسماء وامتدادات مختلفة */
+function loadPhoto(){
+  const img = $('photo'); let i = 0;
+  img.onerror = () => {
+    i++;
+    if(i < PHOTO_NAMES.length){ img.src = PHOTO_NAMES[i]; }
+    else {
+      img.style.display='none';
+      $('lock').innerHTML = '<div class="missing">🔒<br>الصورة ما انرفعت — حط masoud.jpg مع الملف</div>';
+    }
+  };
+  img.src = PHOTO_NAMES[0];
+}
+
+function openPhoto(){
+  const img = $('photo');
+  img.style.filter = 'none';
+  img.style.transform = 'none';
+  $('lock').style.opacity = '0';
+  $('lock').style.pointerEvents = 'none';
+}
+function closePhoto(){
+  const img = $('photo');
+  img.style.filter = ''; img.style.transform = '';
+  $('lock').style.opacity = ''; $('lock').style.pointerEvents = '';
+  $('pass').value=''; $('passErr').textContent='';
+}
+
+function showMsg(){
+  const f = current;
+  $('who').textContent = f.show;
+  $('msgText').textContent = f.msg;
+  $('masoudBox').classList.toggle('hidden', !f.masoud);
+  $('writeBox').classList.toggle('hidden', !f.yazan);
+  $('writeToggle').classList.toggle('hidden', !!f.yazan);
+  if(f.masoud){ closePhoto(); loadPhoto(); }
+  show('s-msg');
+}
+
+function go(){
+  const key = norm($('nameInput').value);
+  if(!key) return;
+  const f = friends[key];
+  if(!f){
+    $('nameInput').classList.add('shake');
+    setTimeout(()=>$('nameInput').classList.remove('shake'),400);
+    $('nameInput').value=''; $('nameInput').placeholder='ما لك مكان بالشلة 😂';
+    return;
+  }
+  current = f; showMsg();
+}
+$('goBtn').onclick = go;
+$('nameInput').addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+
+function checkPass(){
+  if(norm($('pass').value) === norm(MASOUD_PASSWORD)){
+    openPhoto(); $('passErr').textContent='';
+  } else {
+    $('passErr').textContent='كلمة السر غلط ❌';
+    $('pass').classList.add('shake');
+    setTimeout(()=>$('pass').classList.remove('shake'),400);
+  }
+}
+$('passBtn').onclick = checkPass;
+$('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPass(); });
+
+$('writeToggle').onclick = ()=>{ $('writeBox').classList.remove('hidden'); $('writeToggle').classList.add('hidden'); };
+
+$('sendBtn').onclick = async ()=>{
+  const t = $('writeText').value.trim();
+  if(!t) return;
+  const btn = $('sendBtn'); btn.disabled = true; btn.textContent = 'جاري الإرسال…';
+  const from = current ? current.show : '';
+  try{
+    const r = await fetch('https://ntfy.sh/'+NTFY_TOPIC, {
+      method:'POST',
+      headers:{'Tags':'love_letter'},
+      body: 'من '+from+':\n'+t
+    });
+    if(!r.ok) throw new Error();
+    $('writeText').value=''; btn.textContent='وصلت رسالتك ✓';
+    setTimeout(()=>{ btn.disabled=false; btn.textContent='أرسل الرسالة 📩'; },2500);
+  }catch(e){
+    btn.disabled=false; btn.textContent='ما انرسلت، جرب مرة ثانية';
+  }
+};
+
+$('doneBtn').onclick = ()=> show('s-end');
+$('backBtn').onclick = ()=> showMsg();
+</script>
+</body>
+</html>
