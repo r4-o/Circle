@@ -144,7 +144,7 @@
   .flash.go{animation:flash .8s ease-out}
   @keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 
-  /* ===== لسا موجود؟ ===== */
+  /* ===== لسّا موجود؟ ===== */
   .idle{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;
         background:rgba(var(--bgc),.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
         opacity:0;visibility:hidden;transition:opacity .45s, visibility .45s;text-align:center;padding:20px}
@@ -312,6 +312,7 @@
   .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;flex:none;
     background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(var(--w),.25), 0 4px 14px rgba(0,0,0,.35);cursor:pointer;text-shadow:0 1px 3px #0007;transition:transform .25s}
   .av:hover{transform:scale(1.08)}
+  #meCity{width:100%;padding:12px 14px;margin-bottom:8px;border-radius:14px;background:var(--glass);color:inherit;border:1px solid rgba(var(--w),.18);font:inherit}
   .av.xl{width:96px;height:96px;font-size:38px;box-shadow:0 0 0 4px rgba(var(--sol),.95), 0 0 0 5px rgba(var(--w),.3), 0 10px 30px rgba(0,0,0,.5);cursor:default}
   .av.xl:hover{transform:none}
   .pbanner{height:130px;margin:-30px -24px 0;border-radius:34px 34px 0 0;position:relative;overflow:hidden;
@@ -631,7 +632,7 @@ apply();})();</script>
       <div class="notch"></div>
       <div class="pm-h"><i></i><b>QASI</b><span>＋</span></div>
       <div class="pm-tabs"><span>المتابعون</span><span>الأحدث</span><span class="on">الرائج</span></div>
-      <div class="pm-p"><div class="a" style="--h:42"></div><div><div><b>نورة</b> <small>@noura · 3 س</small></div><p>أحياناً أجمل الأفكار تبدأ من لحظة هدوء بسيطة ☕ وش أصغر هدف لك اليوم؟</p><div class="ac"><span>♡ 128</span><span>💬 24</span><span>↗</span><span>🔖</span></div></div></div>
+      <div class="pm-p"><div class="a" style="--h:42"></div><div><div><b>نورة</b> <small>@noura · 3 س</small></div><p>أحياناً أجمل الأفكار تبدأ من لحظة هدوء بسيطة ☕ شو أصغر هدف إلك اليوم؟</p><div class="ac"><span>♡ 128</span><span>💬 24</span><span>↗</span><span>🔖</span></div></div></div>
       <div class="pm-p"><div class="a" style="--h:200"></div><div><div><b>سلطان</b> <small>@sultan · 12 س</small></div><p>ابدأ بخطوة صغيرة، والباقي يجي لحاله. جرّبها اليوم 🌱</p><div class="ac"><span>♡ 76</span><span>💬 9</span><span>↗</span><span>🔖</span></div></div></div>
       <div class="pm-p"><div class="a" style="--h:310"></div><div><div><b>ريم</b> <small>@reem · 1 يوم</small></div><p>صباح الخير للي صاحي بدري 🌅</p></div></div>
     </div>
@@ -704,7 +705,7 @@ apply();})();</script>
     <div class="msg" id="msgText"></div>
     <div class="fold" id="cmpFold"><div class="in"><div class="pad">
     <div class="composer">
-      <textarea id="postText" placeholder="وش في بالك؟" maxlength="500"></textarea>
+      <textarea id="postText" placeholder="شو في ببالك؟" maxlength="500"></textarea>
       <div id="postPrev" class="prev hidden"></div>
       <div class="tools">
         <button class="ico" id="pPhoto" title="صورة">📷</button>
@@ -802,7 +803,7 @@ apply();})();</script>
       <h3 id="inboxTitle">💌 رسائل وصلتك</h3>
       <div id="inboxList"></div>
     </div>
-    <p class="small" id="noMail">ما وصلتك رسائل للحين</p>
+    <p class="small" id="noMail">ما وصلك رسائل لهلق</p>
 
     <div class="sendbox">
       <input id="toName" placeholder="ابحث باسم أو يوزر الشخص" autocomplete="off" maxlength="30">
@@ -830,8 +831,9 @@ apply();})();</script>
     </div>
     <input type="file" id="avFile" accept="image/*" hidden>
     <input type="file" id="bnFile" accept="image/*" hidden>
+    <select id="meCity"><option value="">📍 المحافظة (اختياري)</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>برّا سوريا</option></select>
     <textarea id="meBio" placeholder="نبذة عنك…" maxlength="150" style="min-height:70px"></textarea>
-    <button id="bioBtn">احفظ النبذة</button>
+    <button id="bioBtn">احفظ</button>
     <p class="small" id="meMsg"></p>
 
     <button id="nameToggle" class="ghost">🪪 غيّر الاسم</button>
@@ -925,7 +927,7 @@ apply();})();</script>
 
   <!-- النهاية -->
   <section id="s-end" class="screen hidden">
-    <div class="final">انقلع<br>وش تبي بعد؟ 😂</div>
+    <div class="final">فلّ<br>شو بدك بعد؟ 😂</div>
     <button id="backBtn" class="ghost">↩ رجعني</button>
   </section>
 
@@ -945,7 +947,7 @@ apply();})();</script>
 
 <div class="cropbg" id="cropBg"><div class="cropbox">
   <h3 id="cropTitle">قص الصورة</h3>
-  <p class="small">اسحب الصورة وكبّرها لتختار الجزء اللي تبيه</p>
+  <p class="small">اسحب الصورة وكبّرها لتختار الجزء يلي بدك ياه</p>
   <div class="cropframe" id="cropFrame"><img id="cropImg" alt="" draggable="false"></div>
   <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
   <div class="rowbtns"><button id="cropOk">تم ✓</button><button class="ghost" id="cropCancel">إلغاء</button></div>
@@ -955,7 +957,7 @@ apply();})();</script>
 <div class="sheetbg" id="sheetBg"><div class="sheet" id="sheet">
   <h3 id="shTitle">بلاغ</h3>
   <div id="shReasons"></div>
-  <button class="ghost" id="shBlock">🚫 احظر هذا الشخص</button>
+  <button class="ghost" id="shBlock">🚫 احظر هاد الشخص</button>
   <button class="ghost" id="shCancel">إلغاء</button>
   <p class="small" id="shMsg"></p>
 </div></div>
@@ -965,7 +967,7 @@ apply();})();</script>
 
 <div class="idle" id="idle" aria-live="polite">
   <div class="stage"><i></i><i></i><i></i><div class="em" id="idleEmoji">👀</div></div>
-  <div class="t">لسا موجود؟</div>
+  <div class="t">لسّا موجود؟</div>
   <div class="s" id="idleSub">اضغط في أي مكان 👆</div>
 </div>
 
@@ -975,7 +977,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getDatabase, ref, get, set, push, update, onValue, query, limitToLast, orderByChild, equalTo, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getStorage, ref as sref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 /* ========= إعدادات: عدّلها أنت ========= */
-const IDLE_SECONDS = 15;                 // بعد كم ثانية بدون تفاعل يطلع "لسا موجود؟"
+const IDLE_SECONDS = 15;                 // بعد كم ثانية بدون تفاعل يطلع "لسّا موجود؟"
 
 // إعدادات Firebase (مو سرية)
 const firebaseConfig = {
@@ -1229,7 +1231,7 @@ function typeText(el, text){
   })();
 }
 
-/* ================= لسا موجود؟ ================= */
+/* ================= لسّا موجود؟ ================= */
 const idle = $('idle');
 const IDLE_SUBS = ['اضغط في أي مكان 👆','الشلة تنتظرك 😂','لا تخليني أطق ملل 🥱','ارجع لا تتركني 🥺'];
 const IDLE_EMOJIS = ['👀','😴','🫣','🤔'];
@@ -1272,7 +1274,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
-const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'الحين'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
+const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
 function offAll(){ [inboxOff, songsOff, postsOff, likesOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = songsOff = postsOff = likesOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
@@ -1290,11 +1292,11 @@ $('loginBtn2').onclick = () => openAuth('in');
 $('authBack').onclick = () => show('s-login');
 const authMsg = e => ({
   'auth/invalid-email':'البريد غير صحيح', 'auth/missing-email':'اكتب بريدك', 'auth/missing-password':'اكتب كلمة المرور',
-  'auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)', 'auth/email-already-in-use':'هذا البريد مسجّل من قبل، سجّل دخول',
+  'auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)', 'auth/email-already-in-use':'هاد الإيميل مسجّل من قبل، سجّل دخول',
   'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة', 'auth/user-not-found':'البريد أو كلمة المرور غير صحيحة', 'auth/wrong-password':'البريد أو كلمة المرور غير صحيحة',
-  'auth/too-many-requests':'محاولات كثيرة، انتظر شوي وجرّب', 'auth/network-request-failed':'تأكد من الإنترنت',
+  'auth/too-many-requests':'محاولات كثيرة، استنى شوي وجرّب', 'auth/network-request-failed':'تأكد من الإنترنت',
   'auth/operation-not-allowed':'الدخول بالبريد غير مفعّل في Firebase بعد', 'auth/popup-blocked':'المتصفح منع النافذة، اسمح بها وجرّب'
-}[e.code] || 'ما تم، جرّب مرة ثانية');
+}[e.code] || 'ما تم، جرّب مرة تانية');
 $('googleBtn').onclick = async () => {
   $('authErr').textContent = ''; $('authErr').classList.remove('ok');
   try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
@@ -1321,13 +1323,13 @@ $('forgotBtn').onclick = async () => {
 function showVerify(user){ $('vMail').textContent = user.email || ''; $('vMsg').textContent = ''; show('s-verify'); }
 $('vCheck').onclick = async () => {
   const u = auth.currentUser, m = $('vMsg'); if(!u) return; m.classList.remove('ok');
-  try{ await u.reload(); if(u.emailVerified){ await u.getIdToken(true); route(u); } else m.textContent = 'لسا ما تفعّل، افتح الرابط في بريدك'; }
+  try{ await u.reload(); if(u.emailVerified){ await u.getIdToken(true); route(u); } else m.textContent = 'لسّا ما تفعّل، افتح الرابط في بريدك'; }
   catch(e){ m.textContent = authMsg(e); }
 };
 $('vResend').onclick = async () => {
   const u = auth.currentUser, m = $('vMsg'); if(!u) return;
   try{ await sendEmailVerification(u); m.textContent = 'أرسلنا الرابط من جديد ✓'; m.classList.add('ok'); }
-  catch(e){ m.textContent = e.code === 'auth/too-many-requests' ? 'انتظر شوي قبل الإرسال مرة ثانية' : authMsg(e); m.classList.remove('ok'); }
+  catch(e){ m.textContent = e.code === 'auth/too-many-requests' ? 'استنى شوي قبل الإرسال مرة تانية' : authMsg(e); m.classList.remove('ok'); }
 };
 ['regOut','banOut','outBtn','vOut'].forEach(id => $(id).onclick = () => signOut(auth));
 onAuthStateChanged(auth, user => { if(!user){ me = null; isAdmin = false; welcomed = false; offAll(); show('s-login'); } else route(user); });
@@ -1367,7 +1369,7 @@ $('regBtn').onclick = async ()=>{
   const btn = $('regBtn'); btn.disabled = true; err.textContent = '';
   try{
     try{ await set(R('usernames/' + h), me.uid); }
-    catch(e){ err.textContent = 'هذا اليوزر محجوز، جرّب غيره'; return; }
+    catch(e){ err.textContent = 'هاد اليوزر محجوز، جرّب غيره'; return; }
     await set(R('users/' + me.uid), { name, username:h, t:Date.now() });
     await set(R('directory/' + me.uid), { name, username:h });
     if(regAvData){ try{ await set(R('profiles/' + me.uid), { avatar: regAvData, t: Date.now() }); }catch(_){} regAvData = null; }
@@ -1684,14 +1686,14 @@ function openCrop(file, cfg){
       g.drawImage(im, iw / 2 + (-cfg.fw / 2 - ox) / sc, ih / 2 + (-cfg.fh / 2 - oy) / sc, cfg.fw / sc, cfg.fh / sc, 0, 0, cfg.W, cfg.H);
       close();
       for(const q of [.85, .72, .6, .48, .36]){ const d = c.toDataURL('image/jpeg', q); if(d.length <= cfg.limit){ resolve(d); return; } }
-      reject(new Error('الصورة كبيرة، جرّب صورة ثانية'));
+      reject(new Error('الصورة كبيرة، جرّب صورة تانية'));
     };
     $('cropBg').classList.add('show');
   });
 }
 async function cropData(f, kind){
   const cfg = kind === 'avatar' ? { fw:260, fh:260, W:256, H:256, limit:58000, round:true, title:'قص الصورة الشخصية' } : { fw:320, fh:107, W:900, H:300, limit:250000, round:false, title:'قص البانر' };
-  if(isGif(f)){ if(f.size > 15e6) throw new Error('الـ GIF كبير مرة (فوق 15MB)'); cfg.gif = 1; if(kind === 'avatar'){ cfg.gw = 200; cfg.gh = 200; cfg.glimit = 150000; } else { cfg.gw = 600; cfg.gh = 200; cfg.glimit = 600000; } }
+  if(isGif(f)){ if(f.size > 15e6) throw new Error('الـ GIF كبير كتير (فوق 15MB)'); cfg.gif = 1; if(kind === 'avatar'){ cfg.gw = 200; cfg.gh = 200; cfg.glimit = 150000; } else { cfg.gw = 600; cfg.gh = 200; cfg.glimit = 600000; } }
   return openCrop(f, cfg);
 }
 
@@ -1845,14 +1847,14 @@ function renderPosts(){
   if(rescoreNow){ trendScore = {}; Object.entries(postsData).forEach(([id, p]) => { if(p){ const l = likesData[id] ? Object.keys(likesData[id]).length : 0, h = (Date.now() - (p.t || 0)) / 36e5; trendScore[id] = (l + 1) / Math.pow(h + 2, 1.3); } }); rescoreNow = false; }
   all.sort(homeMode === 'trend' ? (a, b) => (trendScore[b[0]] || 0) - (trendScore[a[0]] || 0) : (a, b) => (b[1].t || 0) - (a[1].t || 0));
   const em = $('postEmpty'); em.classList.toggle('hidden', all.length > 0);
-  em.textContent = activeTag ? 'ما فيه منشورات بهذا الهاشتاق' : homeMode === 'fol' ? 'تابع أشخاص عشان تشوف منشوراتهم هنا 👥' : 'ما فيه منشورات للحين، كن أول واحد ✍️';
+  em.textContent = activeTag ? 'ما في منشورات بهاد الهاشتاق' : homeMode === 'fol' ? 'تابع ناس منشان تشوف منشوراتهم هنا 👥' : 'ما في منشورات لهلق، كن أول واحد ✍️';
   sync($('postList'), postNodes, all, postEl, updPost);
 }
 function renderProfPosts(){
   const src = profMode === 'saved' ? savedPosts : profPosts;
   const all = Object.entries(src).filter(([id, p]) => p).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 30);
   if(profMode === 'posts') $('stP').textContent = Object.keys(profPosts).length;
-  $('pCount').textContent = all.length ? '' : (profMode === 'saved' ? 'ما حفظت شي للحين' : 'ما نشر شي للحين');
+  $('pCount').textContent = all.length ? '' : (profMode === 'saved' ? 'ما حفظت شي لهلق' : 'ما نشر شي لهلق');
   sync($('pPosts'), profNodes, all, postEl, updPost);
 }
 function openHome(first){
@@ -1929,7 +1931,7 @@ async function openProfile(uid){
   const [d, p] = await Promise.all([get(R('directory/' + uid)).then(s => s.val() || {}).catch(() => ({})), getProf(uid)]);
   if(profUid !== uid) return;
   const name = d.name || '—';
-  $('pName').textContent = name; $('pUser').textContent = d.username ? '@' + d.username : ''; $('pPill').textContent = d.username ? '@' + d.username : '';
+  $('pName').textContent = name; $('pUser').textContent = (d.username ? '@' + d.username : '') + (p.city ? ' · 📍 ' + p.city : ''); $('pPill').textContent = d.username ? '@' + d.username : '';
   $('pBio').textContent = p.bio || ''; $('pBio').classList.toggle('hidden', !p.bio);
   $('pAvBox').append(avatarEl(uid, name, 'xl'));
   $('pMsg').onclick = () => { openMsgs(); picked = { uid, name, username: d.username }; $('toName').value = name; $('picked').textContent = 'إلى: ' + name + ' (@' + d.username + ')'; };
@@ -1982,7 +1984,7 @@ function renderClips(){
   stopClips();
   const feed = $('clipFeed'); feed.textContent = '';
   const all = Object.entries(clipsData).filter(([id, x]) => x && hasTag(x) && !blockSet[x.uid]).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 30);
-  if(!all.length){ feed.className = 'empty'; feed.appendChild(mk('p', 'small', activeTag ? 'ما فيه مقاطع بهذا الهاشتاق' : 'ما فيه مقاطع للحين، كن أول واحد 🎬')); return; }
+  if(!all.length){ feed.className = 'empty'; feed.appendChild(mk('p', 'small', activeTag ? 'ما في مقاطع بهاد الهاشتاق' : 'ما في مقاطع لهلق، كن أول واحد 🎬')); return; }
   feed.className = '';
   clipObs = new IntersectionObserver(entries => entries.forEach(en => {
     const el = en.target, cur = el.querySelector('iframe, video');
@@ -2052,17 +2054,17 @@ $('chgBtn').onclick = async ()=>{
   if(!isAdmin && !HANDLE.test(me.username)){ m.textContent = 'يوزرك خاص، يتغير من المالك فقط'; return; }
   if(!isAdmin && me.unameAt && me.unameAt + MONTH > Date.now()){ m.textContent = 'تقدر تغيّره بعد ' + new Date(me.unameAt + MONTH).toLocaleDateString('ar'); return; }
   if(!okH(h)){ m.textContent = 'اليوزر: 3 أحرف إنجليزية أو أكثر'; return; }
-  if(h === me.username){ m.textContent = 'هذا يوزرك الحالي'; return; }
+  if(h === me.username){ m.textContent = 'هاد يوزرك الحالي'; return; }
   const btn = $('chgBtn'); btn.disabled = true; m.textContent = '';
   try{
     let at = {n:0,t:0}; try{ const v = (await get(R('attempts/' + me.uid))).val(); if(v && typeof v === 'object') at = v; }catch(e){}
     if(at.t && Date.now() - at.t > MONTH) at = {n:0,t:0};
-    if(!isAdmin && at.n >= 5){ m.textContent = 'خلصت محاولاتك، جرّب مرة ثانية بعد ' + new Date(at.t + MONTH).toLocaleDateString('ar'); return; }
+    if(!isAdmin && at.n >= 5){ m.textContent = 'خلصت محاولاتك، جرّب مرة تانية بعد ' + new Date(at.t + MONTH).toLocaleDateString('ar'); return; }
     try{ await set(R('usernames/' + h), me.uid); }
     catch(e){
       const n = at.n + 1, t0 = at.t || Date.now();
       try{ await set(R('attempts/' + me.uid), { n, t:t0 }); }catch(_){}
-      m.textContent = n >= 5 ? 'هذا اليوزر محجوز، وخلصت محاولاتك. جرّب بعد ' + new Date(t0 + MONTH).toLocaleDateString('ar') : 'هذا اليوزر محجوز، باقي لك ' + (5 - n) + ' محاولات';
+      m.textContent = n >= 5 ? 'هاد اليوزر محجوز، وخلصت محاولاتك. جرّب بعد ' + new Date(t0 + MONTH).toLocaleDateString('ar') : 'هاد اليوزر محجوز، باقي لك ' + (5 - n) + ' محاولات';
       return;
     }
     await update(R('users/' + me.uid), { username:h, unameAt:serverTimestamp() });
@@ -2083,7 +2085,7 @@ $('nameToggle').onclick = ()=>{
 $('nameBtn').onclick = async ()=>{
   const n = $('chgName').value.trim().slice(0,30), m = $('nameMsg'), btn = $('nameBtn');
   if(!n){ m.textContent = 'اكتب الاسم'; return; }
-  if(n === me.name){ m.textContent = 'هذا اسمك الحالي'; return; }
+  if(n === me.name){ m.textContent = 'هاد اسمك الحالي'; return; }
   btn.disabled = true; m.textContent = '';
   try{
     await update(R('users/' + me.uid), { name:n });
@@ -2126,7 +2128,7 @@ function openMe(){
   $('spBox').classList.toggle('hidden', !isAdmin); $('spMsg').textContent = '';
   const box = $('meAvBox'); box.textContent = ''; box.append(avatarEl(me.uid, me.name, 'xl'));
   paintBanner($('meBanner'), me.uid);
-  getProf(me.uid).then(p => { $('meBio').value = p.bio || ''; });
+  getProf(me.uid).then(p => { $('meBio').value = p.bio || ''; $('meCity').value = p.city || ''; });
 }
 function openSettings(){
   show('s-settings'); paintTheme();
@@ -2163,9 +2165,11 @@ $('bioBtn').onclick = async () => {
   const bio = $('meBio').value.trim().slice(0, 150), m = $('meMsg'), btn = $('bioBtn'); m.classList.remove('ok');
   btn.disabled = true;
   try{
-    await update(R('profiles/' + me.uid), { bio: bio || null, t: Date.now() });
-    const old = await getProf(me.uid); const nw = { ...old }; if(bio) nw.bio = bio; else delete nw.bio; profCache[me.uid] = Promise.resolve(nw);
-    m.textContent = 'انحفظت النبذة ✓'; m.classList.add('ok'); burstAt(btn, 30);
+    const city = $('meCity').value, oldP = await getProf(me.uid), upd = { bio: bio || null, t: Date.now() };
+    if(city !== (oldP.city || '')) upd.city = city || null;
+    await update(R('profiles/' + me.uid), upd);
+    const old = oldP; const nw = { ...old }; if(bio) nw.bio = bio; else delete nw.bio; if(city) nw.city = city; else delete nw.city; profCache[me.uid] = Promise.resolve(nw);
+    m.textContent = 'انحفظ ✓'; m.classList.add('ok'); burstAt(btn, 30);
   }catch(e){ m.textContent = 'ما انحفظت: ' + (e.code || e.message); }
   finally{ btn.disabled = false; }
 };
@@ -2194,7 +2198,7 @@ $('toSendBtn').onclick = async ()=>{
   try{
     await push(R('mail/' + picked.uid), { from:me.name, fromUser:me.username, uid:me.uid, text, t:Date.now() });
     $('toText').value = ''; st.textContent = 'وصلت رسالتك لـ ' + picked.name + ' ✓'; st.classList.add('ok'); ok = true;
-  }catch(e){ st.textContent = 'ما انرسلت، جرّب مرة ثانية'; }
+  }catch(e){ st.textContent = 'ما انرسلت، جرّب مرة تانية'; }
   btn.disabled = false; btn.textContent = 'أرسل 💌';
   if(ok){ burstAt(btn, 70); startHearts(3); }
 };
@@ -2211,7 +2215,7 @@ function askReport(c){
   $('shTitle').textContent = 'بلاغ عن ' + (c.name || 'محتوى');
   const box = $('shReasons'); box.textContent = '';
   REASONS.forEach(r => { const b = mk('button', 'ghost', r); b.onclick = () => sendReport(r); box.append(b); });
-  const sb = $('shBlock'); sb.disabled = !!blockSet[c.target]; sb.textContent = blockSet[c.target] ? '✓ محظور' : '🚫 احظر هذا الشخص';
+  const sb = $('shBlock'); sb.disabled = !!blockSet[c.target]; sb.textContent = blockSet[c.target] ? '✓ محظور' : '🚫 احظر هاد الشخص';
   $('sheetBg').classList.add('show');
 }
 async function sendReport(reason){
@@ -2221,7 +2225,7 @@ async function sendReport(reason){
     if(!name || !user){ const d = (await get(R('directory/' + c.target))).val() || {}; name = name || d.name || '—'; user = user || d.username || '—'; }
     await set(R('reports/' + me.uid + '_' + c.kind + '_' + c.cid), { by:me.uid, byUser:me.username, target:c.target, targetUser:user, targetName:name, text:String(c.text || '').slice(0, 300), kind:c.kind, cid:String(c.cid), reason, t:Date.now() });
     m.textContent = 'وصل البلاغ، شكراً ✓'; if(c.after) c.after(); setTimeout(closeSheet, 900);
-  }catch(e){ m.textContent = /permission/i.test(e.code || e.message || '') ? 'بلّغت عن هذا من قبل' : 'ما انرسل البلاغ، جرّب مرة ثانية'; }
+  }catch(e){ m.textContent = /permission/i.test(e.code || e.message || '') ? 'بلّغت عن هاد من قبل' : 'ما انرسل البلاغ، جرّب مرة تانية'; }
 }
 $('shBlock').onclick = async () => {
   const c = repCtx; if(!c) return;
@@ -2235,7 +2239,7 @@ async function renderBlocked(){
   const l = $('blkList'); if(!l || !me) return;
   const ids = Object.keys(blockSet);
   $('blkCount').textContent = ids.length ? '(' + ids.length + ')' : '';
-  if(!ids.length){ l.textContent = ''; l.append(mk('p', 'small', 'ما حظرت أحد')); return; }
+  if(!ids.length){ l.textContent = ''; l.append(mk('p', 'small', 'ما حظرت حدا')); return; }
   const ds = await Promise.all(ids.map(id => get(R('directory/' + id)).then(x => x.val() || {}).catch(() => ({}))));
   l.textContent = '';
   ids.forEach((id, i) => {
@@ -2279,7 +2283,7 @@ $('delBtn').onclick = async () => {
         await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pw));
       } else await reauthenticateWithPopup(user, new GoogleAuthProvider());
     }
-    catch(e){ m.textContent = 'لازم تأكد حسابك عشان تنحذف'; btn.disabled = false; return; }
+    catch(e){ m.textContent = 'لازم تأكد حسابك منشان تنحذف'; btn.disabled = false; return; }
     m.textContent = 'أحذف بياناتك…';
     await wipeMe();
     await deleteUser(user);
@@ -2306,7 +2310,7 @@ async function openAdmin(){
       g.items.push([id, r]); g.by.add(r.by); g.t = Math.max(g.t, r.t || 0);
     });
     const gs = Object.values(groups).sort((a, b) => b.by.size - a.by.size || b.t - a.t);
-    if(!gs.length) msg.textContent = 'ما فيه بلاغات ✓';
+    if(!gs.length) msg.textContent = 'ما في بلاغات ✓';
     gs.forEach(g => {
       const box = mk('div', 'rep');
       box.append(mk('div', 'body', (g.by.size >= 3 ? '⚠️ ' : '') + g.name + ' @' + g.user + ' — ' + g.by.size + ' مبلِّغ · ' + g.items.length + ' بلاغ'));
@@ -2341,7 +2345,7 @@ $('spBtn').onclick = async ()=>{
   const m = $('spMsg'); if(!dir) await loadDir();
   const old = $('spOld').value.trim().replace(/^@/,'').toLowerCase(), nu = $('spNew').value.trim().replace(/^@/,'').toLowerCase();
   const d = dir.find(x => x.username.toLowerCase() === old);
-  if(!d){ m.textContent = 'ما لقيت شخص بهذا اليوزر'; return; }
+  if(!d){ m.textContent = 'ما لقيت شخص بهاد اليوزر'; return; }
   if(!nu || nu.length > 40 || /[\s.$#\[\]\/]/.test(nu)){ m.textContent = 'اليوزر الجديد غير صالح (بدون مسافات أو . $ # [ ] /)'; return; }
   try{
     await set(R('usernames/' + nu), d.uid);
@@ -2368,7 +2372,7 @@ function openSongs(){
 function renderSongs(){
   const list = $('songList'); list.textContent = '';
   const all = Object.entries(songsData).filter(([id, x]) => x && hasTag(x) && !blockSet[x.uid]).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 30);
-  if(!all.length){ list.appendChild(mk('p', 'small', activeTag ? 'ما فيه أغاني بهذا الهاشتاق' : 'ما فيه أغاني للحين، كن أول واحد 🎵')); return; }
+  if(!all.length){ list.appendChild(mk('p', 'small', activeTag ? 'ما في أغاني بهاد الهاشتاق' : 'ما في أغاني لهلق، كن أول واحد 🎵')); return; }
   all.forEach(([id, x], i) => {
     const isFile = x.kind === 'file' && FB.test(x.url || '');
     if(!isFile && !(OKREF[x.kind] && OKREF[x.kind].test(x.ref || ''))) return;
@@ -2479,7 +2483,7 @@ function paintChat(){
   const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
   l.textContent = '';
   const es = Object.entries(chatData).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
-  if(!es.length) l.append(mk('p', 'small', 'ما فيه رسائل للحين، ابدأ أنت 👋'));
+  if(!es.length) l.append(mk('p', 'small', 'ما في رسائل لهلق، ابدأ إنت 👋'));
   es.forEach(([k, c]) => {
     const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : ''));
     const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid);
