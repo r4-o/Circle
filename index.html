@@ -313,6 +313,12 @@
     background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(var(--w),.25), 0 4px 14px rgba(0,0,0,.35);cursor:pointer;text-shadow:0 1px 3px #0007;transition:transform .25s}
   .av:hover{transform:scale(1.08)}
   .av.lg{width:52px;height:52px;font-size:21px}
+  .hbtns{display:inline-flex;align-items:center}
+  #hdBell{position:relative}
+  .bdot{position:absolute;top:4px;inset-inline-end:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff4d6d;color:#fff;font:700 11px/17px system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px rgba(var(--sol),.95)}
+  .nrow .cs .ctxt{display:block;opacity:.85;margin-top:2px}
+  .crow.nrow.unread{background:rgba(var(--ac),.08)}
+  #nClear{margin-top:12px}
   .langbtn{width:auto !important;padding:6px 14px !important;font-size:13px !important;margin:0 0 6px auto !important;display:block}
   #setLang b{margin-inline-start:6px;color:var(--gold)}
   .ctylist{max-height:46vh;overflow:auto;display:block;margin:8px 0;text-align:start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -727,7 +733,7 @@ apply();})();</script>
 
   <!-- الرئيسية -->
   <section id="s-home" class="screen hidden">
-    <div class="hdr"><div id="hdAv" class="hdav" aria-label="القائمة"></div><h1 class="hlogo">QASI</h1><button class="hbtn" id="hdPlus" aria-label="منشور جديد"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></div>
+    <div class="hdr"><div id="hdAv" class="hdav" aria-label="القائمة"></div><h1 class="hlogo">QASI</h1><span class="hbtns"><button class="hbtn" id="hdBell" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="bdot hidden" id="bellN"></i></button><button class="hbtn" id="hdPlus" aria-label="منشور جديد"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></span></div>
     <div class="name" id="who"></div>
     <div class="msg" id="msgText"></div>
     <div class="fold" id="cmpFold"><div class="in"><div class="pad">
@@ -823,6 +829,12 @@ apply();})();</script>
   </section>
 
   <!-- الرسائل الخاصة -->
+  <section id="s-notif" class="screen hidden">
+    <div class="topbar"><button class="back" id="nfBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>الإشعارات</h2><span class="sp" style="flex:0 0 42px"></span></div>
+    <div id="nList" class="convlist"></div>
+    <button class="ghost hidden" id="nClear">امسح الكل</button>
+  </section>
+
   <section id="s-msg" class="screen hidden">
     <div class="topbar"><span class="sp" style="flex:0 0 42px"></span><h2>الرسائل</h2><button class="back" id="msgNew" aria-label="رسالة جديدة"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
     <input id="msgQ" class="msgq" placeholder="🔍 ابحث عن شخص أو محادثة…" autocomplete="off" maxlength="30">
@@ -885,6 +897,7 @@ apply();})();</script>
     <div class="topbar"><button class="back" id="setBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>الإعدادات</h2><span class="sp"></span></div>
     <div class="setgrp">
       <div class="themerow"><span class="ic">🌓</span><b>المظهر</b><span class="seg2" id="themeSeg"><button data-th="auto">تلقائي</button><button data-th="dark">داكن</button><button data-th="light">فاتح</button></span></div>
+      <button class="ghost setrow" id="setPush"><span class="ic">🔔</span>إشعارات الجهاز · <b id="pushNow"></b></button>
       <button class="ghost setrow" id="setLang"><span class="ic">🌐</span>اللغة · <b id="langNow"></b></button>
       <button class="ghost setrow" id="setEdit"><span class="ic">✏️</span>تعديل الملف الشخصي</button>
       <button class="ghost setrow" id="setClips"><span class="ic">🎬</span>المقاطع</button>
@@ -1334,7 +1347,18 @@ apply();})();</script>
 جازان|Jazan|Jazán|Jizan|吉赞|जाज़ान|Jazan|Джазан
 نجران|Najran|Najrán|Najran|奈季兰|नजरान|Najran|Наджран
 الباحة|Al-Baha|Al Bahah|Al-Baha|巴哈|अल-बाहा|Al-Baha|Эль-Баха
-الجوف|Al-Jawf|Al Jawf|Al-Jawf|焦夫|अल-जौफ़|Al-Jawf|Эль-Джауф`;
+الجوف|Al-Jawf|Al Jawf|Al-Jawf|焦夫|अल-जौफ़|Al-Jawf|Эль-Джауф
+الإشعارات|Notifications|Notificaciones|Notifications|通知|सूचनाएँ|Notificações|Уведомления
+أعجبه منشورك ❤️|liked your post ❤️|le gustó tu publicación ❤️|a aimé ta publication ❤️|赞了你的帖子 ❤️|ने आपकी पोस्ट पसंद की ❤️|curtiu sua publicação ❤️|оценил(а) вашу публикацию ❤️
+علّق على منشورك|commented on your post|comentó tu publicación|a commenté ta publication|评论了你的帖子|ने आपकी पोस्ट पर टिप्पणी की|comentou sua publicação|прокомментировал(а) вашу публикацию
+بدأ بمتابعتك|started following you|empezó a seguirte|a commencé à te suivre|开始关注你|ने आपको फ़ॉलो किया|começou a seguir você|подписался(ась) на вас
+ما في إشعارات لهلق|No notifications yet|Aún no hay notificaciones|Pas encore de notifications|还没有通知|अभी कोई सूचना नहीं|Ainda sem notificações|Уведомлений пока нет
+امسح الكل|Clear all|Borrar todo|Tout effacer|全部清除|सब साफ़ करें|Limpar tudo|Очистить всё
+إشعارات الجهاز · |Device notifications · |Notificaciones del dispositivo · |Notifications de l'appareil · |设备通知 · |डिवाइस सूचनाएँ · |Notificações do dispositivo · |Уведомления устройства · 
+مفعّلة|On|Activadas|Activées|已开启|चालू|Ativadas|Включены
+مطفأة|Off|Desactivadas|Désactivées|已关闭|बंद|Desativadas|Выключены
+المتصفح ما يدعم الإشعارات|This browser doesn't support notifications|Este navegador no admite notificaciones|Ce navigateur ne prend pas en charge les notifications|此浏览器不支持通知|यह ब्राउज़र सूचनाएँ सपोर्ट नहीं करता|Este navegador não suporta notificações|Этот браузер не поддерживает уведомления
+ما انسمح بالإشعارات من المتصفح|Notifications weren't allowed in the browser|No se permitieron las notificaciones en el navegador|Les notifications n'ont pas été autorisées dans le navigateur|浏览器未允许通知|ब्राउज़र में सूचनाओं की अनुमति नहीं मिली|As notificações não foram permitidas no navegador|Уведомления не разрешены в браузере`;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
   RAW.split('\n').forEach(function(line){
@@ -1463,9 +1487,9 @@ const norm = s => s.trim().toLowerCase()
 const WELCOME_MSG = "أهلاً فيكم 🤍";
 
 const $ = id => document.getElementById(id);
-const SCREENS = ['s-login','s-auth','s-verify','s-register','s-banned','s-home','s-clips','s-songs','s-msg','s-edit','s-settings','s-profile','s-admin','s-search','s-chat','s-thread','s-end'];
-const TABBED = { 's-home':'s-home', 's-clips':'s-clips', 's-songs':'s-clips', 's-msg':'s-msg', 's-chat':'s-msg', 's-search':'s-search', 's-profile':'s-none' };
-const ORDER = ['s-login','s-auth','s-verify','s-register','s-home','s-search','s-clips','s-songs','s-chat','s-msg','s-thread','s-profile','s-edit','s-settings','s-admin'];
+const SCREENS = ['s-login','s-auth','s-verify','s-register','s-banned','s-home','s-clips','s-songs','s-msg','s-edit','s-settings','s-profile','s-admin','s-search','s-chat','s-thread','s-notif','s-end'];
+const TABBED = { 's-home':'s-home', 's-clips':'s-clips', 's-songs':'s-clips', 's-msg':'s-msg', 's-chat':'s-msg', 's-notif':'s-home', 's-search':'s-search', 's-profile':'s-none' };
+const ORDER = ['s-login','s-auth','s-verify','s-register','s-home','s-search','s-notif','s-clips','s-songs','s-chat','s-msg','s-thread','s-profile','s-edit','s-settings','s-admin'];
 let curScreen = null, swTok = 0;
 
 /* الكبسولة اللي تنزلق تحت التبويب المختار */
@@ -1741,7 +1765,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ [inboxOff, sentOff, songsOff, postsOff, likesOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = songsOff = postsOff = likesOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ [inboxOff, sentOff, notifOff, songsOff, postsOff, likesOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = notifOff = songsOff = postsOff = likesOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; notifData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -2273,7 +2297,7 @@ function postEl(id, p, i){
   const lb = mk('button', 'act'); lb.innerHTML = ICO.heart; lb.setAttribute('aria-label', 'إعجاب');
   lb.onclick = async e => {
     const liked = !!(likesData[id] && likesData[id][me.uid]);
-    try{ await set(R('likes/' + id + '/' + me.uid), liked ? null : true); if(!liked){ burst(e.clientX, e.clientY, 18); lb.classList.add('pop'); setTimeout(() => lb.classList.remove('pop'), 520); } }catch(_){}
+    try{ await set(R('likes/' + id + '/' + me.uid), liked ? null : true); if(!liked){ notify(p.uid, 'l', { pid:id, key:'l_' + id + '_' + me.uid }); burst(e.clientX, e.clientY, 18); lb.classList.add('pop'); setTimeout(() => lb.classList.remove('pop'), 520); } }catch(_){}
   };
   const cb = mk('button', 'act'); cb.innerHTML = ICO.cmt; cb.setAttribute('aria-label', 'تعليقات');
   const sh = mk('button', 'act'); sh.innerHTML = ICO.send; sh.setAttribute('aria-label', 'مشاركة'); sh.onclick = () => sharePost(p);
@@ -2331,7 +2355,7 @@ function openHome(first){
   if(!followOff) followOff = onValue(R('follows/' + me.uid), snap => { followSet = snap.val() || {}; if(homeMode === 'fol') renderPosts(); }, () => {});
   if(!saveOff) saveOff = onValue(R('saves/' + me.uid), snap => { saveSet = snap.val() || {}; renderPosts(); renderProfPosts(); if(profMode === 'saved' && curScreen === 's-profile') loadSaved(); }, () => {});
   if(!blocksOff) blocksOff = onValue(R('blocks/' + me.uid), snap => { blockSet = snap.val() || {}; renderPosts(); renderProfPosts(); renderClips(); renderSongs(); renderBlocked(); }, () => {});
-  subMail();
+  subMail(); subNotifs();
   if(!likesOff) likesOff = onValue(R('likes'), snap => { likesData = snap.val() || {}; if(!likesReady){ likesReady = true; rescoreNow = true; } renderPosts(); renderProfPosts(); }, () => {});
   renderPosts();
 }
@@ -2410,6 +2434,7 @@ async function openProfile(uid){
     try{
       await set(R('follows/' + me.uid + '/' + uid), on ? true : null);
       await set(R('followers/' + uid + '/' + me.uid), on ? true : null);
+      if(on) notify(uid, 'f', { key:'f_' + me.uid });
     }catch(e){ $('pFol').textContent = 'ما تم: ' + (e.code || e.message); pf.disabled = false; paintF(); return; }
     pf.disabled = false; paintF(); folCount(uid);
   };
@@ -2659,6 +2684,65 @@ async function loadDir(){
   if(!$('s-msg').classList.contains('hidden')) renderConvs();
 }
 function openMsgs(){ show('s-msg'); $('msgQ').value = ''; peerNow = null; subMail(); renderConvs(); refreshMsgs(); loadDir(); }
+
+/* ---------- الإشعارات ---------- */
+let notifData = {}, notifOff = null, notifReady = false;
+const seenKey = () => 'qasi-nseen-' + me.uid;
+const seenAt = () => { try{ return +localStorage.getItem(seenKey()) || 0; }catch(_){ return 0; } };
+const NVERB = { l:'أعجبه منشورك ❤️', c:'علّق على منشورك', f:'بدأ بمتابعتك' };
+function notify(to, k, x){
+  if(!to || to === me.uid) return; x = x || {};
+  const body = { k, from:me.uid, name:me.name, user:me.username, t:Date.now() };
+  if(x.pid) body.pid = x.pid; if(x.txt) body.txt = x.txt;
+  (x.key ? set(R('notifs/' + to + '/' + x.key), body) : push(R('notifs/' + to), body)).catch(() => {});
+}
+function unreadN(){ const sa = seenAt(); return Object.values(notifData).filter(v => v && !blockSet[v.from] && (v.t || 0) > sa).length; }
+function paintBell(){ const n = unreadN(), b = $('bellN'); b.textContent = n > 9 ? '9+' : n; b.classList.toggle('hidden', !n); }
+function pushOn(){ try{ return localStorage.getItem('qasi-push') === '1' && 'Notification' in window && Notification.permission === 'granted'; }catch(_){ return false; } }
+function devNotify(v){
+  if(!pushOn() || !document.hidden || blockSet[v.from]) return;
+  const body = (v.name || '') + ' ' + Q.t(NVERB[v.k] || ''), opt = { body, icon:'icon-192.png', tag:'qasi-' + (v.t || '') };
+  try{ navigator.serviceWorker.ready.then(r => r.showNotification('QASI', opt)).catch(() => { new Notification('QASI', opt); }); }catch(_){ try{ new Notification('QASI', opt); }catch(e){} }
+}
+function subNotifs(){
+  if(notifOff) return;
+  notifOff = onValue(R('notifs/' + me.uid), snap => {
+    const d = snap.val() || {}, fresh = notifReady ? Object.entries(d).filter(([k, v]) => v && !notifData[k]) : [];
+    notifData = d; fresh.forEach(([k, v]) => devNotify(v)); notifReady = true; paintBell();
+    if(!$('s-notif').classList.contains('hidden')) renderNotifs(seenAt());
+  }, () => {});
+}
+function renderNotifs(sa){
+  const box = $('nList'); box.textContent = '';
+  const es = Object.values(notifData).filter(v => v && !blockSet[v.from]).sort((a, b) => (b.t || 0) - (a.t || 0));
+  $('nClear').classList.toggle('hidden', !es.length);
+  if(!es.length){ box.append(mk('p', 'small', 'ما في إشعارات لهلق')); return; }
+  es.forEach(v => {
+    const name = v.name || ('@' + v.user), sub = mk('div', 'cs', NVERB[v.k] || '');
+    if(v.txt){ const t = mk('span', 'ctxt', '«' + v.txt + '»'); t.setAttribute('data-noi18n', ''); sub.append(t); }
+    const r = convRow(avatarEl(v.from, name, 'lg'), name, '', ago(v.t), (v.t || 0) > sa, () => openProfile(v.from));
+    r.classList.add('nrow'); r.querySelector('.cs').replaceWith(sub); box.append(r);
+  });
+}
+function openNotif(){
+  show('s-notif'); subNotifs();
+  const sa = seenAt(); renderNotifs(sa);
+  const mx = Math.max(0, ...Object.values(notifData).map(v => (v && v.t) || 0));
+  try{ if(mx > sa) localStorage.setItem(seenKey(), String(mx)); }catch(_){}
+  paintBell();
+}
+$('hdBell').onclick = () => openNotif();
+$('nfBack').onclick = () => openHome(false);
+$('nClear').onclick = () => { set(R('notifs/' + me.uid), null).catch(() => {}); notifData = {}; renderNotifs(Date.now()); paintBell(); };
+function paintPush(){ $('pushNow').textContent = pushOn() ? 'مفعّلة' : 'مطفأة'; }
+$('setPush').onclick = async () => {
+  if(!('Notification' in window)){ toast('المتصفح ما يدعم الإشعارات'); return; }
+  if(pushOn()){ try{ localStorage.setItem('qasi-push', '0'); }catch(_){} paintPush(); return; }
+  let perm = Notification.permission; if(perm !== 'granted') perm = await Notification.requestPermission();
+  if(perm === 'granted'){ try{ localStorage.setItem('qasi-push', '1'); }catch(_){} } else toast('ما انسمح بالإشعارات من المتصفح');
+  paintPush();
+};
+document.addEventListener('qlang', paintPush); paintPush();
 
 /* ---------- الدولة واللغة ---------- */
 let meCountry = '';
@@ -3018,7 +3102,7 @@ function cmtUI(box, id, p){
   };
   const go = async () => {
     const t = inp.value.trim().slice(0, 200); if(!t) return; send.disabled = true;
-    try{ await push(R('comments/' + id), { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }); inp.value = ''; }catch(e){}
+    try{ await push(R('comments/' + id), { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }); notify(p.uid, 'c', { pid:id, txt:t.slice(0, 60) }); inp.value = ''; }catch(e){}
     send.disabled = false;
   };
   send.onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
@@ -3086,7 +3170,7 @@ $('homeSeg').onclick = e => {
 };
 
 /* ---------- التنقل ---------- */
-const GO = { 's-home': () => openHome(false), 's-clips': openClips, 's-songs': openSongs, 's-msg': openMsgs, 's-me': () => openProfile(me.uid), 's-edit': openMe, 's-settings': openSettings, 's-chat': openChat, 's-search': openSearch, 's-thread': openMsgs };
+const GO = { 's-home': () => openHome(false), 's-clips': openClips, 's-songs': openSongs, 's-msg': openMsgs, 's-me': () => openProfile(me.uid), 's-edit': openMe, 's-settings': openSettings, 's-chat': openChat, 's-search': openSearch, 's-thread': openMsgs, 's-notif': () => openNotif() };
 $('tabs').onclick = e => {
   const b = e.target.closest('button'); if(!b || !GO[b.dataset.t]) return;
   b.classList.add('tap'); setTimeout(() => b.classList.remove('tap'), 450); GO[b.dataset.t]();
