@@ -89,7 +89,7 @@
     border-radius:14px; padding:14px; font:inherit; font-size:16px; text-align:center; outline:none; margin-bottom:12px;
     transition:border-color .25s, box-shadow .25s, transform .25s, background .25s;
   }
-  textarea{text-align:right;min-height:100px;resize:vertical}
+  textarea{text-align:start;min-height:100px;resize:vertical}
   input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 20px rgba(var(--ac),.4);transform:translateY(-2px);background:var(--s2)}
   ::placeholder{color:var(--ph)}
 
@@ -125,9 +125,9 @@
          -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite,wobble 2.5s ease-in-out infinite}
   @keyframes wobble{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}
 
-  .inbox{margin:6px 0 18px;text-align:right}
+  .inbox{margin:6px 0 18px;text-align:start}
   .inbox h3{font-size:16px;color:var(--gold);margin-bottom:10px;text-align:center}
-  .letter{background:var(--s1);border:1px solid rgba(var(--ac),.2);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:right;
+  .letter{background:var(--s1);border:1px solid rgba(var(--ac),.2);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:start;
           animation:letterIn .7s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--ld,0s);transition:transform .25s, border-color .25s, box-shadow .25s}
   .letter:hover{transform:translateY(-3px) rotate(-.4deg);border-color:rgba(var(--ac),.6);box-shadow:0 8px 24px rgba(var(--ac),.13)}
   @keyframes letterIn{from{opacity:0;transform:translateX(40px) rotate(3deg) scale(.9)}to{opacity:1;transform:none}}
@@ -166,11 +166,11 @@
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
     .idle .stage i{display:none}
   }
-  #sugg{margin:-6px 0 8px;text-align:right}
+  #sugg{margin:-6px 0 8px;text-align:start}
   .sug{padding:9px 14px;border:1px solid rgba(var(--ac),.2);border-radius:12px;margin-bottom:6px;background:var(--s1);cursor:pointer;transition:border-color .2s,transform .2s}
   .sug:hover{border-color:var(--gold);transform:translateX(-3px)}
-  .sug small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right;margin-top:1px}
-  .rep{background:var(--s1);border:1px solid rgba(var(--ac),.2);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:right}
+  .sug small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:start;margin-top:1px}
+  .rep{background:var(--s1);border:1px solid rgba(var(--ac),.2);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:start}
   .rep .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .rep .row button{width:auto;padding:6px 12px;font-size:13px;margin:0}
   .rep input{width:80px;margin:0;padding:6px;font-size:13px}
@@ -202,7 +202,7 @@
   }
 
   /* ===== المنشورات (تويتر) ===== */
-  .composer{text-align:right;margin-bottom:14px}
+  .composer{text-align:start;margin-bottom:14px}
   .composer textarea{min-height:76px;margin-bottom:6px}
   .composer .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .composer .bar button{width:auto;padding:9px 22px;font-size:15px}
@@ -226,7 +226,7 @@
              font-size:12px;color:#fff;text-shadow:0 1px 5px #000;z-index:2;pointer-events:none}
   .clip .cap button{width:auto;margin:0;padding:3px 10px;font-size:12px;pointer-events:auto;background:#000a;color:var(--gold2);border:1px solid rgba(var(--ac),.53)}
   .clip .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;text-shadow:0 2px 12px #000;opacity:.8}
-  .addrow{display:flex;gap:8px;text-align:right}
+  .addrow{display:flex;gap:8px;text-align:start}
   .addrow input{margin:0;flex:1;font-size:14px;padding:11px}
   .addrow button{width:auto;padding:11px 16px;font-size:15px}
 
@@ -313,19 +313,27 @@
     background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(var(--w),.25), 0 4px 14px rgba(0,0,0,.35);cursor:pointer;text-shadow:0 1px 3px #0007;transition:transform .25s}
   .av:hover{transform:scale(1.08)}
   .av.lg{width:52px;height:52px;font-size:21px}
+  .langbtn{width:auto !important;padding:6px 14px !important;font-size:13px !important;margin:0 0 6px auto !important;display:block}
+  #setLang b{margin-inline-start:6px;color:var(--gold)}
+  .ctylist{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:4px;margin:8px 0;text-align:start}
+  .ctylist button{margin:0;text-align:start;padding:10px 14px;justify-content:flex-start}
+  #ctyQ{margin:8px 0 0}
+  #meCtyBtn{margin-bottom:8px;text-align:start}
+  html.ltr .back svg,html.ltr .cbtn svg{transform:scaleX(-1)}
+  html.ltr body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif}
   .av.globe{background:linear-gradient(135deg,var(--gold),#7be0a6) !important;font-size:26px;text-shadow:none}
   .msgq{margin:0 0 12px;border-radius:16px}
   .convlist{display:flex;flex-direction:column}
   .crow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-radius:16px;cursor:pointer;transition:background .2s}
   .crow:active{background:rgba(var(--w),.07)}
-  .crow .cinfo{flex:1;min-width:0;text-align:right}
+  .crow .cinfo{flex:1;min-width:0;text-align:start}
   .crow .cn{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .crow .cs{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
   .crow.unread .cn,.crow.unread .cs{color:var(--text);font-weight:800}
   .crow .cmeta{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted);min-width:38px}
   .crow .cmeta i{width:10px;height:10px;border-radius:50%;display:block}
   .crow .cmeta i.udot{background:var(--gold);box-shadow:0 0 10px rgba(var(--ac),.7)}
-  .csec{font-size:13px;color:var(--muted);text-align:right;margin:12px 4px 4px;font-weight:700}
+  .csec{font-size:13px;color:var(--muted);text-align:start;margin:12px 4px 4px;font-weight:700}
   .thlist{max-height:calc(100vh - 290px);min-height:240px}
   .tabs button.dot{position:relative}
   .tabs button.dot::before{content:'';position:absolute;top:8px;inset-inline-end:14px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px rgba(var(--sol),.9)}
@@ -345,7 +353,7 @@
   .phead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
   .pmeta{display:flex;flex-direction:column;cursor:pointer;line-height:1.35;flex:1;min-width:0}
   .pmeta b{color:var(--gold2);font-size:15px}
-  .pmeta small{color:var(--muted);font-size:12px;direction:ltr;text-align:right}
+  .pmeta small{color:var(--muted);font-size:12px;direction:ltr;text-align:start}
   .phead time{color:var(--muted);font-size:12px}
   .ptitle{font-size:17px;font-weight:800;margin:2px 0 4px;color:var(--text)}
   .pmedia{border-radius:16px;overflow:hidden;margin:8px 0;background:rgba(var(--w),.06);min-height:120px}
@@ -357,7 +365,7 @@
   .tg{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(var(--ac2),.12);border:1px solid rgba(var(--ac2),.32);color:var(--gold2);cursor:pointer;transition:background .2s, transform .2s}
   .tg:hover{background:rgba(var(--ac2),.26);transform:translateY(-1px)}
   .tg.on{background:rgba(var(--ac2),.3)}
-  .tagbar{margin:6px 0 10px;text-align:right}
+  .tagbar{margin:6px 0 10px;text-align:start}
   .lnk{cursor:pointer;text-decoration:underline dotted rgba(var(--w),.4);text-underline-offset:3px}
   .letter .from .lnk{color:var(--gold)}
 
@@ -369,7 +377,7 @@
     background:var(--glass);color:var(--text);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(var(--w),.18)}
   .prev{position:relative;margin:0 0 8px;border-radius:16px;overflow:hidden;border:1px solid var(--edge);animation:imgIn .5s both}
   .prev img{width:100%;max-height:220px;object-fit:cover;display:block}
-  .vchip{padding:14px;font-size:14px;text-align:right}
+  .vchip{padding:14px;font-size:14px;text-align:start}
   .prev .x{position:absolute;top:8px;left:8px;width:30px;height:30px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;box-shadow:none}
   .prog{height:6px;border-radius:99px;background:rgba(var(--w),.12);overflow:hidden;margin:8px 0}
   .prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .25s}
@@ -380,7 +388,7 @@
   /* المقاطع */
   #clipFeed.empty{height:auto;background:none;border:0}
   .clip .cap{display:block;position:absolute;top:0;right:0;left:0;padding:10px 12px 30px;background:linear-gradient(#000c,transparent);
-    color:#fff;text-shadow:0 1px 5px #000;z-index:2;pointer-events:none;text-align:right;font-size:13px}
+    color:#fff;text-shadow:0 1px 5px #000;z-index:2;pointer-events:none;text-align:start;font-size:13px}
   .clip .crow{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
   .clip .ctitle{font-size:15px;font-weight:800;margin-top:4px}
   .clip .cdesc{font-size:12.5px;opacity:.9;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -400,7 +408,7 @@
   /* ---- بلاغات وحظر ---- */
   .sheetbg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease}
   .sheetbg.show{opacity:1;pointer-events:auto}
-  .sheet{width:100%;max-width:460px;max-height:85vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:rgba(var(--sol),.82);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(var(--w),.18);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);text-align:right}
+  .sheet{width:100%;max-width:460px;max-height:85vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:rgba(var(--sol),.82);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(var(--w),.18);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);text-align:start}
   .sheetbg.show .sheet{transform:none}
   .sheet h3{margin:0 0 10px;color:var(--gold2)}
   .sheet button{margin-top:8px}
@@ -417,7 +425,7 @@
   .seg button{flex:1;margin:0;padding:8px 10px;font-size:14px;background:rgba(var(--w),.08);color:var(--text2);border:1px solid rgba(var(--w),.14);box-shadow:none}
   .seg button.on{background:rgba(var(--ac),.13);color:var(--gold2);border-color:rgba(var(--ac),.53)}
   .seg button.ico{flex:0 0 46px}
-  .cmts{margin-top:10px;border-top:1px solid rgba(var(--w),.12);padding-top:8px;text-align:right}
+  .cmts{margin-top:10px;border-top:1px solid rgba(var(--w),.12);padding-top:8px;text-align:start}
   .cmts.hidden{display:none}
   .citem{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;padding:4px 0;font-size:14px}
   .citem b{color:var(--gold2);cursor:pointer}
@@ -426,7 +434,7 @@
   .cform input{margin:0;flex:1}
   .cform button{width:48px;margin:0;padding:0}
   .chatlist{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px 2px;margin:8px 0}
-  .cmsg{max-width:82%;padding:8px 12px;border-radius:16px;background:rgba(var(--w),.09);border:1px solid rgba(var(--w),.12);align-self:flex-start;text-align:right;word-break:break-word}
+  .cmsg{max-width:82%;padding:8px 12px;border-radius:16px;background:rgba(var(--w),.09);border:1px solid rgba(var(--w),.12);align-self:flex-start;text-align:start;word-break:break-word}
   .cmsg.mine{align-self:flex-end;background:rgba(var(--ac),.13);border-color:rgba(var(--ac),.4)}
   .cmsg .who{font-size:12px;color:var(--gold2);cursor:pointer;margin-bottom:2px}
   .cmsg .cb{display:flex;gap:8px;align-items:center;margin-top:3px;font-size:11px;opacity:.7}
@@ -441,7 +449,7 @@
   .seg button.ico{flex:0 0 50px;font-size:17px}
   #s-profile .pbanner{height:170px}
   #s-profile .pavwrap{justify-content:flex-start;margin-top:-52px;padding-inline-start:4px}
-  #s-profile .st-title,#s-profile .sub,#s-profile .bio{text-align:right}
+  #s-profile .st-title,#s-profile .sub,#s-profile .bio{text-align:start}
   .stats{display:flex;gap:22px;margin:10px 0 12px;flex-wrap:wrap}
   .stats div{display:flex;gap:6px;align-items:baseline;font-size:14px;color:var(--muted)}
   .stats b{color:var(--text);font-size:19px}
@@ -478,7 +486,7 @@
   .wl-logo{font-size:46px;font-weight:900;letter-spacing:2px;margin:2px 0 2px;background:linear-gradient(180deg,var(--logo1),var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(var(--ac),.33))}
   .wl-tag{font-size:19px;line-height:1.5;margin:0 0 18px;font-weight:700}
   .phone{position:relative;margin:0 auto;width:80%;height:350px;border:5px solid rgba(255,255,255,.5);border-bottom:0;border-radius:42px 42px 0 0;background:linear-gradient(#10101c,#0b0b15);overflow:hidden;
-    box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 0 1px rgba(var(--w),.08);text-align:right;
+    box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 0 1px rgba(var(--w),.08);text-align:start;
     -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 98%);mask-image:linear-gradient(to bottom,#000 55%,transparent 98%)}
   .phone .notch{width:34%;height:15px;border-radius:99px;background:#000;margin:8px auto 8px}
   .pm-h{display:flex;align-items:center;justify-content:space-between;padding:0 12px}
@@ -504,10 +512,10 @@
   .lnkbtn{background:none !important;box-shadow:none !important;border:0 !important;color:var(--text);font-weight:500;margin-top:16px;font-size:15px;opacity:.85}
   #s-auth input{padding:17px 18px}
   #authBtn,#regNext,#regBtn{border-radius:99px;padding:16px;background:linear-gradient(180deg,var(--pb1),var(--pb2));color:var(--pbt)}
-  .regpage{display:flex;flex-direction:column;min-height:min(66vh,540px);text-align:right}
-  .regpage .st-title{text-align:right;font-size:26px;margin:4px 0 8px}
-  .regpage .sub{text-align:right}
-  .regpage .small{text-align:right}
+  .regpage{display:flex;flex-direction:column;min-height:min(66vh,540px);text-align:start}
+  .regpage .st-title{text-align:start;font-size:26px;margin:4px 0 8px}
+  .regpage .sub{text-align:start}
+  .regpage .small{text-align:start}
   .regpage .btm{margin-top:auto}
   .cnt2{display:block;font-size:12px;color:var(--muted);text-align:left;margin:4px 6px 8px;direction:ltr}
   .regav{position:relative;width:112px;height:112px;margin:10px auto 18px}
@@ -526,7 +534,7 @@
   #who,#msgText{display:none}
   #homeSeg{margin-top:6px}
   .seg button{font-weight:700}
-  .post{background:none !important;border:0 !important;border-bottom:1px solid rgba(var(--w),.12) !important;border-radius:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:14px 0 6px;margin:0;text-align:right}
+  .post{background:none !important;border:0 !important;border-bottom:1px solid rgba(var(--w),.12) !important;border-radius:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:14px 0 6px;margin:0;text-align:start}
   .prow{display:flex;gap:10px;align-items:flex-start}
   .pcol{flex:1;min-width:0}
   .post .phead{margin:0 0 2px;gap:4px}
@@ -572,7 +580,7 @@
 
   /* الإعدادات */
   .setgrp{display:flex;flex-direction:column;gap:9px;margin:6px 0}
-  .setrow{display:flex !important;align-items:center;gap:14px;text-align:right;justify-content:flex-start;width:100%;padding:15px 16px;border-radius:18px;margin:0 !important;font-size:16px;font-weight:600;color:var(--text) !important;text-decoration:none}
+  .setrow{display:flex !important;align-items:center;gap:14px;text-align:start;justify-content:flex-start;width:100%;padding:15px 16px;border-radius:18px;margin:0 !important;font-size:16px;font-weight:600;color:var(--text) !important;text-decoration:none}
   .setrow .ic{font-size:20px;width:26px;text-align:center;flex:none}
   .setrow.danger{color:#ff8a8a !important}
   a.setrow{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(var(--w),.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -611,7 +619,7 @@
   html.light .letter,html.light .sug,html.light .rep{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 16px rgba(0,0,0,.05)}
   html.light .post .acts button.act.liked{color:#e0365e}
   /* مبدّل المظهر في الإعدادات */
-  .themerow{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);text-align:right;flex-wrap:wrap}
+  .themerow{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);text-align:start;flex-wrap:wrap}
   .themerow .ic{font-size:20px;width:26px;text-align:center}
   .themerow b{font-size:16px;font-weight:600;flex:1;min-width:70px}
   .seg2{display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(var(--w),.08)}
@@ -642,6 +650,7 @@ apply();})();</script>
 
   <!-- الترحيب -->
   <section id="s-login" class="screen">
+    <button class="ghost langbtn" id="loginLang" type="button" aria-label="Language">🌐 <span id="loginLangName"></span></button>
     <div class="wl-logo">QASI</div>
     <div class="lib">ذكرى التحرير · ٨ كانون الأول</div>
     <h2 class="wl-tag">كل ما يحدث الآن، في مكان واحد</h2>
@@ -841,7 +850,8 @@ apply();})();</script>
     </div>
     <input type="file" id="avFile" accept="image/*" hidden>
     <input type="file" id="bnFile" accept="image/*" hidden>
-    <select id="meCity"><option value="">📍 المحافظة (اختياري)</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>برّا سوريا</option></select>
+    <button class="ghost" id="meCtyBtn" type="button">🌍 الدولة (اختياري)</button>
+    <select id="meCity" class="hidden"><option value="">📍 المحافظة (اختياري)</option><option value="دمشق">دمشق</option><option value="ريف دمشق">ريف دمشق</option><option value="حلب">حلب</option><option value="حمص">حمص</option><option value="حماة">حماة</option><option value="اللاذقية">اللاذقية</option><option value="طرطوس">طرطوس</option><option value="إدلب">إدلب</option><option value="دير الزور">دير الزور</option><option value="الرقة">الرقة</option><option value="الحسكة">الحسكة</option><option value="درعا">درعا</option><option value="السويداء">السويداء</option><option value="القنيطرة">القنيطرة</option><option value="برّا سوريا">برّا سوريا</option></select>
     <textarea id="meBio" placeholder="نبذة عنك…" maxlength="150" style="min-height:70px"></textarea>
     <button id="bioBtn">احفظ</button>
     <p class="small" id="meMsg"></p>
@@ -874,6 +884,7 @@ apply();})();</script>
     <div class="topbar"><button class="back" id="setBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>الإعدادات</h2><span class="sp"></span></div>
     <div class="setgrp">
       <div class="themerow"><span class="ic">🌓</span><b>المظهر</b><span class="seg2" id="themeSeg"><button data-th="auto">تلقائي</button><button data-th="dark">داكن</button><button data-th="light">فاتح</button></span></div>
+      <button class="ghost setrow" id="setLang"><span class="ic">🌐</span>اللغة · <b id="langNow"></b></button>
       <button class="ghost setrow" id="setEdit"><span class="ic">✏️</span>تعديل الملف الشخصي</button>
       <button class="ghost setrow" id="setClips"><span class="ic">🎬</span>المقاطع</button>
       <button class="ghost setrow" id="setSongs"><span class="ic">🎵</span>الأغاني</button>
@@ -945,6 +956,12 @@ apply();})();</script>
 </div>
 
 <!-- شريط الأيقونات -->
+<div class="cropbg" id="ctyBg"><div class="cropbox">
+  <h3>اختر دولتك</h3>
+  <input id="ctyQ" placeholder="ابحث عن دولة…" autocomplete="off" maxlength="30">
+  <div id="ctyList" class="ctylist"></div>
+  <div class="rowbtns"><button class="ghost" id="ctyClear">بدون دولة</button><button class="ghost" id="ctyCancel">إلغاء</button></div>
+</div></div>
 <nav id="tabs" class="tabs hidden">
   <i class="pill"></i>
   <button data-t="s-home" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
@@ -980,6 +997,415 @@ apply();})();</script>
   <div class="t">لسّا موجود؟</div>
   <div class="s" id="idleSub">اضغط في أي مكان 👆</div>
 </div>
+
+<script id="i18n">
+(function(){
+  var LANGS = { ar:'العربية', en:'English', es:'Español', fr:'Français', zh:'中文', hi:'हिन्दी', pt:'Português', ru:'Русский' };
+  var LOC = { ar:'ar', en:'en', es:'es', fr:'fr', zh:'zh-CN', hi:'hi', pt:'pt-BR', ru:'ru' };
+  var ORDER = ['ar','en','es','fr','zh','hi','pt','ru'];
+  var RAW = `#هاشتاقات|#hashtags|#hashtags|#hashtags|#话题标签|#हैशटैग|#hashtags|#хештеги
+#هاشتاقات مفصولة بمسافة|#hashtags separated by spaces|#hashtags separados por espacios|#hashtags séparés par des espaces|#话题标签，用空格分隔|#हैशटैग, स्पेस से अलग करें|#hashtags separadas por espaço|#хештеги через пробел
+أحرف إنجليزية صغيرة وأرقام فقط (بدون شرطة سفلية)|Lowercase English letters and numbers only|Solo letras inglesas minúsculas y números|Lettres anglaises minuscules et chiffres uniquement|仅限小写英文字母和数字|केवल अंग्रेज़ी छोटे अक्षर और अंक|Apenas letras inglesas minúsculas e números|Только строчные английские буквы и цифры
+أحياناً أجمل الأفكار تبدأ من لحظة هدوء بسيطة ☕ شو أصغر هدف إلك اليوم؟|Sometimes the best ideas start from a quiet moment ☕ What's your smallest goal today?|A veces las mejores ideas nacen de un momento de calma ☕ ¿Cuál es tu meta más pequeña hoy?|Parfois les meilleures idées naissent d'un moment de calme ☕ Quel est ton plus petit objectif aujourd'hui ?|有时最好的想法来自片刻的宁静 ☕ 你今天最小的目标是什么？|कभी-कभी सबसे अच्छे विचार शांत पलों से शुरू होते हैं ☕ आज आपका सबसे छोटा लक्ष्य क्या है?|Às vezes as melhores ideias nascem de um momento de calma ☕ Qual é a sua menor meta hoje?|Иногда лучшие идеи рождаются в тишине ☕ Какая у тебя сегодня самая маленькая цель?
+ابدأ بخطوة صغيرة، والباقي يجي لحاله. جرّبها اليوم 🌱|Start with a small step and the rest will follow. Try it today 🌱|Empieza con un paso pequeño y lo demás vendrá solo. Pruébalo hoy 🌱|Commence par un petit pas, le reste suivra. Essaie aujourd'hui 🌱|从小步开始，其余的自然会来。今天就试试 🌱|छोटे कदम से शुरू करें, बाकी अपने आप होगा। आज ही आज़माएँ 🌱|Comece com um passo pequeno e o resto vem sozinho. Tente hoje 🌱|Начни с маленького шага, остальное придёт само. Попробуй сегодня 🌱
+أرسلنا رابط التفعيل إلى|We sent a verification link to|Enviamos un enlace de verificación a|Nous avons envoyé un lien de vérification à|我们已向以下邮箱发送验证链接|हमने सत्यापन लिंक भेजा है:|Enviamos um link de verificação para|Мы отправили ссылку для подтверждения на
+أضف|Add|Añadir|Ajouter|添加|जोड़ें|Adicionar|Добавить
+أغاني|Songs|Canciones|Chansons|歌曲|गाने|Músicas|Песни
+أو|or|o|ou|或|या|ou|или
+إدلب|Idlib|Idlib|Idleb|伊德利卜|इदलिब|Idlib|Идлиб
+إذا فتحت الرابط من داخل تطبيق (إنستغرام، سناب…) افتحه في Safari أو Chrome.|If you opened the link inside an app (Instagram, Snapchat…), open it in Safari or Chrome.|Si abriste el enlace dentro de una app (Instagram, Snapchat…), ábrelo en Safari o Chrome.|Si tu as ouvert le lien dans une appli (Instagram, Snapchat…), ouvre-le dans Safari ou Chrome.|如果你是在应用内（Instagram、Snapchat…）打开的链接，请改用 Safari 或 Chrome 打开。|यदि आपने लिंक किसी ऐप (इंस्टाग्राम, स्नैपचैट…) में खोला है तो उसे Safari या Chrome में खोलें।|Se abriu o link dentro de um app (Instagram, Snapchat…), abra no Safari ou Chrome.|Если вы открыли ссылку внутри приложения (Instagram, Snapchat…), откройте её в Safari или Chrome.
+إعادة إرسال الرابط|Resend link|Reenviar enlace|Renvoyer le lien|重新发送链接|लिंक दोबारा भेजें|Reenviar link|Отправить ссылку снова
+إلغاء|Cancel|Cancelar|Annuler|取消|रद्द करें|Cancelar|Отмена
+إنشاء حساب|Create account|Crear cuenta|Créer un compte|创建账号|खाता बनाएँ|Criar conta|Создать аккаунт
+احذف حسابي نهائياً|Delete my account permanently|Eliminar mi cuenta definitivamente|Supprimer définitivement mon compte|永久删除我的账号|मेरा खाता हमेशा के लिए हटाएँ|Excluir minha conta permanentemente|Удалить аккаунт навсегда
+احفظ|Save|Guardar|Enregistrer|保存|सहेजें|Salvar|Сохранить
+اختر اسم مستخدم|Choose a username|Elige un nombre de usuario|Choisis un nom d'utilisateur|选择用户名|यूज़रनेम चुनें|Escolha um nome de usuário|Выберите имя пользователя
+اسحب الصورة وكبّرها لتختار الجزء يلي بدك ياه|Drag and zoom the photo to choose the part you want|Arrastra y amplía la foto para elegir la parte que quieres|Fais glisser et zoome pour choisir la partie voulue|拖动并缩放照片，选择你想要的部分|फ़ोटो को खींचें और ज़ूम करें, जो हिस्सा चाहिए चुनें|Arraste e amplie a foto para escolher a parte desejada|Перетащите и увеличьте фото, чтобы выбрать нужную часть
+اسم الأغنية|Song title|Título de la canción|Titre de la chanson|歌曲名称|गाने का नाम|Título da música|Название песни
+اسم المستخدم|Username|Nombre de usuario|Nom d'utilisateur|用户名|यूज़रनेम|Nome de usuário|Имя пользователя
+اسم المقطع|Clip title|Título del clip|Titre du clip|短片名称|क्लिप का नाम|Título do clipe|Название клипа
+اسم وهاشتاقات|Name & hashtags|Nombre y hashtags|Nom et hashtags|名称和话题标签|नाम और हैशटैग|Nome e hashtags|Название и хештеги
+اسم، يوزر، كلمة أو #هاشتاق|Name, username, word or #hashtag|Nombre, usuario, palabra o #hashtag|Nom, utilisateur, mot ou #hashtag|名称、用户名、关键词或 #话题|नाम, यूज़रनेम, शब्द या #हैशटैग|Nome, usuário, palavra ou #hashtag|Имя, ник, слово или #хештег
+اضغط في أي مكان 👆|Tap anywhere 👆|Toca en cualquier lugar 👆|Touche n'importe où 👆|点击任意位置 👆|कहीं भी टैप करें 👆|Toque em qualquer lugar 👆|Нажмите в любом месте 👆
+افتحه ثم ارجع واضغط الزر.|Open it, then come back and tap the button.|Ábrelo, vuelve y pulsa el botón.|Ouvre-le, puis reviens et appuie sur le bouton.|打开后返回并点击按钮。|उसे खोलें, फिर लौटकर बटन दबाएँ।|Abra, depois volte e toque no botão.|Откройте её, затем вернитесь и нажмите кнопку.
+اكتب رسالة…|Write a message…|Escribe un mensaje…|Écris un message…|输入消息…|संदेश लिखें…|Escreva uma mensagem…|Напишите сообщение…
+اكتب: احذف|Type: DELETE|Escribe: DELETE|Tape : DELETE|输入：DELETE|लिखें: DELETE|Digite: DELETE|Введите: DELETE
+الأحدث|Latest|Recientes|Récents|最新|नवीनतम|Recentes|Новые
+الأغاني|Songs|Canciones|Chansons|歌曲|गाने|Músicas|Песни
+الإعدادات|Settings|Ajustes|Paramètres|设置|सेटिंग्स|Configurações|Настройки
+الاسم|Name|Nombre|Nom|名称|नाम|Nome|Имя
+الاسم / العنوان (اختياري)|Name / title (optional)|Nombre / título (opcional)|Nom / titre (facultatif)|名称 / 标题（可选）|नाम / शीर्षक (वैकल्पिक)|Nome / título (opcional)|Название (необязательно)
+الاسم الجديد|New name|Nuevo nombre|Nouveau nom|新名称|नया नाम|Novo nome|Новое имя
+البريد الإلكتروني|Email|Correo electrónico|E-mail|电子邮箱|ईमेल|E-mail|Эл. почта
+البلاغات|Reports|Denuncias|Signalements|举报|रिपोर्ट|Denúncias|Жалобы
+التالي|Next|Siguiente|Suivant|下一步|अगला|Próximo|Далее
+الحسكة|Al-Hasakah|Al Hasaka|Hassaké|哈塞克|अल-हसाका|Al-Hasakah|Эль-Хасака
+الخصوصية|Privacy|Privacidad|Confidentialité|隐私|गोपनीयता|Privacidade|Конфиденциальность
+الرئيسية|Home|Inicio|Accueil|首页|होम|Início|Главная
+الرائج|Trending|Tendencias|Tendances|热门|ट्रेंडिंग|Em alta|Популярное
+الرسائل|Messages|Mensajes|Messages|消息|संदेश|Mensagens|Сообщения
+الرسائل والشات|Messages & chat|Mensajes y chat|Messages et chat|消息与聊天|संदेश और चैट|Mensagens e chat|Сообщения и чат
+الرقة|Raqqa|Raqa|Raqqa|拉卡|रक्का|Raqqa|Ракка
+السويداء|As-Suwayda|Suwayda|Soueïda|苏韦达|अस-सुवैदा|As-Suwayda|Эс-Сувейда
+الشات العام|Public chat|Chat público|Chat public|公共聊天|सार्वजनिक चैट|Chat público|Общий чат
+الشروط|Terms|Términos|Conditions|条款|शर्तें|Termos|Условия
+الصق رابط مقطع YouTube (Shorts)|Paste a YouTube Shorts link|Pega un enlace de YouTube Shorts|Colle un lien YouTube Shorts|粘贴 YouTube Shorts 链接|YouTube Shorts लिंक पेस्ट करें|Cole um link do YouTube Shorts|Вставьте ссылку на YouTube Shorts
+القائمة|Menu|Menú|Menu|菜单|मेनू|Menu|Меню
+القنيطرة|Quneitra|Quneitra|Kuneitra|库奈特拉|कुनैत्रा|Quneitra|Кунейтра
+اللاذقية|Latakia|Latakia|Lattaquié|拉塔基亚|लताकिया|Lataquia|Латакия
+المتابعة مع Google|Continue with Google|Continuar con Google|Continuer avec Google|使用 Google 继续|Google से जारी रखें|Continuar com o Google|Продолжить через Google
+المتابعون|Followers|Seguidores|Abonnés|粉丝|फ़ॉलोअर्स|Seguidores|Подписчики
+المتابِعون|Followers|Seguidores|Abonnés|粉丝|फ़ॉलोअर्स|Seguidores|Подписчики
+المحظورين|Blocked|Bloqueados|Bloqués|已屏蔽|ब्लॉक किए गए|Bloqueados|Заблокированные
+المحفوظات|Saved|Guardados|Enregistrés|已收藏|सहेजे गए|Salvos|Сохранённое
+المظهر|Appearance|Apariencia|Apparence|外观|रूप|Aparência|Оформление
+المقاطع|Clips|Clips|Clips|短片|क्लिप्स|Clipes|Клипы
+المنشورات|Posts|Publicaciones|Publications|帖子|पोस्ट|Publicações|Публикации
+اليوزر الجديد|New username|Nuevo usuario|Nouveau nom d'utilisateur|新用户名|नया यूज़रनेम|Novo usuário|Новое имя пользователя
+اليوزر الحالي للشخص|The person's current username|Usuario actual de la persona|Nom d'utilisateur actuel|该用户当前用户名|व्यक्ति का वर्तमान यूज़रनेम|Usuário atual da pessoa|Текущий ник пользователя
+انشر|Post|Publicar|Publier|发布|पोस्ट करें|Publicar|Опубликовать
+بالمتابعة توافق على|By continuing you agree to the|Al continuar aceptas los|En continuant, tu acceptes les|继续即表示你同意|जारी रखकर आप सहमत हैं:|Ao continuar você concorda com os|Продолжая, вы соглашаетесь с
+بحث|Search|Buscar|Rechercher|搜索|खोजें|Buscar|Поиск
+برّا سوريا|Outside Syria|Fuera de Siria|Hors de Syrie|叙利亚境外|सीरिया से बाहर|Fora da Síria|Вне Сирии
+بلاغ|Report|Denuncia|Signalement|举报|रिपोर्ट|Denúncia|Жалоба
+تسجيل الخروج|Log out|Cerrar sesión|Se déconnecter|退出登录|लॉग आउट|Sair|Выйти
+تسجيل الدخول|Log in|Iniciar sesión|Se connecter|登录|लॉग इन|Entrar|Войти
+تعديل|Edit|Editar|Modifier|编辑|संपादित करें|Editar|Изменить
+تعديل الملف|Edit profile|Editar perfil|Modifier le profil|编辑资料|प्रोफ़ाइल संपादित करें|Editar perfil|Изменить профиль
+تعديل الملف الشخصي|Edit profile|Editar perfil|Modifier le profil|编辑个人资料|प्रोफ़ाइल संपादित करें|Editar perfil|Изменить профиль
+تعيين|Assign|Asignar|Attribuer|设置|असाइन करें|Atribuir|Назначить
+تلقائي|Auto|Auto|Auto|自动|ऑटो|Auto|Авто
+تم التفعيل ✓|Verified ✓|Verificado ✓|Vérifié ✓|已验证 ✓|सत्यापित ✓|Verificado ✓|Подтверждено ✓
+تم ✓|Done ✓|Listo ✓|Terminé ✓|完成 ✓|हो गया ✓|Pronto ✓|Готово ✓
+حذف حسابي|Delete my account|Eliminar mi cuenta|Supprimer mon compte|删除我的账号|मेरा खाता हटाएँ|Excluir minha conta|Удалить аккаунт
+حسابك محظور|Your account is banned|Tu cuenta está bloqueada|Ton compte est banni|你的账号已被封禁|आपका खाता प्रतिबंधित है|Sua conta está banida|Ваш аккаунт заблокирован
+حسابي|My account|Mi cuenta|Mon compte|我的账号|मेरा खाता|Minha conta|Мой аккаунт
+حلب|Aleppo|Alepo|Alep|阿勒颇|अलेप्पो|Alepo|Алеппо
+حماة|Hama|Hama|Hama|哈马|हमा|Hama|Хама
+حمص|Homs|Homs|Homs|霍姆斯|होम्स|Homs|Хомс
+خروج|Exit|Salir|Quitter|退出|बाहर निकलें|Sair|Выход
+داكن|Dark|Oscuro|Sombre|深色|डार्क|Escuro|Тёмная
+درعا|Daraa|Daraa|Deraa|德拉|दरआ|Daraa|Деръа
+دمشق|Damascus|Damasco|Damas|大马士革|दमिश्क|Damasco|Дамаск
+دير الزور|Deir ez-Zor|Deir ez-Zor|Deir ez-Zor|代尔祖尔|दैर अज़-ज़ोर|Deir ez-Zor|Дейр-эз-Зор
+ذكرى التحرير · ٨ كانون الأول|Liberation Day · 8 December|Día de la Liberación · 8 de diciembre|Jour de la Libération · 8 décembre|解放纪念日 · 12月8日|मुक्ति दिवस · 8 दिसंबर|Dia da Libertação · 8 de dezembro|День освобождения · 8 декабря
+رابط YouTube أو Spotify|YouTube or Spotify link|Enlace de YouTube o Spotify|Lien YouTube ou Spotify|YouTube 或 Spotify 链接|YouTube या Spotify लिंक|Link do YouTube ou Spotify|Ссылка на YouTube или Spotify
+رجوع|Back|Atrás|Retour|返回|वापस|Voltar|Назад
+رسالة جديدة|New message|Nuevo mensaje|Nouveau message|新消息|नया संदेश|Nova mensagem|Новое сообщение
+ريف دمشق|Rif Dimashq|Rif Damasco|Rif Dimachq|大马士革乡村省|रिफ़ दिमश्क|Rif Damasco|Риф-Димашк
+سياسة الخصوصية|Privacy policy|Política de privacidad|Politique de confidentialité|隐私政策|गोपनीयता नीति|Política de privacidade|Политика конфиденциальности
+سيظهر اسمك وصورتك على ملفك الشخصي|Your name and photo will appear on your profile|Tu nombre y foto aparecerán en tu perfil|Ton nom et ta photo apparaîtront sur ton profil|你的名称和头像将显示在个人资料上|आपका नाम और फ़ोटो आपकी प्रोफ़ाइल पर दिखेंगे|Seu nome e foto aparecerão no seu perfil|Ваше имя и фото появятся в профиле
+شروط الاستخدام|Terms of use|Condiciones de uso|Conditions d'utilisation|使用条款|उपयोग की शर्तें|Termos de uso|Условия использования
+شو بدك بعد؟ 😂|What do you want next? 😂|¿Qué quieres ahora? 😂|Tu veux quoi maintenant ? 😂|接下来想干嘛？😂|अब क्या चाहिए? 😂|O que você quer agora? 😂|Что дальше? 😂
+شو في ببالك؟|What's on your mind?|¿Qué tienes en mente?|À quoi tu penses ?|你在想什么？|आपके मन में क्या है?|O que você está pensando?|О чём думаешь?
+صباح الخير للي صاحي بدري 🌅|Good morning to the early risers 🌅|Buenos días a los madrugadores 🌅|Bonjour aux lève-tôt 🌅|给早起的人道一声早安 🌅|जल्दी उठने वालों को सुप्रभात 🌅|Bom dia para os madrugadores 🌅|Доброе утро ранним пташкам 🌅
+صورة|Photo|Foto|Photo|图片|फ़ोटो|Foto|Фото
+طرطوس|Tartus|Tartús|Tartous|塔尔图斯|तरतूस|Tartus|Тартус
+غيّر الاسم|Change name|Cambiar nombre|Changer le nom|更改名称|नाम बदलें|Alterar nome|Сменить имя
+غيّر اليوزر|Change username|Cambiar usuario|Changer le nom d'utilisateur|更改用户名|यूज़रनेम बदलें|Alterar usuário|Сменить ник
+فاتح|Light|Claro|Clair|浅色|लाइट|Claro|Светлая
+فعّل بريدك|Verify your email|Verifica tu correo|Vérifie ton e-mail|请验证邮箱|अपना ईमेल सत्यापित करें|Verifique seu e-mail|Подтвердите почту
+فلّ|Get lost|Lárgate|Dégage|走开|चले जाओ|Vá embora|Уходи
+فيديو|Video|Vídeo|Vidéo|视频|वीडियो|Vídeo|Видео
+قص الصورة|Crop photo|Recortar foto|Recadrer la photo|裁剪图片|फ़ोटो काटें|Cortar foto|Обрезать фото
+كل ما يحدث الآن، في مكان واحد|Everything happening now, in one place|Todo lo que pasa ahora, en un solo lugar|Tout ce qui se passe maintenant, au même endroit|此刻的一切，尽在一处|अभी जो कुछ हो रहा है, एक ही जगह|Tudo o que acontece agora, em um só lugar|Всё, что происходит сейчас, в одном месте
+كلمة المرور|Password|Contraseña|Mot de passe|密码|पासवर्ड|Senha|Пароль
+لسّا موجود؟|Still there?|¿Sigues ahí?|Toujours là ?|还在吗？|अभी भी हैं?|Ainda está aí?|Вы ещё здесь?
+ما اسمك؟|What's your name?|¿Cómo te llamas?|Comment tu t'appelles ?|你叫什么名字？|आपका नाम क्या है?|Qual é o seu nome?|Как вас зовут?
+مقاطع|Clips|Clips|Clips|短片|क्लिप्स|Clipes|Клипы
+مقاطع وأغاني|Clips & songs|Clips y canciones|Clips et chansons|短片和歌曲|क्लिप्स और गाने|Clipes e músicas|Клипы и песни
+منشور جديد|New post|Nueva publicación|Nouvelle publication|新帖子|नई पोस्ट|Nova publicação|Новая публикация
+نبذة عنك…|About you…|Sobre ti…|À propos de toi…|个人简介…|आपके बारे में…|Sobre você…|О себе…
+نسيت كلمة المرور؟|Forgot password?|¿Olvidaste la contraseña?|Mot de passe oublié ?|忘记密码？|पासवर्ड भूल गए?|Esqueceu a senha?|Забыли пароль?
+وصف|Description|Descripción|Description|描述|विवरण|Descrição|Описание
+وصف المقطع|Clip description|Descripción del clip|Description du clip|短片描述|क्लिप का विवरण|Descrição do clipe|Описание клипа
+يتابع|Following|Siguiendo|Abonnements|关注|फ़ॉलो कर रहे हैं|Seguindo|Подписки
+يحذف حسابك ومنشوراتك ومقاطعك وأغانيك ورسائلك نهائياً، ولا يمكن التراجع.|This permanently deletes your account, posts, clips, songs and messages. It cannot be undone.|Esto elimina definitivamente tu cuenta, publicaciones, clips, canciones y mensajes. No se puede deshacer.|Cela supprime définitivement ton compte, tes publications, clips, chansons et messages. Irréversible.|这将永久删除你的账号、帖子、短片、歌曲和消息，且无法恢复。|यह आपका खाता, पोस्ट, क्लिप, गाने और संदेश हमेशा के लिए हटा देगा। इसे वापस नहीं किया जा सकता।|Isso exclui permanentemente sua conta, publicações, clipes, músicas e mensagens. Não pode ser desfeito.|Это навсегда удалит аккаунт, публикации, клипы, песни и сообщения. Отменить нельзя.
+يمكنك تغييره لاحقاً من الإعدادات|You can change it later in Settings|Puedes cambiarlo luego en Ajustes|Tu pourras le changer plus tard dans Paramètres|你可以稍后在设置中更改|आप इसे बाद में सेटिंग्स में बदल सकते हैं|Você pode alterar depois nas Configurações|Можно изменить позже в настройках
+↩ رجعني|↩ Take me back|↩ Llévame de vuelta|↩ Ramène-moi|↩ 带我回去|↩ मुझे वापस ले चलो|↩ Me leve de volta|↩ Вернуть меня
+↩ رجوع|↩ Back|↩ Atrás|↩ Retour|↩ 返回|↩ वापस|↩ Voltar|↩ Назад
+✏️ غيّر اليوزر|✏️ Change username|✏️ Cambiar usuario|✏️ Changer le nom d'utilisateur|✏️ 更改用户名|✏️ यूज़रनेम बदलें|✏️ Alterar usuário|✏️ Сменить ник
+＃ تفاصيل|＃ Details|＃ Detalles|＃ Détails|＃ 详情|＃ विवरण|＃ Detalhes|＃ Подробности
+＋ تابع|＋ Follow|＋ Seguir|＋ Suivre|＋ 关注|＋ फ़ॉलो करें|＋ Seguir|＋ Подписаться
+🎬 مقاطع|🎬 Clips|🎬 Clips|🎬 Clips|🎬 短片|🎬 क्लिप्स|🎬 Clipes|🎬 Клипы
+🎵 الأغاني|🎵 Songs|🎵 Canciones|🎵 Chansons|🎵 歌曲|🎵 गाने|🎵 Músicas|🎵 Песни
+🏷️ يوزر خاص لشخص (عربي أو أي طول)|🏷️ Custom username for someone (any language or length)|🏷️ Usuario personalizado para alguien (cualquier idioma o longitud)|🏷️ Nom d'utilisateur spécial pour quelqu'un (toute langue ou longueur)|🏷️ 为某人设置专属用户名（任意语言或长度）|🏷️ किसी के लिए खास यूज़रनेम (किसी भी भाषा/लंबाई में)|🏷️ Usuário especial para alguém (qualquer idioma ou tamanho)|🏷️ Особый ник для человека (любой язык и длина)
+💌 راسله|💌 Message|💌 Mensaje|💌 Message|💌 发消息|💌 संदेश भेजें|💌 Mensagem|💌 Написать
+💬 الشات العام|💬 Public chat|💬 Chat público|💬 Chat public|💬 公共聊天|💬 सार्वजनिक चैट|💬 Chat público|💬 Общий чат
+📁 من الصور أو الملفات|📁 From photos or files|📁 De fotos o archivos|📁 Depuis photos ou fichiers|📁 从相册或文件|📁 फ़ोटो या फ़ाइलों से|📁 Das fotos ou arquivos|📁 Из фото или файлов
+📁 من الملفات|📁 From files|📁 De archivos|📁 Depuis fichiers|📁 从文件|📁 फ़ाइलों से|📁 Dos arquivos|📁 Из файлов
+📍 المحافظة (اختياري)|📍 Governorate (optional)|📍 Gobernación (opcional)|📍 Gouvernorat (facultatif)|📍 省份（可选）|📍 गवर्नरेट (वैकल्पिक)|📍 Província (opcional)|📍 Мухафаза (необязательно)
+📷 الصورة|📷 Photo|📷 Foto|📷 Photo|📷 头像|📷 फ़ोटो|📷 Foto|📷 Фото
+🔍 ابحث عن شخص أو محادثة…|🔍 Search people or chats…|🔍 Buscar personas o chats…|🔍 Rechercher une personne ou un chat…|🔍 搜索用户或聊天…|🔍 व्यक्ति या चैट खोजें…|🔍 Buscar pessoas ou conversas…|🔍 Поиск людей или чатов…
+🔍 بحث|🔍 Search|🔍 Buscar|🔍 Rechercher|🔍 搜索|🔍 खोजें|🔍 Buscar|🔍 Поиск
+🖼️ البانر|🖼️ Banner|🖼️ Banner|🖼️ Bannière|🖼️ 横幅|🖼️ बैनर|🖼️ Banner|🖼️ Баннер
+🚩 البلاغات|🚩 Reports|🚩 Denuncias|🚩 Signalements|🚩 举报|🚩 रिपोर्ट|🚩 Denúncias|🚩 Жалобы
+🚩 بلّغ|🚩 Report|🚩 Denunciar|🚩 Signaler|🚩 举报|🚩 रिपोर्ट करें|🚩 Denunciar|🚩 Пожаловаться
+🚫 احظر هاد الشخص|🚫 Block this person|🚫 Bloquear a esta persona|🚫 Bloquer cette personne|🚫 屏蔽此用户|🚫 इस व्यक्ति को ब्लॉक करें|🚫 Bloquear esta pessoa|🚫 Заблокировать
+🚫 حظر|🚫 Block|🚫 Bloquear|🚫 Bloquer|🚫 屏蔽|🚫 ब्लॉक करें|🚫 Bloquear|🚫 Заблокировать
+🪪 غيّر الاسم|🪪 Change name|🪪 Cambiar nombre|🪪 Changer le nom|🪪 更改名称|🪪 नाम बदलें|🪪 Alterar nome|🪪 Сменить имя
+أحذف بياناتك…|Deleting your data…|Eliminando tus datos…|Suppression de tes données…|正在删除你的数据…|आपका डेटा हटा रहे हैं…|Excluindo seus dados…|Удаляем ваши данные…
+أرسلنا الرابط من جديد ✓|We sent the link again ✓|Enviamos el enlace de nuevo ✓|Lien renvoyé ✓|已重新发送链接 ✓|लिंक फिर से भेज दिया ✓|Enviamos o link novamente ✓|Ссылка отправлена снова ✓
+أرسلنا رابط تعيين كلمة المرور لبريدك|We sent a password reset link to your email|Enviamos un enlace para restablecer tu contraseña|Nous avons envoyé un lien de réinitialisation à ton e-mail|我们已向你的邮箱发送密码重置链接|हमने आपके ईमेल पर पासवर्ड रीसेट लिंक भेजा है|Enviamos um link de redefinição de senha ao seu e-mail|Мы отправили ссылку для сброса пароля на вашу почту
+أشخاص|People|Personas|Personnes|用户|लोग|Pessoas|Люди
+أغنية|Song|Canción|Chanson|歌曲|गाना|Música|Песня
+أهلاً فيكم 🤍|Welcome 🤍|Bienvenidos 🤍|Bienvenue 🤍|欢迎 🤍|स्वागत है 🤍|Bem-vindos 🤍|Добро пожаловать 🤍
+إعجاب|Like|Me gusta|J'aime|点赞|पसंद|Curtir|Нравится
+إنت: |You: |Tú: |Toi : |你：|आप: |Você: |Вы: 
+ابدأ المحادثة مع |Start a conversation with |Empieza una conversación con |Commence une conversation avec |开始与以下用户聊天：|बातचीत शुरू करें: |Comece uma conversa com |Начните беседу с 
+احذف|Delete|Eliminar|Supprimer|删除|हटाएँ|Excluir|Удалить
+اختر ملف صوت (mp3 أو m4a…)|Choose an audio file (mp3 or m4a…)|Elige un archivo de audio (mp3 o m4a…)|Choisis un fichier audio (mp3 ou m4a…)|选择音频文件（mp3 或 m4a…）|ऑडियो फ़ाइल चुनें (mp3 या m4a…)|Escolha um arquivo de áudio (mp3 ou m4a…)|Выберите аудиофайл (mp3 или m4a…)
+اختر ملف فيديو|Choose a video file|Elige un archivo de vídeo|Choisis un fichier vidéo|选择视频文件|वीडियो फ़ाइल चुनें|Escolha um arquivo de vídeo|Выберите видеофайл
+ارجع لا تتركني 🥺|Come back, don't leave me 🥺|Vuelve, no me dejes 🥺|Reviens, ne me laisse pas 🥺|回来吧，别丢下我 🥺|वापस आओ, मुझे मत छोड़ो 🥺|Volte, não me deixe 🥺|Вернись, не бросай меня 🥺
+استنى شوي قبل الإرسال مرة تانية|Wait a bit before sending again|Espera un poco antes de enviar otra vez|Attends un peu avant de renvoyer|请稍等片刻再发送|दोबारा भेजने से पहले थोड़ा रुकें|Aguarde um pouco antes de enviar de novo|Подождите немного перед повторной отправкой
+اكتب اسم شخص أو كلمة أو #هاشتاق|Type a name, word or #hashtag|Escribe un nombre, palabra o #hashtag|Saisis un nom, un mot ou un #hashtag|输入名称、关键词或 #话题|नाम, शब्द या #हैशटैग लिखें|Digite um nome, palavra ou #hashtag|Введите имя, слово или #хештег
+اكتب اسمك|Enter your name|Escribe tu nombre|Saisis ton nom|请输入你的名称|अपना नाम लिखें|Digite seu nome|Введите ваше имя
+اكتب الاسم|Enter the name|Escribe el nombre|Saisis le nom|请输入名称|नाम लिखें|Digite o nome|Введите имя
+اكتب البريد وكلمة المرور|Enter email and password|Escribe correo y contraseña|Saisis e-mail et mot de passe|请输入邮箱和密码|ईमेल और पासवर्ड लिखें|Digite e-mail e senha|Введите почту и пароль
+اكتب بريدك|Enter your email|Escribe tu correo|Saisis ton e-mail|请输入邮箱|अपना ईमेल लिखें|Digite seu e-mail|Введите почту
+اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور»|Enter your email first, then tap “Forgot password”|Escribe tu correo y pulsa «Olvidé mi contraseña»|Saisis ton e-mail puis appuie sur « Mot de passe oublié »|请先输入邮箱，再点击“忘记密码”|पहले ईमेल लिखें, फिर "पासवर्ड भूल गए" दबाएँ|Digite seu e-mail e toque em “Esqueci a senha”|Сначала введите почту, затем нажмите «Забыли пароль»
+اكتب تعليق…|Write a comment…|Escribe un comentario…|Écris un commentaire…|写评论…|टिप्पणी लिखें…|Escreva um comentário…|Напишите комментарий…
+اكتب شي أو أضف صورة أو فيديو|Write something or add a photo or video|Escribe algo o añade una foto o vídeo|Écris quelque chose ou ajoute une photo ou vidéo|写点什么，或添加图片/视频|कुछ लिखें या फ़ोटो/वीडियो जोड़ें|Escreva algo ou adicione foto ou vídeo|Напишите что-нибудь или добавьте фото/видео
+اكتب كلمة المرور|Enter your password|Escribe tu contraseña|Saisis ton mot de passe|请输入密码|अपना पासवर्ड लिखें|Digite sua senha|Введите пароль
+اكتب كلمة المرور لتأكيد الحذف|Enter your password to confirm deletion|Escribe tu contraseña para confirmar|Saisis ton mot de passe pour confirmer|输入密码以确认删除|हटाने की पुष्टि के लिए पासवर्ड लिखें|Digite sua senha para confirmar|Введите пароль для подтверждения удаления
+اكتب كلمة: احذف|Type the word: DELETE|Escribe la palabra: DELETE|Tape le mot : DELETE|请输入：DELETE|यह शब्द लिखें: DELETE|Digite a palavra: DELETE|Введите слово: DELETE
+البريد أو كلمة المرور غير صحيحة|Incorrect email or password|Correo o contraseña incorrectos|E-mail ou mot de passe incorrect|邮箱或密码不正确|ईमेल या पासवर्ड गलत है|E-mail ou senha incorretos|Неверная почта или пароль
+البريد غير صحيح|Invalid email|Correo no válido|E-mail invalide|邮箱无效|ईमेल सही नहीं है|E-mail inválido|Неверная почта
+الحظر دائم.|The ban is permanent.|El bloqueo es permanente.|Le bannissement est définitif.|封禁为永久。|प्रतिबंध स्थायी है।|O banimento é permanente.|Блокировка постоянная.
+الدخول بالبريد غير مفعّل في Firebase بعد|Email sign-in isn't enabled in Firebase yet|El acceso por correo aún no está activado en Firebase|La connexion par e-mail n'est pas encore activée dans Firebase|Firebase 尚未启用邮箱登录|Firebase में ईमेल लॉगिन अभी चालू नहीं है|O login por e-mail ainda não está ativado no Firebase|Вход по почте ещё не включён в Firebase
+الرابط لازم يكون من YouTube|The link must be from YouTube|El enlace debe ser de YouTube|Le lien doit venir de YouTube|链接必须来自 YouTube|लिंक YouTube का होना चाहिए|O link deve ser do YouTube|Ссылка должна быть с YouTube
+الرابط لازم يكون من YouTube أو Spotify|The link must be from YouTube or Spotify|El enlace debe ser de YouTube o Spotify|Le lien doit venir de YouTube ou Spotify|链接必须来自 YouTube 或 Spotify|लिंक YouTube या Spotify का होना चाहिए|O link deve ser do YouTube ou Spotify|Ссылка должна быть с YouTube или Spotify
+الشات العام|Public chat|Chat público|Chat public|公共聊天|सार्वजनिक चैट|Chat público|Общий чат
+الشلة تنتظرك 😂|Your friends are waiting 😂|Tus amigos te esperan 😂|Tes amis t'attendent 😂|朋友们在等你 😂|आपके दोस्त इंतज़ार कर रहे हैं 😂|Seus amigos estão esperando 😂|Друзья ждут тебя 😂
+الصورة كبيرة|The image is too large|La imagen es demasiado grande|L'image est trop grande|图片太大|फ़ोटो बहुत बड़ी है|A imagem é muito grande|Изображение слишком большое
+الصورة كبيرة، جرّب صورة تانية|Image too large, try another one|Imagen demasiado grande, prueba otra|Image trop grande, essaie-en une autre|图片太大，请换一张|फ़ोटो बहुत बड़ी है, दूसरी आज़माएँ|Imagem muito grande, tente outra|Изображение слишком большое, попробуйте другое
+الـ GIF ثقيل جداً، جرّب واحد أقصر|The GIF is too heavy, try a shorter one|El GIF es demasiado pesado, prueba uno más corto|Le GIF est trop lourd, essaie-en un plus court|GIF 太大，请换个更短的|GIF बहुत भारी है, छोटा वाला आज़माएँ|O GIF é muito pesado, tente um mais curto|GIF слишком тяжёлый, попробуйте покороче
+الـ GIF كبير كتير (فوق 15MB)|The GIF is too large (over 15MB)|El GIF es demasiado grande (más de 15 MB)|Le GIF est trop gros (plus de 15 Mo)|GIF 太大（超过 15MB）|GIF बहुत बड़ा है (15MB से ज़्यादा)|O GIF é muito grande (mais de 15 MB)|GIF слишком большой (больше 15 МБ)
+الفيديو أكبر من 60 ميغا|The video is larger than 60 MB|El vídeo supera los 60 MB|La vidéo dépasse 60 Mo|视频超过 60MB|वीडियो 60MB से बड़ा है|O vídeo é maior que 60 MB|Видео больше 60 МБ
+الكل يحكي هون 💬|Everyone talks here 💬|Todos hablan aquí 💬|Tout le monde parle ici 💬|大家都在这里聊天 💬|यहाँ सब बात करते हैं 💬|Todo mundo conversa aqui 💬|Здесь говорят все 💬
+المتصفح منع النافذة، اسمح بها وجرّب|The browser blocked the popup, allow it and try again|El navegador bloqueó la ventana, permítela e inténtalo|Le navigateur a bloqué la fenêtre, autorise-la et réessaie|浏览器拦截了弹窗，请允许后重试|ब्राउज़र ने विंडो रोक दी, अनुमति देकर फिर कोशिश करें|O navegador bloqueou a janela, permita e tente de novo|Браузер заблокировал окно, разрешите его и повторите
+المزيد|More|Más|Plus|更多|और|Mais|Ещё
+الملف أكبر من 30 ميغا|The file is larger than 30 MB|El archivo supera los 30 MB|Le fichier dépasse 30 Mo|文件超过 30MB|फ़ाइल 30MB से बड़ी है|O arquivo é maior que 30 MB|Файл больше 30 МБ
+اليوزر الجديد غير صالح (بدون مسافات أو . $ # [ ] /)|Invalid new username (no spaces or . $ # [ ] /)|Usuario nuevo no válido (sin espacios ni . $ # [ ] /)|Nouveau nom invalide (sans espaces ni . $ # [ ] /)|新用户名无效（不能含空格或 . $ # [ ] /）|नया यूज़रनेम अमान्य है (स्पेस या . $ # [ ] / नहीं)|Novo usuário inválido (sem espaços nem . $ # [ ] /)|Недопустимый ник (без пробелов и . $ # [ ] /)
+اليوزر: 3 أحرف إنجليزية أو أكثر|Username: 3 or more English letters|Usuario: 3 o más letras inglesas|Nom d'utilisateur : 3 lettres anglaises ou plus|用户名：3 个或以上英文字符|यूज़रनेम: 3 या अधिक अंग्रेज़ी अक्षर|Usuário: 3 ou mais letras inglesas|Ник: 3 или больше английских букв
+انتحال شخصية|Impersonation|Suplantación de identidad|Usurpation d'identité|冒充他人|पहचान की नकल|Falsa identidade|Выдача себя за другого
+انحذف من المحفوظات|Removed from saved|Eliminado de guardados|Retiré des enregistrés|已从收藏中移除|सहेजे गए से हटाया गया|Removido dos salvos|Удалено из сохранённого
+انحفظ ★|Saved ★|Guardado ★|Enregistré ★|已收藏 ★|सहेजा गया ★|Salvo ★|Сохранено ★
+انحفظ ✓|Saved ✓|Guardado ✓|Enregistré ✓|已保存 ✓|सहेजा गया ✓|Salvo ✓|Сохранено ✓
+انضاف ✓|Added ✓|Añadido ✓|Ajouté ✓|已添加 ✓|जोड़ा गया ✓|Adicionado ✓|Добавлено ✓
+انضافت ✓|Added ✓|Añadida ✓|Ajoutée ✓|已添加 ✓|जोड़ी गई ✓|Adicionada ✓|Добавлено ✓
+بلاغ عن |Report on |Denuncia sobre |Signalement de |举报：|रिपोर्ट: |Denúncia sobre |Жалоба на 
+بلّغت عن هاد من قبل|You already reported this|Ya denunciaste esto|Tu as déjà signalé ceci|你已举报过此内容|आप इसकी पहले रिपोर्ट कर चुके हैं|Você já denunciou isso|Вы уже жаловались на это
+تأكد من الإنترنت|Check your internet connection|Revisa tu conexión a internet|Vérifie ta connexion internet|请检查网络|अपना इंटरनेट जाँचें|Verifique sua internet|Проверьте интернет
+تأكيد هويتك…|Verifying your identity…|Verificando tu identidad…|Vérification de ton identité…|正在验证身份…|आपकी पहचान की पुष्टि हो रही है…|Verificando sua identidade…|Подтверждаем личность…
+تابع ناس منشان تشوف منشوراتهم هنا 👥|Follow people to see their posts here 👥|Sigue a personas para ver sus publicaciones aquí 👥|Suis des gens pour voir leurs publications ici 👥|关注用户即可在此看到他们的帖子 👥|यहाँ पोस्ट देखने के लिए लोगों को फ़ॉलो करें 👥|Siga pessoas para ver as publicações aqui 👥|Подпишитесь на людей, чтобы видеть их публикации здесь 👥
+تجاهل الكل|Dismiss all|Ignorar todo|Tout ignorer|全部忽略|सब नज़रअंदाज़ करें|Ignorar tudo|Игнорировать все
+تحذف الأغنية؟|Delete the song?|¿Eliminar la canción?|Supprimer la chanson ?|删除这首歌？|गाना हटाएँ?|Excluir a música?|Удалить песню?
+تحذف المقطع؟|Delete the clip?|¿Eliminar el clip?|Supprimer le clip ?|删除这个短片？|क्लिप हटाएँ?|Excluir o clipe?|Удалить клип?
+تحذف المنشور؟|Delete the post?|¿Eliminar la publicación?|Supprimer la publication ?|删除这条帖子？|पोस्ट हटाएँ?|Excluir a publicação?|Удалить публикацию?
+تحرش أو تنمر|Harassment or bullying|Acoso o intimidación|Harcèlement ou intimidation|骚扰或欺凌|उत्पीड़न या धमकाना|Assédio ou bullying|Домогательства или травля
+تعليق|Comment|Comentario|Commentaire|评论|टिप्पणी|Comentário|Комментарий
+تعليقات|Comments|Comentarios|Commentaires|评论|टिप्पणियाँ|Comentários|Комментарии
+تقدر تغيّره بعد |You can change it after |Podrás cambiarlo después de |Tu pourras le changer après le |你可以在以下时间后更改：|आप इसे बदल सकते हैं: |Você poderá alterar depois de |Можно изменить после 
+تم الحظر ✓|Blocked ✓|Bloqueado ✓|Bloqué ✓|已屏蔽 ✓|ब्लॉक किया गया ✓|Bloqueado ✓|Заблокировано ✓
+تم تجاهل البلاغات|Reports dismissed|Denuncias ignoradas|Signalements ignorés|已忽略举报|रिपोर्ट नज़रअंदाज़ की गईं|Denúncias ignoradas|Жалобы отклонены
+تم تعيين @|Assigned @|Asignado @|Attribué @|已设置 @|असाइन किया गया @|Atribuído @|Назначено @
+تم تغيير البانر ✓|Banner updated ✓|Banner actualizado ✓|Bannière mise à jour ✓|横幅已更新 ✓|बैनर बदल गया ✓|Banner atualizado ✓|Баннер обновлён ✓
+تم تغيير الصورة ✓|Photo updated ✓|Foto actualizada ✓|Photo mise à jour ✓|头像已更新 ✓|फ़ोटो बदल गई ✓|Foto atualizada ✓|Фото обновлено ✓
+تم نسخ المنشور ✓|Post copied ✓|Publicación copiada ✓|Publication copiée ✓|帖子已复制 ✓|पोस्ट कॉपी हुई ✓|Publicação copiada ✓|Публикация скопирована ✓
+تم ✓ اسمك الجديد: |Done ✓ Your new name: |Listo ✓ Tu nuevo nombre: |Terminé ✓ Ton nouveau nom : |完成 ✓ 你的新名称：|हो गया ✓ आपका नया नाम: |Pronto ✓ Seu novo nome: |Готово ✓ Ваше новое имя: 
+تم ✓ يوزرك الجديد: @|Done ✓ Your new username: @|Listo ✓ Tu nuevo usuario: @|Terminé ✓ Ton nouveau nom d'utilisateur : @|完成 ✓ 你的新用户名：@|हो गया ✓ आपका नया यूज़रनेम: @|Pronto ✓ Seu novo usuário: @|Готово ✓ Ваш новый ник: @
+جاري الرفع…|Uploading…|Subiendo…|Téléversement…|正在上传…|अपलोड हो रहा है…|Enviando…|Загрузка…
+جاري تجهيز البانر…|Preparing banner…|Preparando el banner…|Préparation de la bannière…|正在处理横幅…|बैनर तैयार हो रहा है…|Preparando o banner…|Подготовка баннера…
+جاري تجهيز الصورة…|Preparing photo…|Preparando la foto…|Préparation de la photo…|正在处理图片…|फ़ोटो तैयार हो रही है…|Preparando a foto…|Подготовка фото…
+جاري تجهيز الـ GIF…|Preparing GIF…|Preparando el GIF…|Préparation du GIF…|正在处理 GIF…|GIF तैयार हो रहा है…|Preparando o GIF…|Подготовка GIF…
+جاري رفع الفيديو…|Uploading video…|Subiendo vídeo…|Téléversement de la vidéo…|正在上传视频…|वीडियो अपलोड हो रहा है…|Enviando vídeo…|Загрузка видео…
+حظر مخصص|Custom ban|Bloqueo personalizado|Bannissement personnalisé|自定义封禁|कस्टम प्रतिबंध|Banimento personalizado|Особая блокировка
+حفظ|Save|Guardar|Enregistrer|保存|सहेजें|Salvar|Сохранить
+خلصت محاولاتك، جرّب مرة تانية بعد |You're out of attempts, try again after |Se acabaron tus intentos, vuelve a intentar después del |Plus d'essais, réessaie après le |次数已用完，请在以下时间后重试：|आपकी कोशिशें खत्म हो गईं, इसके बाद फिर करें: |Suas tentativas acabaram, tente de novo depois de |Попытки закончились, повторите после 
+رسالة|Message|Mensaje|Message|消息|संदेश|Mensagem|Сообщение
+سبام أو إعلانات|Spam or ads|Spam o anuncios|Spam ou publicités|垃圾信息或广告|स्पैम या विज्ञापन|Spam ou anúncios|Спам или реклама
+سنة|year|año|an|年|साल|ano|год
+شات|Chat|Chat|Chat|聊天|चैट|Chat|Чат
+شي ثاني|Something else|Otra cosa|Autre chose|其他|कुछ और|Outro|Другое
+صار خطأ: |Error: |Error: |Erreur : |出错了：|त्रुटि: |Erro: |Ошибка: 
+صار خطأ، حدّث الصفحة وجرّب|Something went wrong, refresh and try again|Algo salió mal, actualiza e inténtalo|Une erreur est survenue, actualise et réessaie|出错了，请刷新后重试|कुछ गलत हुआ, पेज रीफ़्रेश करके फिर कोशिश करें|Algo deu errado, atualize e tente de novo|Что-то пошло не так, обновите страницу и повторите
+على مهلك شوي 😅|Slow down a bit 😅|Tómatelo con calma 😅|Doucement 😅|慢一点 😅|थोड़ा धीरे 😅|Calma aí 😅|Помедленнее 😅
+فك الحظر|Unblock|Desbloquear|Débloquer|解除屏蔽|अनब्लॉक करें|Desbloquear|Разблокировать
+قص البانر|Crop banner|Recortar banner|Recadrer la bannière|裁剪横幅|बैनर काटें|Cortar banner|Обрезать баннер
+قص الصورة الشخصية|Crop profile photo|Recortar foto de perfil|Recadrer la photo de profil|裁剪头像|प्रोफ़ाइल फ़ोटो काटें|Cortar foto de perfil|Обрезать фото профиля
+كلمة المرور (6 أحرف على الأقل)|Password (at least 6 characters)|Contraseña (mínimo 6 caracteres)|Mot de passe (6 caractères minimum)|密码（至少 6 位）|पासवर्ड (कम से कम 6 अक्षर)|Senha (mínimo 6 caracteres)|Пароль (не менее 6 символов)
+كلمة المرور ضعيفة (6 أحرف على الأقل)|Weak password (at least 6 characters)|Contraseña débil (mínimo 6 caracteres)|Mot de passe faible (6 caractères minimum)|密码太弱（至少 6 位）|कमज़ोर पासवर्ड (कम से कम 6 अक्षर)|Senha fraca (mínimo 6 caracteres)|Слабый пароль (не менее 6 символов)
+لا تخليني أطق ملل 🥱|Don't let me die of boredom 🥱|No me dejes aburrirme 🥱|Ne me laisse pas m'ennuyer 🥱|别让我无聊死 🥱|मुझे बोर मत होने दो 🥱|Não me deixe entediado 🥱|Не дай мне скучать 🥱
+لازم تأكد حسابك منشان تنحذف|You must verify your account to delete it|Debes verificar tu cuenta para eliminarla|Tu dois confirmer ton compte pour le supprimer|需要先验证账号才能删除|हटाने के लिए पहले खाते की पुष्टि करें|Você precisa confirmar sua conta para excluí-la|Для удаления нужно подтвердить аккаунт
+لسّا ما تفعّل، افتح الرابط في بريدك|Not verified yet, open the link in your email|Aún no verificado, abre el enlace en tu correo|Pas encore vérifié, ouvre le lien dans ton e-mail|尚未验证，请打开邮箱中的链接|अभी सत्यापित नहीं हुआ, अपने ईमेल का लिंक खोलें|Ainda não verificado, abra o link no seu e-mail|Ещё не подтверждено, откройте ссылку в почте
+للأبد|Forever|Para siempre|Pour toujours|永久|हमेशा के लिए|Para sempre|Навсегда
+ما اكتمل الحذف: |Deletion didn't complete: |No se completó la eliminación: |La suppression n'a pas abouti : |删除未完成：|हटाना पूरा नहीं हुआ: |A exclusão não foi concluída: |Удаление не завершено: 
+ما انحفظ|Not saved|No se guardó|Non enregistré|未保存|सहेजा नहीं गया|Não foi salvo|Не сохранено
+ما انحفظت: |Couldn't save: |No se pudo guardar: |Échec de l'enregistrement : |保存失败：|सहेज नहीं सका: |Não foi possível salvar: |Не удалось сохранить: 
+ما انرسل البلاغ، جرّب مرة تانية|Report not sent, try again|No se envió la denuncia, inténtalo de nuevo|Signalement non envoyé, réessaie|举报未发送，请重试|रिपोर्ट नहीं गई, फिर कोशिश करें|Denúncia não enviada, tente de novo|Жалоба не отправлена, повторите
+ما انرسلت: |Not sent: |No se envió: |Non envoyé : |发送失败：|नहीं भेजा गया: |Não enviado: |Не отправлено: 
+ما انرسلت، جرّب مرة تانية|Not sent, try again|No se envió, inténtalo de nuevo|Non envoyé, réessaie|发送失败，请重试|नहीं भेजा गया, फिर कोशिश करें|Não enviado, tente de novo|Не отправлено, повторите
+ما انسمح بالرفع: تأكد من قواعد Storage|Upload not allowed: check Storage rules|Subida no permitida: revisa las reglas de Storage|Téléversement refusé : vérifie les règles Storage|不允许上传：请检查 Storage 规则|अपलोड की अनुमति नहीं: Storage नियम जाँचें|Upload não permitido: verifique as regras do Storage|Загрузка запрещена: проверьте правила Storage
+ما انضاف: |Couldn't add: |No se pudo añadir: |Échec de l'ajout : |添加失败：|जोड़ नहीं सका: |Não foi possível adicionar: |Не удалось добавить: 
+ما انضافت: |Couldn't add: |No se pudo añadir: |Échec de l'ajout : |添加失败：|जोड़ नहीं सका: |Não foi possível adicionar: |Не удалось добавить: 
+ما اننشر: |Couldn't post: |No se pudo publicar: |Échec de la publication : |发布失败：|पोस्ट नहीं हुआ: |Não foi possível publicar: |Не удалось опубликовать: 
+ما تغيّر البانر: |Banner not changed: |No se cambió el banner: |Bannière non modifiée : |横幅未更改：|बैनर नहीं बदला: |Banner não alterado: |Баннер не изменён: 
+ما تغيّر: |Not changed: |No se cambió: |Non modifié : |未更改：|नहीं बदला: |Não alterado: |Не изменено: 
+ما تغيّرت الصورة: |Photo not changed: |No se cambió la foto: |Photo non modifiée : |头像未更改：|फ़ोटो नहीं बदली: |Foto não alterada: |Фото не изменено: 
+ما تم (اليوزر ممكن محجوز): |Failed (username may be taken): |No se pudo (el usuario puede estar ocupado): |Échec (le nom est peut-être pris) : |失败（用户名可能已被占用）：|नहीं हुआ (यूज़रनेम शायद लिया जा चुका है): |Falhou (o usuário pode estar em uso): |Не удалось (ник может быть занят): 
+ما تم التسجيل: |Registration failed: |No se pudo registrar: |Échec de l'inscription : |注册失败：|पंजीकरण नहीं हुआ: |Falha no cadastro: |Не удалось зарегистрироваться: 
+ما تم الحظر|Block failed|No se pudo bloquear|Échec du blocage|屏蔽失败|ब्लॉक नहीं हुआ|Falha ao bloquear|Не удалось заблокировать
+ما تم: |Failed: |Falló: |Échec : |失败：|नहीं हुआ: |Falhou: |Не удалось: 
+ما تم، جرّب مرة تانية|Failed, try again|Falló, inténtalo de nuevo|Échec, réessaie|失败，请重试|नहीं हुआ, फिर कोशिश करें|Falhou, tente de novo|Не удалось, повторите
+ما حظرت حدا|You haven't blocked anyone|No has bloqueado a nadie|Tu n'as bloqué personne|你还没有屏蔽任何人|आपने किसी को ब्लॉक नहीं किया|Você não bloqueou ninguém|Вы никого не блокировали
+ما حفظت شي لهلق|Nothing saved yet|Nada guardado todavía|Rien d'enregistré pour l'instant|还没有收藏|अभी कुछ सहेजा नहीं|Nada salvo ainda|Пока ничего не сохранено
+ما في أغاني بهاد الهاشتاق|No songs with this hashtag|No hay canciones con este hashtag|Aucune chanson avec ce hashtag|该话题下没有歌曲|इस हैशटैग में कोई गाना नहीं|Nenhuma música com esta hashtag|Нет песен с этим хештегом
+ما في أغاني لهلق، كن أول واحد 🎵|No songs yet, be the first 🎵|Aún no hay canciones, sé el primero 🎵|Pas encore de chansons, sois le premier 🎵|还没有歌曲，来当第一个吧 🎵|अभी कोई गाना नहीं, पहले बनें 🎵|Ainda sem músicas, seja o primeiro 🎵|Песен пока нет, будьте первым 🎵
+ما في بلاغات ✓|No reports ✓|Sin denuncias ✓|Aucun signalement ✓|没有举报 ✓|कोई रिपोर्ट नहीं ✓|Sem denúncias ✓|Жалоб нет ✓
+ما في رسائل لهلق، ابدأ إنت 👋|No messages yet, start the chat 👋|Aún no hay mensajes, empieza tú 👋|Pas encore de messages, lance la conversation 👋|还没有消息，你先开口吧 👋|अभी कोई संदेश नहीं, आप शुरू करें 👋|Ainda sem mensagens, comece você 👋|Сообщений пока нет, начните вы 👋
+ما في محادثات لهلق|No conversations yet|Aún no hay conversaciones|Pas encore de conversations|还没有聊天|अभी कोई बातचीत नहीं|Ainda sem conversas|Бесед пока нет
+ما في مقاطع بهاد الهاشتاق|No clips with this hashtag|No hay clips con este hashtag|Aucun clip avec ce hashtag|该话题下没有短片|इस हैशटैग में कोई क्लिप नहीं|Nenhum clipe com esta hashtag|Нет клипов с этим хештегом
+ما في مقاطع لهلق، كن أول واحد 🎬|No clips yet, be the first 🎬|Aún no hay clips, sé el primero 🎬|Pas encore de clips, sois le premier 🎬|还没有短片，来当第一个吧 🎬|अभी कोई क्लिप नहीं, पहले बनें 🎬|Ainda sem clipes, seja o primeiro 🎬|Клипов пока нет, будьте первым 🎬
+ما في منشورات بهاد الهاشتاق|No posts with this hashtag|No hay publicaciones con este hashtag|Aucune publication avec ce hashtag|该话题下没有帖子|इस हैशटैग में कोई पोस्ट नहीं|Nenhuma publicação com esta hashtag|Нет публикаций с этим хештегом
+ما في منشورات لهلق، كن أول واحد ✍️|No posts yet, be the first ✍️|Aún no hay publicaciones, sé el primero ✍️|Pas encore de publications, sois le premier ✍️|还没有帖子，来当第一个吧 ✍️|अभी कोई पोस्ट नहीं, पहले बनें ✍️|Ainda sem publicações, seja o primeiro ✍️|Публикаций пока нет, будьте первым ✍️
+ما قدرت أجيب الأغاني|Couldn't load songs|No pude cargar las canciones|Impossible de charger les chansons|无法加载歌曲|गाने लोड नहीं हो सके|Não foi possível carregar as músicas|Не удалось загрузить песни
+ما قدرت أجيب البلاغات|Couldn't load reports|No pude cargar las denuncias|Impossible de charger les signalements|无法加载举报|रिपोर्ट लोड नहीं हो सकीं|Não foi possível carregar as denúncias|Не удалось загрузить жалобы
+ما قدرت أجيب الرسائل|Couldn't load messages|No pude cargar los mensajes|Impossible de charger les messages|无法加载消息|संदेश लोड नहीं हो सके|Não foi possível carregar as mensagens|Не удалось загрузить сообщения
+ما قدرت أجيب المقاطع|Couldn't load clips|No pude cargar los clips|Impossible de charger les clips|无法加载短片|क्लिप्स लोड नहीं हो सकीं|Não foi possível carregar os clipes|Не удалось загрузить клипы
+ما قدرت أجيب المنشورات|Couldn't load posts|No pude cargar las publicaciones|Impossible de charger les publications|无法加载帖子|पोस्ट लोड नहीं हो सकीं|Não foi possível carregar as publicações|Не удалось загрузить публикации
+ما قدرت أقرأ الصورة|Couldn't read the image|No pude leer la imagen|Impossible de lire l'image|无法读取图片|फ़ोटो पढ़ नहीं सका|Não foi possível ler a imagem|Не удалось прочитать изображение
+ما لقيت حدا|Nobody found|No encontré a nadie|Personne trouvé|没有找到用户|कोई नहीं मिला|Ninguém encontrado|Никого не найдено
+ما لقيت شخص بهاد اليوزر|No one found with this username|No encontré a nadie con este usuario|Aucune personne avec ce nom d'utilisateur|没有找到该用户名的用户|इस यूज़रनेम का कोई नहीं मिला|Ninguém encontrado com este usuário|Пользователь с таким ником не найден
+ما لقيت شي|Nothing found|No encontré nada|Rien trouvé|没有找到内容|कुछ नहीं मिला|Nada encontrado|Ничего не найдено
+ما نشر شي لهلق|Nothing posted yet|Nada publicado todavía|Rien de publié pour l'instant|还没有发布内容|अभी कुछ पोस्ट नहीं किया|Nada publicado ainda|Пока ничего не опубликовано
+مجهول|Unknown|Desconocido|Inconnu|未知|अज्ञात|Desconhecido|Неизвестно
+محاولات كثيرة، استنى شوي وجرّب|Too many attempts, wait a bit and try again|Demasiados intentos, espera un poco|Trop de tentatives, attends un peu|尝试次数过多，请稍后再试|बहुत ज़्यादा कोशिशें, थोड़ा रुककर फिर करें|Muitas tentativas, aguarde um pouco|Слишком много попыток, подождите немного
+محتوى|Content|Contenido|Contenu|内容|सामग्री|Conteúdo|Контент
+محتوى جنسي|Sexual content|Contenido sexual|Contenu sexuel|色情内容|यौन सामग्री|Conteúdo sexual|Сексуальный контент
+محتوى مسيء أو كراهية|Offensive or hateful content|Contenido ofensivo o de odio|Contenu offensant ou haineux|冒犯或仇恨内容|अपमानजनक या नफ़रत भरी सामग्री|Conteúdo ofensivo ou de ódio|Оскорбительный контент или ненависть
+مشاركة|Share|Compartir|Partager|分享|साझा करें|Compartilhar|Поделиться
+مقطع|Clip|Clip|Clip|短片|क्लिप|Clipe|Клип
+ملف|Profile|Perfil|Profil|资料|प्रोफ़ाइल|Perfil|Профиль
+منشور|Post|Publicación|Publication|帖子|पोस्ट|Publicação|Публикация
+منشورات|Posts|Publicaciones|Publications|帖子|पोस्ट|Publicações|Публикации
+هاد اسمك الحالي|This is your current name|Este es tu nombre actual|C'est ton nom actuel|这是你当前的名称|यही आपका वर्तमान नाम है|Este é seu nome atual|Это ваше текущее имя
+هاد الإيميل مسجّل من قبل، سجّل دخول|This email is already registered, log in|Este correo ya está registrado, inicia sesión|Cet e-mail est déjà inscrit, connecte-toi|该邮箱已注册，请登录|यह ईमेल पहले से पंजीकृत है, लॉग इन करें|Este e-mail já está cadastrado, faça login|Эта почта уже зарегистрирована, войдите
+هاد اليوزر محجوز، باقي لك |This username is taken, you have |Este usuario está ocupado, te quedan |Ce nom est pris, il te reste |该用户名已被占用，你还剩 |यह यूज़रनेम लिया जा चुका है, आपके पास बचे हैं: |Este usuário está em uso, restam |Этот ник занят, осталось 
+هاد اليوزر محجوز، جرّب غيره|This username is taken, try another|Este usuario está ocupado, prueba otro|Ce nom est pris, essaie un autre|该用户名已被占用，请换一个|यह यूज़रनेम लिया जा चुका है, दूसरा आज़माएँ|Este usuário está em uso, tente outro|Этот ник занят, попробуйте другой
+هاد اليوزر محجوز، وخلصت محاولاتك. جرّب بعد |Username taken and you're out of attempts. Try after |Usuario ocupado y sin intentos. Prueba después del |Nom pris et plus d'essais. Réessaie après le |用户名已被占用且次数已用完。请在以下时间后重试：|यूज़रनेम लिया जा चुका है और कोशिशें खत्म हैं। इसके बाद करें: |Usuário em uso e sem tentativas. Tente depois de |Ник занят, попытки закончились. Повторите после 
+هاد يوزرك الحالي|This is your current username|Este es tu usuario actual|C'est ton nom d'utilisateur actuel|这是你当前的用户名|यही आपका वर्तमान यूज़रनेम है|Este é seu usuário atual|Это ваш текущий ник
+هاشتاقات|Hashtags|Hashtags|Hashtags|话题标签|हैशटैग|Hashtags|Хештеги
+هلق|now|ahora|maintenant|刚刚|अभी|agora|сейчас
+وصل البلاغ، شكراً ✓|Report received, thank you ✓|Denuncia recibida, gracias ✓|Signalement reçu, merci ✓|已收到举报，谢谢 ✓|रिपोर्ट मिल गई, धन्यवाद ✓|Denúncia recebida, obrigado ✓|Жалоба получена, спасибо ✓
+ينتهي الحظر في |The ban ends on |El bloqueo termina el |Le bannissement se termine le |封禁结束于 |प्रतिबंध समाप्त होगा: |O banimento termina em |Блокировка закончится 
+يوزرك الحالي: @|Your current username: @|Tu usuario actual: @|Ton nom d'utilisateur actuel : @|你当前的用户名：@|आपका वर्तमान यूज़रनेम: @|Seu usuário atual: @|Ваш текущий ник: @
+يوزرك خاص، يتغير من المالك فقط|Your username is special; only the owner can change it|Tu usuario es especial; solo el propietario puede cambiarlo|Ton nom est spécial ; seul le propriétaire peut le changer|你的用户名为专属，只有站长能修改|आपका यूज़रनेम खास है, केवल मालिक बदल सकता है|Seu usuário é especial; só o dono pode alterá-lo|Ваш ник особый, менять его может только владелец
+⚙️ الإعدادات|⚙️ Settings|⚙️ Ajustes|⚙️ Paramètres|⚙️ 设置|⚙️ सेटिंग्स|⚙️ Configurações|⚙️ Настройки
+✓ تتابعه|✓ Following|✓ Siguiendo|✓ Abonné|✓ 已关注|✓ फ़ॉलो कर रहे हैं|✓ Seguindo|✓ Вы подписаны
+✓ فك الحظر|✓ Unblock|✓ Desbloquear|✓ Débloquer|✓ 解除屏蔽|✓ अनब्लॉक करें|✓ Desbloquear|✓ Разблокировать
+✓ محظور|✓ Blocked|✓ Bloqueado|✓ Bloqué|✓ 已屏蔽|✓ ब्लॉक है|✓ Bloqueado|✓ Заблокирован
+👁️ شوف الملف|👁️ View profile|👁️ Ver perfil|👁️ Voir le profil|👁️ 查看资料|👁️ प्रोफ़ाइल देखें|👁️ Ver perfil|👁️ Открыть профиль
+👤 حسابي|👤 My account|👤 Mi cuenta|👤 Mon compte|👤 我的账号|👤 मेरा खाता|👤 Minha conta|👤 Мой аккаунт
+🔗 مشاركة|🔗 Share|🔗 Compartir|🔗 Partager|🔗 分享|🔗 साझा करें|🔗 Compartilhar|🔗 Поделиться
+🗑 احذف المحتوى|🗑 Delete content|🗑 Eliminar contenido|🗑 Supprimer le contenu|🗑 删除内容|🗑 सामग्री हटाएँ|🗑 Excluir conteúdo|🗑 Удалить контент
+🗑 حذف|🗑 Delete|🗑 Eliminar|🗑 Supprimer|🗑 删除|🗑 हटाएँ|🗑 Excluir|🗑 Удалить
+🗑 حذف المنشور|🗑 Delete post|🗑 Eliminar publicación|🗑 Supprimer la publication|🗑 删除帖子|🗑 पोस्ट हटाएँ|🗑 Excluir publicação|🗑 Удалить публикацию
+🚩 بلّغ عن المنشور|🚩 Report post|🚩 Denunciar publicación|🚩 Signaler la publication|🚩 举报帖子|🚩 पोस्ट की रिपोर्ट करें|🚩 Denunciar publicação|🚩 Пожаловаться на публикацию
+و| and | y | et | 和 | और | e | и 
+🌍 الدولة (اختياري)|🌍 Country (optional)|🌍 País (opcional)|🌍 Pays (facultatif)|🌍 国家/地区（可选）|🌍 देश (वैकल्पिक)|🌍 País (opcional)|🌍 Страна (необязательно)
+ابحث عن دولة…|Search for a country…|Buscar un país…|Rechercher un pays…|搜索国家/地区…|देश खोजें…|Buscar um país…|Поиск страны…
+اختر دولتك|Choose your country|Elige tu país|Choisis ton pays|选择你的国家/地区|अपना देश चुनें|Escolha seu país|Выберите страну
+بدون دولة|No country|Sin país|Aucun pays|不显示国家/地区|कोई देश नहीं|Sem país|Без страны
+ما لقيت دولة|No country found|No encontré ningún país|Aucun pays trouvé|没有找到国家/地区|कोई देश नहीं मिला|Nenhum país encontrado|Страна не найдена
+اللغة · |Language · |Idioma · |Langue · |语言 · |भाषा · |Idioma · |Язык · 
+اللغة|Language|Idioma|Langue|语言|भाषा|Idioma|Язык
+محاولات|attempts|intentos|essais|次|कोशिशें|tentativas|попыток`;
+  var D = {}, PRE = {};
+  ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
+  RAW.split('\n').forEach(function(line){
+    if(!line) return; var p = line.split('|'); if(p.length < 8) return; var k = p[0];
+    for(var i = 1; i < 8; i++){ var l = ORDER[i]; D[l][k] = p[i]; D[l][k.trim()] = D[l][k.trim()] || p[i]; if(/[\s@]$/.test(k)) PRE[l].push(k); }
+  });
+  ORDER.forEach(function(l){ PRE[l].sort(function(a, b){ return b.length - a.length; }); });
+  var UNITS = { en:['min','h','d'], es:['min','h','d'], fr:['min','h','j'], zh:['分钟','小时','天'], hi:['मिनट','घंटे','दिन'], pt:['min','h','d'], ru:['мин','ч','дн'] };
+  var DAYS = { en:['day','days'], es:['día','días'], fr:['jour','jours'], zh:['天','天'], hi:['दिन','दिन'], pt:['dia','dias'], ru:['день','дней'] };
+  var LANG = 'ar';
+  try{ LANG = localStorage.getItem('qasi-lang') || ''; }catch(e){}
+  if(!LANGS[LANG]){
+    LANG = 'ar';
+    try{ var nl = (navigator.language || 'ar').slice(0, 2).toLowerCase(); if(LANGS[nl] && nl !== 'ar') LANG = nl; }catch(e){}
+  }
+  function translate(s){
+    if(LANG === 'ar') return s;
+    var T = D[LANG], m = s.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2].replace(/\s+/g, ' ');
+    if(!core) return s;
+    var t = T[core]; if(t !== undefined) return m[1] + t + m[3];
+    var u = core.match(/^(\d+) (د|س|يوم)$/);
+    if(u){ var un = UNITS[LANG]; return m[1] + u[1] + ' ' + un[u[2] === 'د' ? 0 : u[2] === 'س' ? 1 : 2] + m[3]; }
+    u = core.match(/^(\d+) (يوم|أيام)$/);
+    if(u){ var dn = DAYS[LANG]; return m[1] + u[1] + ' ' + (u[1] === '1' ? dn[0] : dn[1]) + m[3]; }
+    var pre = PRE[LANG];
+    for(var i = 0; i < pre.length; i++){
+      if(s.indexOf(pre[i]) === 0){ var rest = s.slice(pre[i].length); if(T['محاولات']) rest = rest.replace(/محاولات|محاولة/g, T['محاولات']); return T[pre[i]] + rest; }
+    }
+    return s;
+  }
+  var R = new WeakMap(), ATTRS = ['placeholder', 'aria-label', 'title'], SKIP = { SCRIPT:1, STYLE:1, TEXTAREA:1, NOSCRIPT:1 };
+  function tx(n){
+    var cur = n.data, rec = R.get(n), src = (rec && cur === rec.out) ? rec.src : cur;
+    var out = LANG === 'ar' ? src : translate(src);
+    if(out !== cur) n.data = out;
+    R.set(n, { src:src, out:out });
+  }
+  function ta(el){
+    for(var i = 0; i < ATTRS.length; i++){
+      var a = ATTRS[i]; if(!el.hasAttribute(a)) continue;
+      var cur = el.getAttribute(a), rec = el['_q_' + a], src = (rec && cur === rec.out) ? rec.src : cur;
+      var out = LANG === 'ar' ? src : translate(src);
+      if(out !== cur) el.setAttribute(a, out);
+      el['_q_' + a] = { src:src, out:out };
+    }
+  }
+  function walk(root){
+    if(!root) return;
+    if(root.nodeType === 3){ if(root.parentNode && !SKIP[root.parentNode.nodeName] && !(root.parentNode.closest && root.parentNode.closest('[data-noi18n]'))) tx(root); return; }
+    if(root.nodeType !== 1 || root.nodeName === 'SCRIPT' || root.nodeName === 'STYLE' || (root.closest && root.closest('[data-noi18n]'))) return;
+    ta(root);
+    var w = document.createTreeWalker(root, 5, null), n;
+    while((n = w.nextNode())){
+      if(n.nodeType === 3){ var p = n.parentNode; if(p && !SKIP[p.nodeName] && !(p.closest && p.closest('[data-noi18n]'))) tx(n); }
+      else if(n.nodeName !== 'SCRIPT' && n.nodeName !== 'STYLE') ta(n);
+    }
+  }
+  var mo = new MutationObserver(function(ms){
+    for(var i = 0; i < ms.length; i++){
+      var m = ms[i];
+      if(m.type === 'childList'){ for(var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]); }
+      else if(m.type === 'characterData'){ var r = R.get(m.target); if(!(r && m.target.data === r.out) && m.target.parentNode && !SKIP[m.target.parentNode.nodeName]) tx(m.target); }
+      else if(m.type === 'attributes'){ var rr = m.target['_q_' + m.attributeName]; if(!(rr && m.target.getAttribute(m.attributeName) === rr.out)) ta(m.target); }
+    }
+  });
+  function apply(){
+    var h = document.documentElement; h.lang = LANG; h.dir = LANG === 'ar' ? 'rtl' : 'ltr'; h.classList.toggle('ltr', LANG !== 'ar');
+    walk(document.body);
+  }
+  function start(){ apply(); mo.observe(document.body, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:ATTRS }); }
+  var CODES = 'AF AX AL DZ AS AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BR BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT VA HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA SS ES LK SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VE VN VG VI WF EH YE ZM ZW'.split(' ');
+  var dn = {}; function names(l){ if(!dn[l]){ try{ dn[l] = new Intl.DisplayNames([LOC[l] || l], { type:'region' }); }catch(e){ dn[l] = { of:function(c){ return c; } }; } } return dn[l]; }
+  window.Q = {
+    LANGS: LANGS, ORDER: ORDER, CODES: CODES,
+    get lang(){ return LANG; },
+    loc: function(){ return LOC[LANG]; },
+    set: function(l){ if(!LANGS[l]) return; LANG = l; try{ localStorage.setItem('qasi-lang', l); }catch(e){} apply(); document.dispatchEvent(new Event('qlang')); },
+    cname: function(c){ try{ return names(LANG).of(c) || c; }catch(e){ return c; } },
+    cnameEn: function(c){ try{ return names('en').of(c) || c; }catch(e){ return c; } },
+    flag: function(c){ return String.fromCodePoint.apply(null, c.toUpperCase().split('').map(function(x){ return 127397 + x.charCodeAt(0); })); },
+    t: function(s){ return translate(s); }
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1356,7 +1782,7 @@ async function route(user){
     me = { uid:user.uid, name:u.name, username:u.username, unameAt:u.unameAt };
     const b = u.banUntil;
     if(b === -1 || (b && b > Date.now())){
-      $('banInfo').textContent = b === -1 ? 'الحظر دائم.' : 'ينتهي الحظر في ' + new Date(b).toLocaleDateString('ar');
+      $('banInfo').textContent = b === -1 ? 'الحظر دائم.' : 'ينتهي الحظر في ' + new Date(b).toLocaleDateString(Q.loc());
       show('s-banned'); return;
     }
     flashGo(); openHome(true);
@@ -1943,7 +2369,7 @@ async function openProfile(uid){
   const [d, p] = await Promise.all([get(R('directory/' + uid)).then(s => s.val() || {}).catch(() => ({})), getProf(uid)]);
   if(profUid !== uid) return;
   const name = d.name || '—';
-  $('pName').textContent = name; $('pUser').textContent = (d.username ? '@' + d.username : '') + (p.city ? ' · 📍 ' + p.city : ''); $('pPill').textContent = d.username ? '@' + d.username : '';
+  $('pName').textContent = name; $('pUser').textContent = (d.username ? '@' + d.username : '') + ((p.country || p.city) ? ' · ' + ((p.country || 'SY') && Q.flag(p.country || 'SY') + ' ' + Q.cname(p.country || 'SY')) + (p.city ? ' · ' + p.city : '') : ''); $('pPill').textContent = d.username ? '@' + d.username : '';
   $('pBio').textContent = p.bio || ''; $('pBio').classList.toggle('hidden', !p.bio);
   $('pAvBox').append(avatarEl(uid, name, 'xl'));
   $('pMsg').onclick = () => openThread({ uid, name, username: d.username });
@@ -2057,26 +2483,26 @@ $('clipFile').onchange = async e => {
 const MONTH = 30*864e5;
 $('chgToggle').onclick = ()=>{
   if(!toggleFold($('chgBox'))) return;
-  const next = me.unameAt && me.unameAt + MONTH > Date.now() ? new Date(me.unameAt + MONTH).toLocaleDateString('ar') : null;
+  const next = me.unameAt && me.unameAt + MONTH > Date.now() ? new Date(me.unameAt + MONTH).toLocaleDateString(Q.loc()) : null;
   $('chgInfo').textContent = 'يوزرك الحالي: @' + me.username + (next ? ' — تقدر تغيّره بعد ' + next : '');
   $('chgMsg').textContent = '';
 };
 $('chgBtn').onclick = async ()=>{
   const h = $('chgUser').value.trim().replace(/^@/,'').toLowerCase(), m = $('chgMsg');
   if(!isAdmin && !HANDLE.test(me.username)){ m.textContent = 'يوزرك خاص، يتغير من المالك فقط'; return; }
-  if(!isAdmin && me.unameAt && me.unameAt + MONTH > Date.now()){ m.textContent = 'تقدر تغيّره بعد ' + new Date(me.unameAt + MONTH).toLocaleDateString('ar'); return; }
+  if(!isAdmin && me.unameAt && me.unameAt + MONTH > Date.now()){ m.textContent = 'تقدر تغيّره بعد ' + new Date(me.unameAt + MONTH).toLocaleDateString(Q.loc()); return; }
   if(!okH(h)){ m.textContent = 'اليوزر: 3 أحرف إنجليزية أو أكثر'; return; }
   if(h === me.username){ m.textContent = 'هاد يوزرك الحالي'; return; }
   const btn = $('chgBtn'); btn.disabled = true; m.textContent = '';
   try{
     let at = {n:0,t:0}; try{ const v = (await get(R('attempts/' + me.uid))).val(); if(v && typeof v === 'object') at = v; }catch(e){}
     if(at.t && Date.now() - at.t > MONTH) at = {n:0,t:0};
-    if(!isAdmin && at.n >= 5){ m.textContent = 'خلصت محاولاتك، جرّب مرة تانية بعد ' + new Date(at.t + MONTH).toLocaleDateString('ar'); return; }
+    if(!isAdmin && at.n >= 5){ m.textContent = 'خلصت محاولاتك، جرّب مرة تانية بعد ' + new Date(at.t + MONTH).toLocaleDateString(Q.loc()); return; }
     try{ await set(R('usernames/' + h), me.uid); }
     catch(e){
       const n = at.n + 1, t0 = at.t || Date.now();
       try{ await set(R('attempts/' + me.uid), { n, t:t0 }); }catch(_){}
-      m.textContent = n >= 5 ? 'هاد اليوزر محجوز، وخلصت محاولاتك. جرّب بعد ' + new Date(t0 + MONTH).toLocaleDateString('ar') : 'هاد اليوزر محجوز، باقي لك ' + (5 - n) + ' محاولات';
+      m.textContent = n >= 5 ? 'هاد اليوزر محجوز، وخلصت محاولاتك. جرّب بعد ' + new Date(t0 + MONTH).toLocaleDateString(Q.loc()) : 'هاد اليوزر محجوز، باقي لك ' + (5 - n) + ' محاولات';
       return;
     }
     await update(R('users/' + me.uid), { username:h, unameAt:serverTimestamp() });
@@ -2205,6 +2631,31 @@ async function loadDir(){
 }
 function openMsgs(){ show('s-msg'); $('msgQ').value = ''; peerNow = null; subMail(); renderConvs(); refreshMsgs(); loadDir(); }
 
+/* ---------- الدولة واللغة ---------- */
+let meCountry = '';
+function paintCty(){
+  const b = $('meCtyBtn');
+  b.textContent = meCountry ? Q.flag(meCountry) + ' ' + Q.cname(meCountry) : '🌍 الدولة (اختياري)';
+  $('meCity').classList.toggle('hidden', meCountry !== 'SY');
+}
+function renderCty(){
+  const q = norm($('ctyQ').value), l = $('ctyList'); l.textContent = '';
+  const all = Q.CODES.map(c => ({ c, n:Q.cname(c), e:Q.cnameEn(c) })).sort((a, b) => a.n.localeCompare(b.n, Q.loc()));
+  const sy = all.find(x => x.c === 'SY'), list = [sy, ...all.filter(x => x.c !== 'SY')];
+  const hit = list.filter(x => !q || norm(x.n).includes(q) || norm(x.e).includes(q) || x.c.toLowerCase() === q);
+  hit.forEach(x => { const b = mk('button', 'ghost', Q.flag(x.c) + ' ' + x.n); b.setAttribute('data-noi18n', ''); b.onclick = () => { meCountry = x.c; if(x.c !== 'SY') $('meCity').value = ''; paintCty(); $('ctyBg').classList.remove('show'); }; l.append(b); });
+  if(!hit.length) l.append(mk('p', 'small', 'ما لقيت دولة'));
+}
+$('meCtyBtn').onclick = () => { $('ctyQ').value = ''; renderCty(); $('ctyBg').classList.add('show'); };
+$('ctyQ').oninput = renderCty;
+$('ctyCancel').onclick = () => $('ctyBg').classList.remove('show');
+$('ctyClear').onclick = () => { meCountry = ''; $('meCity').value = ''; paintCty(); $('ctyBg').classList.remove('show'); };
+function langLabels(){ $('langNow').textContent = Q.LANGS[Q.lang]; $('loginLangName').textContent = Q.LANGS[Q.lang]; }
+function langMenu(){ openMenu(Q.ORDER.map(k => [Q.LANGS[k] + (k === Q.lang ? '  ✓' : ''), () => { Q.set(k); }])); }
+$('setLang').onclick = langMenu; $('loginLang').onclick = langMenu;
+document.addEventListener('qlang', () => { langLabels(); paintCty(); if(!$('ctyBg').classList.contains('show')) return; renderCty(); });
+langLabels();
+
 /* ---------- حسابي ---------- */
 function openMe(){
   show('s-edit');
@@ -2213,7 +2664,7 @@ function openMe(){
   $('spBox').classList.toggle('hidden', !isAdmin); $('spMsg').textContent = '';
   const box = $('meAvBox'); box.textContent = ''; box.append(avatarEl(me.uid, me.name, 'xl'));
   paintBanner($('meBanner'), me.uid);
-  getProf(me.uid).then(p => { $('meBio').value = p.bio || ''; $('meCity').value = p.city || ''; });
+  getProf(me.uid).then(p => { $('meBio').value = p.bio || ''; meCountry = p.country || (p.city ? 'SY' : ''); $('meCity').value = p.city || ''; paintCty(); });
 }
 function openSettings(){
   show('s-settings'); paintTheme();
@@ -2250,10 +2701,11 @@ $('bioBtn').onclick = async () => {
   const bio = $('meBio').value.trim().slice(0, 150), m = $('meMsg'), btn = $('bioBtn'); m.classList.remove('ok');
   btn.disabled = true;
   try{
-    const city = $('meCity').value, oldP = await getProf(me.uid), upd = { bio: bio || null, t: Date.now() };
+    const city = meCountry === 'SY' ? $('meCity').value : '', oldP = await getProf(me.uid), upd = { bio: bio || null, t: Date.now() };
     if(city !== (oldP.city || '')) upd.city = city || null;
+    if(meCountry !== (oldP.country || '')) upd.country = meCountry || null;
     await update(R('profiles/' + me.uid), upd);
-    const old = oldP; const nw = { ...old }; if(bio) nw.bio = bio; else delete nw.bio; if(city) nw.city = city; else delete nw.city; profCache[me.uid] = Promise.resolve(nw);
+    const old = oldP; const nw = { ...old }; if(bio) nw.bio = bio; else delete nw.bio; if(city) nw.city = city; else delete nw.city; if(meCountry) nw.country = meCountry; else delete nw.country; profCache[me.uid] = Promise.resolve(nw);
     m.textContent = 'انحفظ ✓'; m.classList.add('ok'); burstAt(btn, 30);
   }catch(e){ m.textContent = 'ما انحفظت: ' + (e.code || e.message); }
   finally{ btn.disabled = false; }
@@ -2329,7 +2781,7 @@ async function wipeMe(){
 }
 $('delBtn').onclick = async () => {
   const m = $('delMsg'), btn = $('delBtn');
-  if($('delConfirm').value.trim() !== 'احذف'){ m.textContent = 'اكتب كلمة: احذف'; return; }
+  if(!/^(احذف|delete)$/i.test($('delConfirm').value.trim())){ m.textContent = 'اكتب كلمة: احذف'; return; }
   btn.disabled = true; m.textContent = 'تأكيد هويتك…';
   try{
     const user = auth.currentUser;
