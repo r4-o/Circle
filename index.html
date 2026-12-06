@@ -491,6 +491,34 @@
   .tabs button.on svg{animation:likePop .45s ease}
   .ctyrow,.urow{transition:background .2s,transform .15s}
   .ctyrow:active,.urow:active,.crow:active{transform:scale(.98)}
+
+  /* ---------- قائمة الضغطة الطويلة ---------- */
+  .cmsg,.post{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .cx{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,0);opacity:0;transition:opacity .25s,background .25s;touch-action:none}
+  .cx.show{opacity:1;background:rgba(0,0,0,.5)}
+  .cx.hidden{display:none}
+  .cxbg{position:absolute;inset:0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .cxbar,.cxprev,.cxmenu{position:absolute;z-index:1}
+  .cxbar{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:32px;background:rgba(var(--sol),.94);border:1px solid rgba(var(--w),.16);box-shadow:0 10px 40px #0008;max-width:calc(100vw - 28px);transform-origin:bottom center;transform:scale(.4) translateY(30px);opacity:0;transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+  .cx.show .cxbar{transform:none;opacity:1}
+  .cxrow{display:flex;gap:2px;justify-content:center}
+  .cxrow2{display:none}.cxbar.open .cxrow2{display:flex}
+  .cxe{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:44px;text-align:center;cursor:pointer;flex:none;opacity:0;transform:scale(.3) translateY(14px);transition:transform .15s}
+  .cx.show .cxe{animation:rowIn .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.08s + var(--i,0) * 35ms)}
+  .cxe:active{transform:scale(1.35) !important}
+  .cxe.on{background:rgba(var(--ac),.25);box-shadow:0 0 0 1px rgba(var(--ac),.6)}
+  .cxe.cxplus{font-size:26px;color:var(--muted);font-weight:300}
+  .cxprev{pointer-events:none;overflow:hidden;border-radius:18px;transform:scale(.96);transition:transform .35s cubic-bezier(.3,1.4,.5,1);box-shadow:0 14px 50px #0009}
+  .cx.show .cxprev{transform:scale(1)}
+  .cxprev > *{margin:0 !important;max-width:none !important;width:100% !important;animation:none !important;opacity:1 !important;transform:none !important}
+  .cxmenu{min-width:230px;padding:6px;border-radius:24px;background:rgba(var(--sol),.94);border:1px solid rgba(var(--w),.16);box-shadow:0 10px 40px #0008;transform-origin:top center;transform:scale(.7) translateY(-14px);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+  .cx.show .cxmenu{transform:none;opacity:1}
+  .cxi{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 16px;border-radius:16px;font-size:16px;color:var(--text);cursor:pointer;text-align:start;font-family:inherit}
+  .cxi:active{background:rgba(var(--w),.12)}
+  .cxi.bad{color:#ff6b86}
+  .rx{display:inline-block;margin-top:5px;padding:1px 9px;border-radius:99px;font-size:13px;background:rgba(var(--w),.12);border:1px solid rgba(var(--w),.2);cursor:pointer;animation:badgePop .4s cubic-bezier(.3,1.6,.5,1)}
+  .rx.mine{border-color:rgba(var(--ac),.6);background:rgba(var(--ac),.16)}
+  .post .rx{margin:6px 0 0}
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:rgba(var(--sol),.92);color:var(--text);padding:10px 18px;border-radius:99px;border:1px solid rgba(var(--w),.18);z-index:120;opacity:0;pointer-events:none;transition:.3s;font-size:14px}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -1019,6 +1047,7 @@ apply();})();</script>
   <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
   <div class="rowbtns"><button id="cropOk">تم ✓</button><button class="ghost" id="cropCancel">إلغاء</button></div>
 </div></div>
+<div class="cx hidden" id="cx"></div>
 <div class="sheetbg" id="actBg"><div class="sheet"><div id="actList"></div><button class="ghost" id="actCancel">إلغاء</button></div></div>
 <div class="toast" id="toast"></div>
 <div class="sheetbg" id="sheetBg"><div class="sheet" id="sheet">
@@ -1384,7 +1413,16 @@ apply();})();</script>
 مفعّلة|On|Activadas|Activées|已开启|चालू|Ativadas|Включены
 مطفأة|Off|Desactivadas|Désactivées|已关闭|बंद|Desativadas|Выключены
 المتصفح ما يدعم الإشعارات|This browser doesn't support notifications|Este navegador no admite notificaciones|Ce navigateur ne prend pas en charge les notifications|此浏览器不支持通知|यह ब्राउज़र सूचनाएँ सपोर्ट नहीं करता|Este navegador não suporta notificações|Этот браузер не поддерживает уведомления
-ما انسمح بالإشعارات من المتصفح|Notifications weren't allowed in the browser|No se permitieron las notificaciones en el navegador|Les notifications n'ont pas été autorisées dans le navigateur|浏览器未允许通知|ब्राउज़र में सूचनाओं की अनुमति नहीं मिली|As notificações não foram permitidas no navegador|Уведомления не разрешены в браузере`;
+ما انسمح بالإشعارات من المتصفح|Notifications weren't allowed in the browser|No se permitieron las notificaciones en el navegador|Les notifications n'ont pas été autorisées dans le navigateur|浏览器未允许通知|ब्राउज़र में सूचनाओं की अनुमति नहीं मिली|As notificações não foram permitidas no navegador|Уведомления не разрешены в браузере
+↩️ رد|↩️ Reply|↩️ Responder|↩️ Répondre|↩️ 回复|↩️ जवाब दें|↩️ Responder|↩️ Ответить
+📋 نسخ|📋 Copy|📋 Copiar|📋 Copier|📋 复制|📋 कॉपी करें|📋 Copiar|📋 Копировать
+🚩 بلّغ|🚩 Report|🚩 Denunciar|🚩 Signaler|🚩 举报|🚩 रिपोर्ट करें|🚩 Denunciar|🚩 Пожаловаться
+🗑 حذف عندي|🗑 Delete for you|🗑 Eliminar para mí|🗑 Supprimer pour moi|🗑 仅为我删除|🗑 मेरे लिए हटाएँ|🗑 Excluir para mim|🗑 Удалить у меня
+💬 تعليق|💬 Comment|💬 Comentar|💬 Commenter|💬 评论|💬 टिप्पणी|💬 Comentar|💬 Комментарий
+★ حفظ|★ Save|★ Guardar|★ Enregistrer|★ 保存|★ सहेजें|★ Salvar|★ Сохранить
+★ إزالة من المحفوظات|★ Remove from saved|★ Quitar de guardados|★ Retirer des enregistrés|★ 从收藏移除|★ सहेजे हुए से हटाएँ|★ Remover dos salvos|★ Убрать из сохранённых
+تم النسخ ✓|Copied ✓|Copiado ✓|Copié ✓|已复制 ✓|कॉपी हो गया ✓|Copiado ✓|Скопировано ✓
+ما انحفظ التفاعل|Reaction not saved|No se guardó la reacción|Réaction non enregistrée|反应未保存|प्रतिक्रिया सहेजी नहीं गई|Reação não salva|Реакция не сохранена`;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
   RAW.split('\n').forEach(function(line){
@@ -1791,7 +1829,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ [inboxOff, sentOff, notifOff, songsOff, postsOff, likesOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = notifOff = songsOff = postsOff = likesOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; notifData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ [inboxOff, sentOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -2337,6 +2375,20 @@ function postEl(id, p, i){
     openMenu(items); };
   head.append(more);
   col.append(acts); row.append(av, col); box.append(row);
+  box._acts = acts;
+  box._ctx = () => {
+    const liked = !!(likesData[id] && likesData[id][me.uid]);
+    return { cur:() => liked ? '❤️' : myReact(id),
+      react:e => { if(e === '❤️'){ set(R('likes/' + id + '/' + me.uid), liked ? null : true).then(() => { if(!liked) notify(p.uid, 'l', { pid:id, key:'l_' + id + '_' + me.uid }); }).catch(() => {}); } else setReact(id, e); },
+      items:[
+        ['💬 تعليق', () => cb.click()],
+        [saveSet[id] ? '★ إزالة من المحفوظات' : '★ حفظ', () => toggleSave(id)],
+        ['🔗 مشاركة', () => sharePost(p)],
+        ...((p.text || p.title) ? [['📋 نسخ', () => copyTxt(p.text || p.title)]] : []),
+        ...(p.uid !== me.uid ? [['🚩 بلّغ', () => askReport({ kind:'p', cid:id, target:p.uid, name:p.by, user:p.byUser, text:p.text || p.title || '' })]] : []),
+        ...((p.uid === me.uid || isAdmin) ? [['🗑 حذف المنشور', () => delPost(id, p), true]] : [])
+      ] };
+  };
   box._lb = lb; box._tm = tm; box._sv = sv; box._cb = cb; box._cid = id; box._cp = p;
   cmtUI(box, id, p);
   return box;
@@ -2348,6 +2400,7 @@ function updPost(n, id, p){
   n._lb.innerHTML = ICO.heart + (likes.length ? '<span>' + likes.length + '</span>' : '');
   n._tm.textContent = ago(p.t);
   if(n._sv) n._sv.className = 'act' + (saveSet[id] ? ' saved' : '');
+  if(n._rx) n._rx.remove(); n._rx = rxEl(id); if(n._rx && n._acts) n._acts.before(n._rx);
 }
 async function delPost(id, p){
   if(!confirm('تحذف المنشور؟')) return;
@@ -2383,6 +2436,12 @@ function openHome(first){
   if(!blocksOff) blocksOff = onValue(R('blocks/' + me.uid), snap => { blockSet = snap.val() || {}; renderPosts(); renderProfPosts(); renderClips(); renderSongs(); renderBlocked(); }, () => {});
   subMail(); subNotifs();
   if(!likesOff) likesOff = onValue(R('likes'), snap => { likesData = snap.val() || {}; if(!likesReady){ likesReady = true; rescoreNow = true; } renderPosts(); renderProfPosts(); }, () => {});
+  if(!reactsOff) reactsOff = onValue(R('reacts'), snap => {
+    reactsData = snap.val() || {};
+    if(!$('s-chat').classList.contains('hidden')) paintChat();
+    if(!$('s-thread').classList.contains('hidden') && peerNow) renderThread(false);
+    renderPosts(); renderProfPosts();
+  }, () => {});
   renderPosts();
 }
 
@@ -2671,7 +2730,7 @@ function renderConvs(){
 }
 let convFirst = false;
 function renderThread(first){
-  const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
+  const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
   l.textContent = '';
   const c = convs().find(x => x.uid === peerNow.uid), items = c ? c.items : [];
   const keys = [];
@@ -2681,11 +2740,22 @@ function renderThread(first){
     const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); b.append(mk('div', '', m.text));
     const cb = mk('div', 'cb', ago(m.t));
     if(!m.mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text, after:() => { r.textContent = '✓'; r.disabled = true; } }); cb.append(r); }
+    const rid = dmId(peerNow.uid, m.t), rx = rxEl(rid); if(rx) b.append(rx);
     b.append(cb); l.append(b);
+    b._ctx = () => ({ react:e => setReact(rid, e), cur:() => myReact(rid), items:[
+      ['↩️ رد', () => replyTo($('thIn'), m.mine ? '' : (peerNow.name || peerNow.username), m.text)],
+      ['📋 نسخ', () => copyTxt(m.text)],
+      ...(!m.mine ? [['🚩 بلّغ', () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text })]] : []),
+      ['🗑 حذف عندي', () => delAnim(b, () => delMine(m)), true]
+    ] });
   });
   thSeen = new Set(keys);
   if(c && c.lastIn) markRead(peerNow.uid, c.lastIn.t);
-  if(first) l.scrollTop = l.scrollHeight; else if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' });
+  if(first) l.scrollTop = l.scrollHeight; else if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
+}
+function delMine(m){
+  if(String(m.id).startsWith('l')){ const d = { ...sentData }; delete d[m.id]; sentData = d; refreshMsgs(); return; }
+  set(R((m.mine ? 'sent/' : 'mail/') + me.uid + '/' + m.id), null).catch(() => toast('ما انحذفت'));
 }
 function openThread(peer){
   peerNow = peer; thSeen = null; show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
@@ -3147,6 +3217,75 @@ function cmtUI(box, id, p){
   send.onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
 }
 
+
+/* ---------- تفاعلات + قائمة الضغطة الطويلة ---------- */
+let reactsData = {}, reactsOff = null;
+const RX1 = ['❤️','😂','😮','😢','😡','👍'], RX2 = ['🔥','👏','🙏','😍','🤣','🥲','💔','🎉','😎','🤝','🤔','😴'];
+const dmId = (peer, t) => 'd_' + [me.uid, peer].sort().join('_') + '_' + t;
+const myReact = id => (reactsData[id] || {})[me.uid];
+function setReact(id, e){ const cur = myReact(id); set(R('reacts/' + id + '/' + me.uid), cur === e ? null : e).catch(() => toast('ما انحفظ التفاعل')); }
+function rxEl(id){
+  const r = reactsData[id]; if(!r) return null;
+  const cnt = {}; Object.entries(r).forEach(([u, e]) => { if(!blockSet[u]) cnt[e] = (cnt[e] || 0) + 1; });
+  const es = Object.entries(cnt).sort((a, b) => b[1] - a[1]); if(!es.length) return null;
+  const n = mk('div', 'rx' + (myReact(id) ? ' mine' : '')), tot = es.reduce((a, x) => a + x[1], 0);
+  n.textContent = es.slice(0, 3).map(x => x[0]).join('') + (tot > 1 ? ' ' + tot : ''); n.setAttribute('data-noi18n', '');
+  n.onclick = ev => { ev.stopPropagation(); if(myReact(id)) setReact(id, myReact(id)); };
+  return n;
+}
+function cxClose(){ const o = $('cx'); if(o.classList.contains('hidden')) return; o.classList.remove('show'); setTimeout(() => { if(!o.classList.contains('show')){ o.textContent = ''; o.classList.add('hidden'); } }, 280); }
+function openCtx(el, cfg){
+  const o = $('cx'); o.textContent = ''; o.classList.remove('hidden', 'show');
+  const bg = mk('div', 'cxbg'); bg.onclick = cxClose; o.append(bg);
+  const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, pad = 14;
+  const prev = mk('div', 'cxprev'), menu = mk('div', 'cxmenu'); let bar = null;
+  const cl = el.cloneNode(true); cl.classList.remove('new', 'gone'); cl.querySelectorAll('.cmts,video,button.more').forEach(x => x.remove()); prev.append(cl);
+  prev.style.width = r.width + 'px';
+  if(cfg.react){
+    bar = mk('div', 'cxbar'); const r1 = mk('div', 'cxrow'), r2 = mk('div', 'cxrow cxrow2'), cur = cfg.cur ? cfg.cur() : null;
+    const eb = (e, i) => { const b = mk('button', 'cxe' + (cur === e ? ' on' : ''), e); b.style.setProperty('--i', i); b.setAttribute('data-noi18n', ''); b.onclick = ev => { ev.stopPropagation(); cxClose(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} cfg.react(e); }; return b; };
+    RX1.forEach((e, i) => r1.append(eb(e, i)));
+    const pl = mk('button', 'cxe cxplus', '+'); pl.style.setProperty('--i', 6); pl.onclick = ev => { ev.stopPropagation(); bar.classList.toggle('open'); pl.textContent = bar.classList.contains('open') ? '–' : '+'; place(); }; r1.append(pl);
+    RX2.forEach((e, i) => r2.append(eb(e, i)));
+    bar.append(r1, r2); o.append(bar);
+  }
+  cfg.items.forEach(([lb, fn, bad]) => { const b = mk('button', 'cxi' + (bad ? ' bad' : ''), lb); b.onclick = ev => { ev.stopPropagation(); cxClose(); setTimeout(fn, 160); }; menu.append(b); });
+  o.append(prev, menu);
+  function place(){
+    const bh = bar ? bar.offsetHeight : 0, mh = menu.offsetHeight, gap = 10;
+    let ph = Math.min(r.height, H * .42);
+    const room = H - 2 * 24 - bh - mh - 2 * gap; if(ph > room) ph = Math.max(60, room);
+    prev.style.height = ph + 'px';
+    const total = bh + (bh ? gap : 0) + ph + gap + mh;
+    let top = r.top - (bh ? bh + gap : 0); top = Math.max(24, Math.min(top, H - total - 24));
+    const right = r.left + r.width / 2 > W / 2;
+    const fit = (w, ref) => Math.max(pad, Math.min(right ? r.left + r.width - w : r.left, W - pad - w));
+    if(bar){ bar.style.top = top + 'px'; bar.style.left = fit(bar.offsetWidth) + 'px'; }
+    const pt = top + (bh ? bh + gap : 0);
+    prev.style.top = pt + 'px'; prev.style.left = Math.max(pad, Math.min(r.left, W - pad - r.width)) + 'px';
+    menu.style.top = pt + ph + gap + 'px'; menu.style.left = fit(menu.offsetWidth) + 'px';
+  }
+  place(); requestAnimationFrame(() => { o.classList.add('show'); });
+  try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
+}
+(function(){
+  let t = null, sx = 0, sy = 0, el = null, fired = 0;
+  const cancel = () => { clearTimeout(t); t = null; };
+  document.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    const n = e.target.closest && e.target.closest('.cmsg,.post'); if(!n || !n._ctx || e.target.closest('button,input,textarea,a,video,.cmts,.rx')) return;
+    el = n; sx = e.clientX; sy = e.clientY; cancel();
+    t = setTimeout(() => { t = null; fired = Date.now(); const c = n._ctx(); if(c) openCtx(n, c); }, 480);
+  }, { passive:true });
+  document.addEventListener('pointermove', e => { if(t && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); }, { passive:true });
+  ['pointerup', 'pointercancel', 'scroll'].forEach(k => document.addEventListener(k, cancel, { passive:true, capture:true }));
+  document.addEventListener('contextmenu', e => { const n = e.target.closest && e.target.closest('.cmsg,.post'); if(n && n._ctx){ e.preventDefault(); if(Date.now() - fired > 700){ fired = Date.now(); cancel(); const c = n._ctx(); if(c) openCtx(n, c); } } });
+  document.addEventListener('click', e => { if(Date.now() - fired < 500){ e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') cxClose(); });
+})();
+const copyTxt = t => { try{ navigator.clipboard.writeText(t).then(() => toast('تم النسخ ✓')).catch(() => {}); }catch(_){} };
+function replyTo(inp, who, text){ inp.value = '↩ ' + (who || '') + ': «' + String(text).slice(0, 40) + (String(text).length > 40 ? '…' : '') + '» '; inp.focus(); }
+
 /* ---------- شات عام ---------- */
 let chatData = {};
 const fx = (el, c, ms) => { if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms || 600); };
@@ -3154,7 +3293,7 @@ const stagger = box => { [...box.children].forEach((c, i) => c.style.setProperty
 const delAnim = (el, fn) => { if(el){ el.classList.add('gone'); setTimeout(fn, 280); } else fn(); };
 let chatSeen = null, chatLoaded = false;
 function paintChat(){
-  const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
+  const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
   l.textContent = '';
   const es = Object.entries(chatData).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
   if(!es.length) l.append(mk('p', 'small', 'ما في رسائل لهلق، ابدأ إنت 👋'));
@@ -3164,10 +3303,16 @@ function paintChat(){
     const cb = mk('div', 'cb', ago(c.t));
     if(!mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'h', cid:k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' }); cb.append(r); }
     if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
-    m.append(w, mk('div', '', c.text || ''), cb); l.append(m);
+    m.append(w, mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); m.append(cb); l.append(m);
+    m._ctx = () => ({ react:e => setReact(k, e), cur:() => myReact(k), items:[
+      ['↩️ رد', () => replyTo($('chatIn'), c.by, c.text || '')],
+      ['📋 نسخ', () => copyTxt(c.text || '')],
+      ...(!mine ? [['🚩 بلّغ', () => askReport({ kind:'h', cid:k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' })]] : []),
+      ...((mine || isAdmin) ? [['🗑 حذف', () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})), true]] : [])
+    ] });
   });
   chatSeen = new Set(es.map(e => e[0]));
-  if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' });
+  if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
 }
 function openChat(){
   chatSeen = null; if(!chatOff) chatLoaded = false; show('s-chat'); $('chatMsg').textContent = '';
