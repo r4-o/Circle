@@ -465,6 +465,32 @@
   .ptabs button.on{color:var(--text);border-bottom-color:var(--gold) !important}
   .post .acts button.saved{color:var(--gold2);border-color:rgba(var(--ac),.6)}
   .phead .more{width:auto;margin:0;padding:2px 10px;font-size:20px;background:none;border:0;box-shadow:none;color:var(--muted);line-height:1}
+
+  /* ---------- حركات الرسائل والقوائم ---------- */
+  @keyframes msgIn{0%{opacity:0;transform:translateY(18px) scale(.82)}60%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
+  @keyframes msgOut{to{opacity:0;transform:scale(.8);max-height:0;padding-top:0;padding-bottom:0;margin:-3px 0;border-width:0}}
+  @keyframes rowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes rowBump{0%{background:rgba(var(--ac),.28)}100%{background:transparent}}
+  @keyframes sendFly{0%{transform:scale(1)}25%{transform:scale(.78) translateY(2px)}60%{transform:scale(1.18) translateY(-3px);box-shadow:0 0 22px rgba(var(--ac),.8)}100%{transform:scale(1)}}
+  @keyframes badgePop{0%{transform:scale(.3)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+  @keyframes bellRing{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}35%{transform:rotate(-16deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+  @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,.7)}100%{box-shadow:0 0 0 12px rgba(255,77,109,0)}}
+  @keyframes typeDot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+  .cmsg.new{animation:msgIn .45s cubic-bezier(.2,1.2,.4,1) both}
+  .cmsg.gone,.citem.gone{animation:msgOut .3s ease-in forwards;overflow:hidden;pointer-events:none}
+  .citem.new{animation:msgIn .4s cubic-bezier(.2,1.2,.4,1) both}
+  .stag > *{animation:rowIn .45s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+  .crow.bump{animation:rowBump 1.2s ease-out}
+  .cform button.fly{animation:sendFly .5s cubic-bezier(.3,1.3,.5,1)}
+  .hbtn.ring svg{transform-origin:50% 12%;animation:bellRing .8s ease-in-out}
+  #bellN.pop{animation:badgePop .45s cubic-bezier(.3,1.6,.5,1)}
+  .tabs button.dot::before{animation:dotPulse 1.8s ease-out infinite}
+  .typing{display:inline-flex;gap:4px;align-items:center}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--gold2);animation:typeDot 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  .tabs button.on svg{animation:likePop .45s ease}
+  .ctyrow,.urow{transition:background .2s,transform .15s}
+  .ctyrow:active,.urow:active,.crow:active{transform:scale(.98)}
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:rgba(var(--sol),.92);color:var(--text);padding:10px 18px;border-radius:99px;border:1px solid rgba(var(--w),.18);z-index:120;opacity:0;pointer-events:none;transition:.3s;font-size:14px}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -2589,7 +2615,7 @@ $('nameBtn').onclick = async ()=>{
 };
 
 /* ---------- الرسائل: قائمة محادثات + شاشة محادثة ---------- */
-let mailData = {}, sentData = {}, sentOff = null, peerNow = null;
+let mailData = {}, sentData = {}, sentOff = null, peerNow = null, thSeen = null, convSig = null;
 const readKey = () => 'qasi-read-' + me.uid;
 const readMap = () => { try{ return JSON.parse(localStorage.getItem(readKey()) || '{}'); }catch(_){ return {}; } };
 const markRead = (uid, t) => { try{ const m = readMap(); if((m[uid] || 0) >= t) return; m[uid] = t; localStorage.setItem(readKey(), JSON.stringify(m)); }catch(_){} };
@@ -2621,6 +2647,7 @@ function convRow(av, title, sub, time, unread, fn){
 }
 function renderConvs(){
   const box = $('convList'); box.textContent = '';
+  const sig = {}; 
   const q = norm($('msgQ').value.replace(/^@/, '')), rm = readMap(), list = convs();
   if(!q){
     const g = mk('div', 'av lg globe', '🌍');
@@ -2630,30 +2657,38 @@ function renderConvs(){
   list.filter(c => !q || norm(c.name || '').includes(q) || norm(c.username || '').startsWith(q)).forEach(c => {
     seen.add(c.uid);
     const l = c.last, name = c.name || ('@' + c.username);
-    box.append(convRow(avatarEl(c.uid, name, 'lg'), name, (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username })));
+    const row = convRow(avatarEl(c.uid, name, 'lg'), name, (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
+    sig[c.uid] = l.t; if(convSig && convSig[c.uid] !== l.t) row.classList.add('bump');
+    box.append(row);
   });
   if(q && dir){
     const more = dir.filter(d => d.uid !== me.uid && !seen.has(d.uid) && (norm(d.name).includes(q) || norm(d.username).startsWith(q))).slice(0, 8);
     if(more.length){ box.append(mk('div', 'csec', 'أشخاص')); more.forEach(d => box.append(convRow(avatarEl(d.uid, d.name, 'lg'), d.name, '@' + d.username, '', false, () => openThread(d)))); }
   }
   if(!box.children.length) box.append(mk('p', 'small', q ? 'ما لقيت حدا' : 'ما في محادثات لهلق'));
+  if(!q) convSig = sig;
+  if(convFirst){ convFirst = false; stagger(box); }
 }
+let convFirst = false;
 function renderThread(first){
   const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
   l.textContent = '';
   const c = convs().find(x => x.uid === peerNow.uid), items = c ? c.items : [];
+  const keys = [];
   if(!items.length) l.append(mk('p', 'small', 'ابدأ المحادثة مع ' + (peerNow.name || peerNow.username) + ' 👋'));
   items.forEach(m => {
-    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '')); b.append(mk('div', '', m.text));
+    const key = m.id || ('t' + m.t); keys.push(key);
+    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); b.append(mk('div', '', m.text));
     const cb = mk('div', 'cb', ago(m.t));
     if(!m.mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text, after:() => { r.textContent = '✓'; r.disabled = true; } }); cb.append(r); }
     b.append(cb); l.append(b);
   });
+  thSeen = new Set(keys);
   if(c && c.lastIn) markRead(peerNow.uid, c.lastIn.t);
-  if(first || atEnd) l.scrollTop = l.scrollHeight;
+  if(first) l.scrollTop = l.scrollHeight; else if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' });
 }
 function openThread(peer){
-  peerNow = peer; show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
+  peerNow = peer; thSeen = null; show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
   $('thName').textContent = peer.name || ('@' + peer.username);
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
@@ -2663,7 +2698,7 @@ $('thBack').onclick = () => openMsgs();
 async function sendThread(){
   const text = $('thIn').value.trim().slice(0, 500), st = $('thMsg'), btn = $('thSend');
   if(!text || !peerNow || btn.disabled) return;
-  btn.disabled = true; st.textContent = '';
+  btn.disabled = true; st.textContent = ''; fx(btn, 'fly', 520);
   const t = Date.now(), peer = peerNow;
   try{
     await push(R('mail/' + peer.uid), { from:me.name, fromUser:me.username, uid:me.uid, text, t });
@@ -2683,7 +2718,7 @@ async function loadDir(){
   catch(e){ dir = []; }
   if(!$('s-msg').classList.contains('hidden')) renderConvs();
 }
-function openMsgs(){ show('s-msg'); $('msgQ').value = ''; peerNow = null; subMail(); renderConvs(); refreshMsgs(); loadDir(); }
+function openMsgs(){ convSig = null; convFirst = true; show('s-msg'); $('msgQ').value = ''; peerNow = null; subMail(); renderConvs(); refreshMsgs(); loadDir(); }
 
 /* ---------- الإشعارات ---------- */
 let notifData = {}, notifOff = null, notifReady = false;
@@ -2697,7 +2732,7 @@ function notify(to, k, x){
   (x.key ? set(R('notifs/' + to + '/' + x.key), body) : push(R('notifs/' + to), body)).catch(() => {});
 }
 function unreadN(){ const sa = seenAt(); return Object.values(notifData).filter(v => v && !blockSet[v.from] && (v.t || 0) > sa).length; }
-function paintBell(){ const n = unreadN(), b = $('bellN'); b.textContent = n > 9 ? '9+' : n; b.classList.toggle('hidden', !n); }
+function paintBell(){ const n = unreadN(), b = $('bellN'); b.textContent = n > 9 ? '9+' : n; b.classList.toggle('hidden', !n); if(n > lastBadge){ fx(b, 'pop', 500); fx($('hdBell'), 'ring', 850); } lastBadge = n; }
 function pushOn(){ try{ return localStorage.getItem('qasi-push') === '1' && 'Notification' in window && Notification.permission === 'granted'; }catch(_){ return false; } }
 function devNotify(v){
   if(!pushOn() || !document.hidden || blockSet[v.from]) return;
@@ -2723,9 +2758,11 @@ function renderNotifs(sa){
     const r = convRow(avatarEl(v.from, name, 'lg'), name, '', ago(v.t), (v.t || 0) > sa, () => openProfile(v.from));
     r.classList.add('nrow'); r.querySelector('.cs').replaceWith(sub); box.append(r);
   });
+  if(nFirst){ nFirst = false; stagger(box); }
 }
+let nFirst = false, lastBadge = 0;
 function openNotif(){
-  show('s-notif'); subNotifs();
+  show('s-notif'); subNotifs(); nFirst = true;
   const sa = seenAt(); renderNotifs(sa);
   const mx = Math.max(0, ...Object.values(notifData).map(v => (v && v.t) || 0));
   try{ if(mx > sa) localStorage.setItem(seenKey(), String(mx)); }catch(_){}
@@ -3081,27 +3118,29 @@ function cmtUI(box, id, p){
   const wrap = mk('div', 'cmts hidden'), list = mk('div', 'clist'), form = mk('div', 'cform');
   const inp = mk('input'); inp.placeholder = 'اكتب تعليق…'; inp.maxLength = 200; inp.autocomplete = 'off';
   const send = mk('button', '', '↑'); form.append(inp, send); wrap.append(list, form); box.append(wrap);
-  let off = null, data = {};
+  let off = null, data = {}, cSeen = null;
   const paint = () => {
     list.textContent = '';
     const es = Object.entries(data).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
+    const fresh = cSeen !== null; 
     btn.innerHTML = ICO.cmt + (es.length ? '<span>' + es.length + '</span>' : '');
     es.forEach(([k, c]) => {
-      const it = mk('div', 'citem'); const nm = mk('b', '', c.by || '—'); nm.onclick = () => openProfile(c.uid);
+      const it = mk('div', 'citem' + (fresh && !cSeen.has(k) ? ' new' : '')); const nm = mk('b', '', c.by || '—'); nm.onclick = () => openProfile(c.uid);
       it.append(nm, mk('span', '', c.text || ''));
       if(c.uid !== me.uid){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'k', cid:id + ':' + k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' }); it.append(r); }
-      if(c.uid === me.uid || p.uid === me.uid || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => set(R('comments/' + id + '/' + k), null).catch(() => {}); it.append(d); }
+      if(c.uid === me.uid || p.uid === me.uid || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(it, () => set(R('comments/' + id + '/' + k), null).catch(() => {})); it.append(d); }
       list.append(it);
     });
+    cSeen = new Set(es.map(e => e[0]));
   };
   btn.onclick = () => {
     const open = wrap.classList.toggle('hidden') === false;
-    if(open && !off){ off = onValue(R('comments/' + id), snap => { data = snap.val() || {}; paint(); }, () => {}); cmtOffs.add(off); }
+    if(open && !off){ cSeen = null; off = onValue(R('comments/' + id), snap => { data = snap.val() || {}; paint(); }, () => {}); cmtOffs.add(off); }
     else if(!open && off){ off(); cmtOffs.delete(off); off = null; }
     if(open) inp.focus();
   };
   const go = async () => {
-    const t = inp.value.trim().slice(0, 200); if(!t) return; send.disabled = true;
+    const t = inp.value.trim().slice(0, 200); if(!t) return; send.disabled = true; fx(send, 'fly', 520);
     try{ await push(R('comments/' + id), { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }); notify(p.uid, 'c', { pid:id, txt:t.slice(0, 60) }); inp.value = ''; }catch(e){}
     send.disabled = false;
   };
@@ -3110,31 +3149,36 @@ function cmtUI(box, id, p){
 
 /* ---------- شات عام ---------- */
 let chatData = {};
+const fx = (el, c, ms) => { if(!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms || 600); };
+const stagger = box => { [...box.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 10))); box.classList.add('stag'); clearTimeout(box._st); box._st = setTimeout(() => box.classList.remove('stag'), 1100); };
+const delAnim = (el, fn) => { if(el){ el.classList.add('gone'); setTimeout(fn, 280); } else fn(); };
+let chatSeen = null, chatLoaded = false;
 function paintChat(){
   const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
   l.textContent = '';
   const es = Object.entries(chatData).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
   if(!es.length) l.append(mk('p', 'small', 'ما في رسائل لهلق، ابدأ إنت 👋'));
   es.forEach(([k, c]) => {
-    const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : ''));
+    const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : '') + (chatSeen && !chatSeen.has(k) ? ' new' : ''));
     const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid);
     const cb = mk('div', 'cb', ago(c.t));
     if(!mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'h', cid:k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' }); cb.append(r); }
-    if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => set(R('chat/' + k), null).catch(() => {}); cb.append(d); }
+    if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
     m.append(w, mk('div', '', c.text || ''), cb); l.append(m);
   });
-  if(atEnd) l.scrollTop = l.scrollHeight;
+  chatSeen = new Set(es.map(e => e[0]));
+  if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' });
 }
 function openChat(){
-  show('s-chat'); $('chatMsg').textContent = '';
-  if(!chatOff) chatOff = onValue(query(R('chat'), limitToLast(60)), snap => { chatData = snap.val() || {}; paintChat(); setTimeout(() => { const l = $('chatList'); l.scrollTop = l.scrollHeight; }, 50); }, () => { $('chatMsg').textContent = 'ما قدرت أجيب الرسائل'; });
+  chatSeen = null; if(!chatOff) chatLoaded = false; show('s-chat'); $('chatMsg').textContent = '';
+  if(!chatOff) chatOff = onValue(query(R('chat'), limitToLast(60)), snap => { chatData = snap.val() || {}; if(!chatLoaded){ chatSeen = null; chatLoaded = true; } paintChat(); setTimeout(() => { const l = $('chatList'); l.scrollTop = l.scrollHeight; }, 50); }, () => { $('chatMsg').textContent = 'ما قدرت أجيب الرسائل'; });
   paintChat();
 }
 let lastChat = 0;
 async function sendChat(){
   const inp = $('chatIn'), t = inp.value.trim().slice(0, 300); if(!t) return;
   if(Date.now() - lastChat < 1500){ $('chatMsg').textContent = 'على مهلك شوي 😅'; return; }
-  lastChat = Date.now(); $('chatMsg').textContent = '';
+  lastChat = Date.now(); $('chatMsg').textContent = ''; fx($('chatSend'), 'fly', 520);
   try{ await push(R('chat'), { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }); inp.value = ''; }
   catch(e){ $('chatMsg').textContent = 'ما انرسلت: ' + (e.code || e.message); }
 }
