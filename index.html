@@ -315,8 +315,9 @@
   .av.lg{width:52px;height:52px;font-size:21px}
   .langbtn{width:auto !important;padding:6px 14px !important;font-size:13px !important;margin:0 0 6px auto !important;display:block}
   #setLang b{margin-inline-start:6px;color:var(--gold)}
-  .ctylist{max-height:46vh;overflow:auto;display:block;margin:8px 0;text-align:start;-webkit-overflow-scrolling:touch}
-  .ctylist button{display:block;width:100%;height:auto;min-height:46px;margin:0 0 6px;text-align:start;padding:11px 14px;line-height:1.4;overflow:visible;white-space:normal}
+  .ctylist{max-height:46vh;overflow:auto;display:block;margin:8px 0;text-align:start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .ctyrow{display:block;padding:12px 14px;margin:0 0 6px;border-radius:14px;background:rgba(var(--w),.08);border:1px solid rgba(var(--w),.14);color:var(--gold2);font-weight:700;font-size:16px;cursor:pointer;text-align:start;content-visibility:auto;contain-intrinsic-size:auto 46px}
+  .ctyrow:active{background:rgba(var(--w),.16)}
   #ctyQ{margin:8px 0 0}
   #meCtyBtn{margin-bottom:8px;text-align:start}
   html.ltr .back svg,html.ltr .cbtn svg{transform:scaleX(-1)}
@@ -1330,6 +1331,16 @@ apply();})();</script>
   ORDER.forEach(function(l){ PRE[l].sort(function(a, b){ return b.length - a.length; }); });
   var UNITS = { en:['min','h','d'], es:['min','h','d'], fr:['min','h','j'], zh:['分钟','小时','天'], hi:['मिनट','घंटे','दिन'], pt:['min','h','d'], ru:['мин','ч','дн'] };
   var DAYS = { en:['day','days'], es:['día','días'], fr:['jour','jours'], zh:['天','天'], hi:['दिन','दिन'], pt:['dia','dias'], ru:['день','дней'] };
+  var SUBS = [
+    ['🎬 المقاطع','🎬 Clips','🎬 Clips','🎬 Clips','🎬 短片','🎬 क्लिप्स','🎬 Clipes','🎬 Клипы'],
+    [' — تقدر تغيّره بعد ',' — you can change it after ',' — podrás cambiarlo después de ',' — tu pourras le changer après le ',' — 你可以在以下时间后更改：',' — आप इसे बदल सकते हैं: ',' — você poderá alterar depois de ',' — можно изменить после '],
+    [' مبلِّغ',' reporters',' denunciantes',' signaleurs',' 位举报者',' रिपोर्टर',' denunciantes',' жалобщиков'],
+    [' بلاغ',' reports',' denuncias',' signalements',' 条举报',' रिपोर्ट',' denúncias',' жалоб'],
+    [' · من @',' · from @',' · de @',' · de @',' · 来自 @',' · से @',' · de @',' · от @'],
+    [' لـ ',' for ',' para ',' pour ',' 给 ',' के लिए ',' para ',' для '],
+    ['أضافها ','Added by ','Añadida por ','Ajoutée par ','添加者：','जोड़ा: ','Adicionada por ','Добавил(а): '],
+    ['الرفع ما اشتغل: فعّل Firebase Storage أول (','Upload failed: enable Firebase Storage first (','Falló la subida: activa Firebase Storage primero (','Échec du téléversement : active d\'abord Firebase Storage (','上传失败：请先启用 Firebase Storage（','अपलोड नहीं हुआ: पहले Firebase Storage चालू करें (','Falha no envio: ative o Firebase Storage primeiro (','Не удалось загрузить: сначала включите Firebase Storage (']
+  ];
   var LANG = 'ar';
   try{ LANG = localStorage.getItem('qasi-lang') || ''; }catch(e){}
   if(!LANGS[LANG]){
@@ -1349,7 +1360,12 @@ apply();})();</script>
     for(var i = 0; i < pre.length; i++){
       if(s.indexOf(pre[i]) === 0){ var rest = s.slice(pre[i].length); if(T['محاولات']) rest = rest.replace(/محاولات|محاولة/g, T['محاولات']); return T[pre[i]] + rest; }
     }
-    return s;
+    return post(s);
+  }
+  function post(s){
+    var li = ORDER.indexOf(LANG), un = UNITS[LANG];
+    for(var i = 0; i < SUBS.length; i++){ if(s.indexOf(SUBS[i][0]) > -1) s = s.split(SUBS[i][0]).join(SUBS[i][li]); }
+    return s.replace(/(\d+) (د|س|يوم)(?![\u0600-\u06FF])/g, function(m, n, u){ return n + ' ' + un[u === 'د' ? 0 : u === 'س' ? 1 : 2]; });
   }
   var R = new WeakMap(), ATTRS = ['placeholder', 'aria-label', 'title'], SKIP = { SCRIPT:1, STYLE:1, TEXTAREA:1, NOSCRIPT:1 };
   function tx(n){
@@ -2643,7 +2659,7 @@ function renderCty(){
   const all = Q.CODES.map(c => ({ c, n:Q.cname(c), e:Q.cnameEn(c) })).sort((a, b) => a.n.localeCompare(b.n, Q.loc()));
   const sy = all.find(x => x.c === 'SY'), list = [sy, ...all.filter(x => x.c !== 'SY')];
   const hit = list.filter(x => !q || norm(x.n).includes(q) || norm(x.e).includes(q) || x.c.toLowerCase() === q);
-  hit.forEach(x => { const b = mk('button', 'ghost', Q.flag(x.c) + ' ' + x.n); b.setAttribute('data-noi18n', ''); b.onclick = () => { meCountry = x.c; if(x.c !== 'SY') $('meCity').value = ''; paintCty(); $('ctyBg').classList.remove('show'); }; l.append(b); });
+  hit.forEach(x => { const b = mk('div', 'ctyrow', Q.flag(x.c) + ' ' + x.n); b.setAttribute('data-noi18n', ''); b.onclick = () => { meCountry = x.c; if(x.c !== 'SY') $('meCity').value = ''; paintCty(); $('ctyBg').classList.remove('show'); }; l.append(b); });
   if(!hit.length) l.append(mk('p', 'small', 'ما لقيت دولة'));
 }
 $('meCtyBtn').onclick = () => { $('ctyQ').value = ''; renderCty(); $('ctyBg').classList.add('show'); };
