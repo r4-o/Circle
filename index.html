@@ -1239,6 +1239,7 @@ let idleTimer = null, idleOn = false, lastMove = 0;
 
 function armIdle(){ clearTimeout(idleTimer); idleTimer = setTimeout(showIdle, IDLE_SECONDS*1000); }
 function showIdle(){
+  if(!['s-login','s-auth','s-register'].some(id => $(id) && !$(id).classList.contains('hidden'))){ armIdle(); return; }
   idleOn = true;
   $('idleEmoji').textContent = IDLE_EMOJIS[(Math.random()*IDLE_EMOJIS.length)|0];
   $('idleSub').textContent = IDLE_SUBS[(Math.random()*IDLE_SUBS.length)|0];
