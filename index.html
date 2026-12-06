@@ -568,6 +568,19 @@
   .sysline{align-self:center;text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:92%}
   .sysline .lk{color:var(--gold2);font-weight:700;cursor:pointer}
   .thlist.themed .sysline .lk{color:#ffe7a3}
+  .quote{border-inline-start:3px solid var(--gold);padding:3px 9px;margin:0 0 6px;background:rgba(var(--w),.09);border-radius:8px;font-size:12.5px;text-align:start;max-width:240px}
+  .quote b{display:block;color:var(--gold2);font-size:12px}
+  .quote span{display:block;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .repbar{display:flex;align-items:center;gap:8px;margin:8px 2px 0;padding:6px 10px;border-radius:14px;background:rgba(var(--w),.09);border-inline-start:3px solid var(--gold);animation:up .25s both;text-align:start}
+  .repbar .rq{flex:1;min-width:0}
+  .repbar b{display:block;color:var(--gold2);font-size:12px}
+  .repbar span{display:block;font-size:13px;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .repbar button{width:30px;height:30px;padding:0;margin:0;border-radius:50%;flex:none;font-size:14px;background:rgba(var(--w),.12);box-shadow:none;color:var(--text);border:0}
+  .repbar button::after{display:none !important}
+  .mrow{display:flex;align-items:flex-end;gap:7px;align-self:flex-start;max-width:94%}
+  .mrow .cmsg{max-width:none;min-width:0;align-self:auto}
+  .mrow .av{width:30px;height:30px;font-size:13px;flex:none;cursor:pointer}
+  .avsp{width:30px;flex:none}
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:rgba(var(--sol),.92);color:var(--text);padding:10px 18px;border-radius:99px;border:1px solid rgba(var(--w),.18);z-index:120;opacity:0;pointer-events:none;transition:.3s;font-size:14px}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -880,6 +893,7 @@ apply();})();</script>
     <h2 class="st-title">💬 الشات العام</h2>
     <div class="seg gosw"><button data-go="s-msg">الرسائل</button><button data-go="s-chat" class="on">الشات العام</button></div>
     <div id="chatList" class="chatlist"></div>
+    <div class="repbar hidden" id="chatRep"><div class="rq"><b></b><span></span></div><button id="chatRepX" aria-label="إلغاء">✕</button></div>
     <div class="cform"><input id="chatIn" maxlength="300" placeholder="اكتب رسالة…" autocomplete="off"><button id="chatSend">↑</button></div>
     <p class="small" id="chatMsg"></p>
   </section>
@@ -949,6 +963,7 @@ apply();})();</script>
     <div class="topbar"><button class="back" id="thBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="thName" style="cursor:pointer"></h2><span class="sp" style="flex:0 0 42px"></span></div>
     <input id="thQ" class="msgq hidden" placeholder="🔍 بحث في المحادثة…" autocomplete="off" maxlength="30">
     <div id="thWrap" class="thwrap"><div id="thList" class="chatlist thlist"></div></div>
+    <div class="repbar hidden" id="thRep"><div class="rq"><b></b><span></span></div><button id="thRepX" aria-label="إلغاء">✕</button></div>
     <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thSend">↑</button></div>
     <p class="small" id="thMsg"></p>
   </section>
@@ -1948,7 +1963,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ [inboxOff, sentOff, prefsOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = prefsOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ [inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -2800,8 +2815,8 @@ const markRead = (uid, t) => { try{ const m = readMap(); if((m[uid] || 0) >= t) 
 function convs(){
   const map = {};
   const add = (peer, name, user, m) => { if(!peer) return; const c = map[peer] || (map[peer] = { uid:peer, name:'', username:'', items:[] }); if(name) c.name = name; if(user) c.username = user; c.items.push(m); };
-  Object.entries(mailData).forEach(([k, m]) => { if(m && !blockSet[m.uid]) add(m.uid, m.from, m.fromUser, { id:k, t:m.t || 0, text:m.text || '', mine:false }); });
-  Object.entries(sentData).forEach(([k, m]) => { if(m && !blockSet[m.to]) add(m.to, m.toName, m.toUser, { id:k, t:m.t || 0, text:m.text || '', mine:true }); });
+  Object.entries(mailData).forEach(([k, m]) => { if(m && !blockSet[m.uid]) add(m.uid, m.from, m.fromUser, { id:k, t:m.t || 0, text:m.text || '', mine:false, rn:m.rn || '', rt:m.rt || '' }); });
+  Object.entries(sentData).forEach(([k, m]) => { if(m && !blockSet[m.to]) add(m.to, m.toName, m.toUser, { id:k, t:m.t || 0, text:m.text || '', mine:true, rn:m.rn || '', rt:m.rt || '' }); });
   const arr = Object.values(map);
   arr.forEach(c => { c.items.sort((a, b) => a.t - b.t); c.last = c.items[c.items.length - 1]; c.lastIn = [...c.items].reverse().find(x => !x.mine); });
   return arr.sort((a, b) => b.last.t - a.last.t);
@@ -2818,7 +2833,7 @@ const THEMES = [
   { id:'ocn',  n:'المحيط', c:['#02111f','#0b4a7a','#4cc9f0'] },
   { id:'vio',  n:'بنفسجي', c:['#120726','#5b2aa8','#b98cff'] }
 ];
-let prefsData = {}, prefsOff = null, evSeen = null;
+let prefsData = {}, prefsOff = null, evSeen = null, chatLast = null, chatLastOff = null;
 const pf = peer => prefsData[peer] || {};
 const thmId = peer => (pf(peer).theme || {}).id || 'dflt';
 const nickOf = peer => (pf(peer).n || {})[peer] || '';
@@ -2911,8 +2926,12 @@ function subPrefs(){
     refreshMsgs();
   }, () => {});
 }
+function subChatLast(){
+  if(chatLastOff) return;
+  chatLastOff = onValue(query(R('chat'), limitToLast(1)), snap => { const v = snap.val() || {}; chatLast = Object.values(v)[0] || null; if(!$('s-msg').classList.contains('hidden')) renderConvs(); }, () => {});
+}
 function subMail(){
-  subPrefs();
+  subPrefs(); subChatLast();
   if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; refreshMsgs(); }, () => {});
   if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; refreshMsgs(); }, () => {});
 }
@@ -2934,7 +2953,8 @@ function renderConvs(){
   const q = norm($('msgQ').value.replace(/^@/, '')), rm = readMap(), list = convs();
   if(!q){
     const g = mk('div', 'av lg globe', '🌍');
-    box.append(convRow(g, 'الشات العام', 'الكل يحكي هون 💬', '', false, openChat));
+    const cl = chatLast && !blockSet[chatLast.uid] ? chatLast : null;
+    box.append(convRow(g, 'الشات العام', cl ? (cl.uid === me.uid ? 'إنت: ' : (cl.by || '—') + ': ') + (cl.text || '') : 'الكل يحكي هون 💬', cl ? ago(cl.t) : '', false, openChat));
   }
   const seen = new Set();
   list.filter(c => !q || norm(c.name || '').includes(q) || norm(c.username || '').startsWith(q)).forEach(c => {
@@ -2959,17 +2979,18 @@ function renderThread(first){
   const c = convs().find(x => x.uid === peerNow.uid), tq = norm($('thQ').value || ''), items = (c ? c.items : []).filter(m => !tq || norm(m.text).includes(tq));
   const keys = [], evs = tq ? [] : evsOf(peerNow.uid);
   if(!items.length && !evs.length) l.append(mk('p', 'small', 'ابدأ المحادثة مع ' + dispName(peerNow.uid, peerNow.name || peerNow.username) + ' 👋'));
-  [...items.map(m => ({ t:m.t, m })), ...evs.map(e => ({ t:e.t, e }))].sort((a, b) => a.t - b.t).forEach(x => {
+  [...items.map(m => ({ t:m.t, m })), ...evs.map(e => ({ t:e.t, e }))].sort((a, b) => a.t - b.t).forEach((x, i, arr) => {
     if(x.e){ l.append(sysEl(x.e)); return; }
     const m = x.m;
     const key = m.id || ('t' + m.t); keys.push(key);
-    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); b.append(mk('div', '', m.text));
+    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); { const qe = quoteEl(m.rn, m.rt); if(qe) b.append(qe); } b.append(mk('div', '', m.text));
     const cb = mk('div', 'cb', ago(m.t));
     if(!m.mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text, after:() => { r.textContent = '✓'; r.disabled = true; } }); cb.append(r); }
     const rid = dmId(peerNow.uid, m.t), rx = rxEl(rid); if(rx) b.append(rx);
-    b.append(cb); l.append(b);
+    b.append(cb);
+    { const nx = arr[i + 1]; if(m.mine) l.append(b); else l.append(mrow(peerNow.uid, peerNow.name || peerNow.username, b, !nx || nx.e || nx.m.mine)); }
     b._ctx = () => ({ react:e => setReact(rid, e), cur:() => myReact(rid), items:[
-      ['↩️ رد', () => replyTo($('thIn'), m.mine ? '' : (peerNow.name || peerNow.username), m.text)],
+      ['↩️ رد', () => replyTo($('thIn'), m.mine ? me.name : (peerNow.name || peerNow.username), m.text)],
       ['📋 نسخ', () => copyTxt(m.text)],
       ...(!m.mine ? [['🚩 بلّغ', () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text })]] : []),
       ['🗑 حذف عندي', () => delAnim(b, () => delMine(m)), true]
@@ -2985,7 +3006,7 @@ function delMine(m){
 }
 function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); }
 function openThread(peer){
-  peerNow = peer; thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
+  peerNow = peer; repSt.th = null; paintRep('th'); thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
   setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmId(peer.uid), thmId(peer.uid) !== 'dflt');
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
@@ -3028,9 +3049,10 @@ async function sendThread(){
   btn.disabled = true; st.textContent = ''; fx(btn, 'fly', 520);
   const t = Date.now(), peer = peerNow;
   try{
-    await push(R('mail/' + peer.uid), { from:me.name, fromUser:me.username, uid:me.uid, text, t });
-    $('thIn').value = '';
-    const copy = { to:peer.uid, toName:peer.name || '', toUser:peer.username || '', text, t };
+    const mb = { from:me.name, fromUser:me.username, uid:me.uid, text, t }, rp = repSt.th; if(rp){ mb.rn = rp.n; mb.rt = rp.t; }
+    await push(R('mail/' + peer.uid), mb);
+    $('thIn').value = ''; if(rp){ repSt.th = null; paintRep('th'); }
+    const copy = { to:peer.uid, toName:peer.name || '', toUser:peer.username || '', text, t }; if(rp){ copy.rn = rp.n; copy.rt = rp.t; }
     push(R('sent/' + me.uid), copy).catch(() => { sentData = { ...sentData, ['l' + t]: copy }; refreshMsgs(); });
     burstAt(btn, 40);
   }catch(e){ st.textContent = 'ما انرسلت، جرّب مرة تانية'; }
@@ -3559,7 +3581,18 @@ function openCtx(el, cfg){
   document.addEventListener('keydown', e => { if(e.key === 'Escape') cxClose(); });
 })();
 const copyTxt = t => { try{ navigator.clipboard.writeText(t).then(() => toast('تم النسخ ✓')).catch(() => {}); }catch(_){} };
-function replyTo(inp, who, text){ inp.value = '↩ ' + (who || '') + ': «' + String(text).slice(0, 40) + (String(text).length > 40 ? '…' : '') + '» '; inp.focus(); }
+const repSt = { chat:null, th:null };
+function paintRep(w){
+  const bar = $(w === 'chat' ? 'chatRep' : 'thRep'), r = repSt[w];
+  bar.classList.toggle('hidden', !r); if(!r) return;
+  const b = bar.querySelector('b'), sp = bar.querySelector('span'); b.textContent = r.n; sp.textContent = r.t; b.setAttribute('data-noi18n', ''); sp.setAttribute('data-noi18n', '');
+  bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+}
+function replyTo(inp, who, text){ const w = inp.id === 'chatIn' ? 'chat' : 'th'; repSt[w] = { n:String(who || '').slice(0, 40), t:String(text).replace(/\s+/g, ' ').slice(0, 80) }; paintRep(w); inp.focus(); }
+$('chatRepX').onclick = () => { repSt.chat = null; paintRep('chat'); };
+$('thRepX').onclick = () => { repSt.th = null; paintRep('th'); };
+const quoteEl = (n, t) => { if(!n && !t) return null; const q = mk('div', 'quote'), b = mk('b', '', n || ''), sp = mk('span', '', t || ''); b.setAttribute('data-noi18n', ''); sp.setAttribute('data-noi18n', ''); q.append(b, sp); return q; };
+const mrow = (uid, name, bubble, showAv) => { const r = mk('div', 'mrow'); let a; if(showAv){ a = avatarEl(uid, name, 'sm'); a.onclick = () => openProfile(uid); } else a = mk('div', 'avsp'); r.append(a, bubble); return r; };
 
 /* ---------- شات عام ---------- */
 let chatData = {};
@@ -3572,15 +3605,16 @@ function paintChat(){
   l.textContent = '';
   const es = Object.entries(chatData).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
   if(!es.length) l.append(mk('p', 'small', 'ما في رسائل لهلق، ابدأ إنت 👋'));
-  es.forEach(([k, c]) => {
+  es.forEach(([k, c], i) => {
     const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : '') + (chatSeen && !chatSeen.has(k) ? ' new' : ''));
     const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid);
     const cb = mk('div', 'cb', ago(c.t));
     if(!mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'h', cid:k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' }); cb.append(r); }
     if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
-    m.append(w, mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); m.append(cb); l.append(m);
+    const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); m.append(cb);
+    { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, !nx || nx[1].uid !== c.uid)); }
     m._ctx = () => ({ react:e => setReact(k, e), cur:() => myReact(k), items:[
-      ['↩️ رد', () => replyTo($('chatIn'), c.by, c.text || '')],
+      ['↩️ رد', () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '')],
       ['📋 نسخ', () => copyTxt(c.text || '')],
       ...(!mine ? [['🚩 بلّغ', () => askReport({ kind:'h', cid:k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' })]] : []),
       ...((mine || isAdmin) ? [['🗑 حذف', () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})), true]] : [])
@@ -3590,7 +3624,7 @@ function paintChat(){
   if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
 }
 function openChat(){
-  chatSeen = null; if(!chatOff) chatLoaded = false; show('s-chat'); $('chatMsg').textContent = '';
+  chatSeen = null; repSt.chat = null; paintRep('chat'); if(!chatOff) chatLoaded = false; show('s-chat'); $('chatMsg').textContent = '';
   if(!chatOff) chatOff = onValue(query(R('chat'), limitToLast(60)), snap => { chatData = snap.val() || {}; if(!chatLoaded){ chatSeen = null; chatLoaded = true; } paintChat(); setTimeout(() => { const l = $('chatList'); l.scrollTop = l.scrollHeight; }, 50); }, () => { $('chatMsg').textContent = 'ما قدرت أجيب الرسائل'; });
   paintChat();
 }
@@ -3599,7 +3633,7 @@ async function sendChat(){
   const inp = $('chatIn'), t = inp.value.trim().slice(0, 300); if(!t) return;
   if(Date.now() - lastChat < 1500){ $('chatMsg').textContent = 'على مهلك شوي 😅'; return; }
   lastChat = Date.now(); $('chatMsg').textContent = ''; fx($('chatSend'), 'fly', 520);
-  try{ await push(R('chat'), { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }); inp.value = ''; }
+  try{ const body = { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }; if(repSt.chat){ body.rn = repSt.chat.n; body.rt = repSt.chat.t; } await push(R('chat'), body); inp.value = ''; if(repSt.chat){ repSt.chat = null; paintRep('chat'); } }
   catch(e){ $('chatMsg').textContent = 'ما انرسلت: ' + (e.code || e.message); }
 }
 $('chatSend').onclick = sendChat; $('chatIn').onkeydown = e => { if(e.key === 'Enter') sendChat(); };
