@@ -538,10 +538,33 @@
   .thmgrid .sw{width:100%;aspect-ratio:.72;border-radius:12px;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(var(--w),.2)}
   .thmgrid .tc.on{color:var(--gold2);font-weight:700}
   .thmgrid .tc.on .sw{border-color:var(--gold)}
-  .thlist.themed{border-radius:20px;padding:10px;color:#fff;transition:background .3s}
-  .thlist.themed .cmsg{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.16);color:#fff}
-  .thlist.themed .cmsg.mine{background:rgba(var(--ac),.42);border-color:rgba(var(--ac),.6)}
-  .thlist.themed .cmsg .cb,.thlist.themed .cmsg .who,.thlist.themed .small,.thlist.themed .sysline{color:rgba(255,255,255,.82)}
+  .thwrap{margin:8px 0}
+  .thwrap .thlist{margin:0;background:none}
+  .thfull{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;overflow:hidden;
+    background:var(--pat,none),linear-gradient(160deg,var(--c1,#000),var(--c2,#111),var(--c1,#000));background-size:auto,240% 240%;animation:thFlow 18s ease-in-out infinite}
+  .thfull.on{opacity:1;visibility:visible}
+  .thfull::before,.thfull::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle,var(--c3,#fff),transparent 66%);filter:blur(14px)}
+  .thfull::before{width:95vmax;height:95vmax;top:-30vmax;left:-28vmax;opacity:.5;animation:thDrift1 17s ease-in-out infinite alternate}
+  .thfull::after{width:80vmax;height:80vmax;bottom:-28vmax;right:-26vmax;opacity:.4;animation:thDrift2 21s ease-in-out infinite alternate}
+  .thfull.rev{animation:thFlow 18s ease-in-out infinite,thReveal .9s cubic-bezier(.2,.8,.2,1)}
+  @keyframes thReveal{from{clip-path:circle(0% at 50% 88%)}to{clip-path:circle(150% at 50% 88%)}}
+  @keyframes thFlow{0%,100%{background-position:0 0,0% 20%}50%{background-position:0 0,100% 80%}}
+  @keyframes thDrift1{to{transform:translate(32vmax,24vmax) scale(1.25)}}
+  @keyframes thDrift2{to{transform:translate(-34vmax,-20vmax) scale(1.2)}}
+  body.thm-on .card{background:transparent !important;border-color:transparent !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;animation:none !important;transition:background .5s,border-color .5s,box-shadow .5s}
+  body.thm-on .card::after{display:none}
+  body.thm-on #s-thread,body.thm-on #s-thinfo{--text:#fff;--text3:rgba(255,255,255,.75);--muted:rgba(255,255,255,.72);--gold2:#ffe7a3;color:#fff}
+  body.thm-on #thList .cmsg{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  body.thm-on #thList .cmsg.mine{background:linear-gradient(135deg,rgba(var(--ac),.5),rgba(var(--ac),.28));border-color:rgba(var(--ac),.7)}
+  body.thm-on #thList .cmsg .cb,body.thm-on #thList .cmsg .who,body.thm-on #thList .small,body.thm-on #thList .sysline{color:rgba(255,255,255,.85)}
+  body.thm-on #thList .sysline .lk{color:#ffe7a3}
+  body.thm-on #thList .cmsg .rx{background:rgba(0,0,0,.3);color:#fff}
+  body.thm-on #s-thread .topbar h2,body.thm-on #s-thinfo h2{color:#fff}
+  body.thm-on #s-thread input,body.thm-on #s-thread .msgq{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+  body.thm-on #s-thread input::placeholder{color:rgba(255,255,255,.62)}
+  body.thm-on .back{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+  body.thm-on .back svg{stroke:#fff}
+  .sysline.new{animation:msgIn .5s cubic-bezier(.2,1.2,.4,1) both}
   .sysline{align-self:center;text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:92%}
   .sysline .lk{color:var(--gold2);font-weight:700;cursor:pointer}
   .thlist.themed .sysline .lk{color:#ffe7a3}
@@ -732,6 +755,7 @@ apply();})();</script>
 <canvas id="fx"></canvas>
 <div class="cursor-glow" id="cg"></div>
 
+<div class="thfull" id="thFull"></div>
 <div class="tilt" id="tilt">
 <div class="card" id="card">
 
@@ -924,7 +948,7 @@ apply();})();</script>
   <section id="s-thread" class="screen hidden">
     <div class="topbar"><button class="back" id="thBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="thName" style="cursor:pointer"></h2><span class="sp" style="flex:0 0 42px"></span></div>
     <input id="thQ" class="msgq hidden" placeholder="🔍 بحث في المحادثة…" autocomplete="off" maxlength="30">
-    <div id="thList" class="chatlist thlist"></div>
+    <div id="thWrap" class="thwrap"><div id="thList" class="chatlist thlist"></div></div>
     <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thSend">↑</button></div>
     <p class="small" id="thMsg"></p>
   </section>
@@ -1510,6 +1534,12 @@ apply();})();</script>
 حطيت اسم مستعار|You set a nickname|Pusiste un apodo|Vous avez défini un surnom|你设置了昵称|आपने उपनाम सेट किया|Você definiu um apelido|Вы задали псевдоним
 شلت الاسم المستعار|You removed the nickname|Quitaste el apodo|Vous avez retiré le surnom|你移除了昵称|आपने उपनाम हटाया|Você removeu o apelido|Вы убрали псевдоним
 تعديل|Edit|Editar|Modifier|编辑|संपादित करें|Editar|Изменить
+غيّر الثيم إلى|changed the theme to|cambió el tema a|a changé le thème en|把主题改为|ने थीम बदली:|mudou o tema para|сменил(а) тему на
+حط اسم مستعار|set a nickname|puso un apodo|a défini un surnom|设置了昵称|ने उपनाम सेट किया|definiu um apelido|задал(а) псевдоним
+لـ|for|para|pour|给|के लिए|para|для
+شلت الاسم المستعار لـ|You removed the nickname for|Quitaste el apodo de|Vous avez retiré le surnom de|你移除了昵称：|आपने उपनाम हटाया:|Você removeu o apelido de|Вы убрали псевдоним для
+شال الاسم المستعار لـ|removed the nickname for|quitó el apodo de|a retiré le surnom de|移除了昵称：|ने उपनाम हटाया:|removeu o apelido de|убрал(а) псевдоним для
+ما انحفظ، جرّب مرة تانية|Not saved, try again|No se guardó, inténtalo de nuevo|Non enregistré, réessayez|未保存，请重试|सहेजा नहीं गया, फिर कोशिश करें|Não salvo, tente de novo|Не сохранено, попробуйте снова
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -1688,6 +1718,7 @@ const show = id => {
     setTimeout(() => { if(tok !== swTok) return; p.classList.add('hidden'); p.classList.remove('leaving'); }, 240);
   } else if(prev && prev !== id){ $(prev).classList.add('hidden'); }
 
+  syncTheme();
   const h1 = card.offsetHeight;
   if(!reduce && h0 && h1 && h0 !== h1){
     card.style.transition = 'none'; card.style.height = h0 + 'px'; card.style.overflow = 'hidden'; void card.offsetHeight;
@@ -1917,7 +1948,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ [inboxOff, sentOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ [inboxOff, sentOff, prefsOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = prefsOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -2776,62 +2807,91 @@ function convs(){
   return arr.sort((a, b) => b.last.t - a.last.t);
 }
 const THEMES = [
-  { id:'dflt', n:'الافتراضي', css:'' },
-  { id:'dusk', n:'غروب دمشق', css:'linear-gradient(180deg,#2b1030,#8a2e4d 60%,#e07a3f)' },
-  { id:'jas',  n:'ياسمين', css:'radial-gradient(circle at 50% 50%,#ffffff26 0 3px,transparent 4px) 0 0/44px 44px,linear-gradient(180deg,#1f4d3c,#3f8a6b)' },
-  { id:'dsrt', n:'ليل الصحراء', css:'radial-gradient(circle,#fffc 0 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle,#fff9 0 1px,transparent 2px) 35px 40px/70px 70px,linear-gradient(180deg,#050a24,#1b2a5a 70%,#4a3a2a)' },
-  { id:'frst', n:'الغابة', css:'linear-gradient(180deg,#06140c,#14472b)' },
-  { id:'gold', n:'ذهبي', css:'linear-gradient(180deg,#1a1405,#6b5214 70%,#c79a2c)' },
-  { id:'old',  n:'الستاير القديمة', css:'repeating-linear-gradient(135deg,#ffffff0f 0 12px,transparent 12px 24px),linear-gradient(180deg,#1d1700,#5a5a14 70%,#1d1700)' },
-  { id:'pink', n:'وردي', css:'linear-gradient(180deg,#2a0b1f,#a02a68)' },
-  { id:'ocn',  n:'المحيط', css:'linear-gradient(180deg,#02111f,#0b4a7a)' },
-  { id:'vio',  n:'بنفسجي', css:'linear-gradient(180deg,#120726,#5b2aa8)' }
+  { id:'dflt', n:'الافتراضي' },
+  { id:'dusk', n:'غروب دمشق', c:['#2b1030','#8a2e4d','#ff9a52'] },
+  { id:'jas',  n:'ياسمين', c:['#0f3a2c','#2f7a5c','#e8fff4'], pat:'radial-gradient(circle,#ffffff2e 0 2.5px,transparent 3.5px) 0 0/42px 42px' },
+  { id:'dsrt', n:'ليل الصحراء', c:['#050a24','#1b2a5a','#f4c26b'], pat:'radial-gradient(circle,#ffffffcc 0 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle,#ffffff88 0 1px,transparent 2px) 37px 41px/70px 70px' },
+  { id:'frst', n:'الغابة', c:['#06140c','#14472b','#5ee08a'] },
+  { id:'gold', n:'ذهبي', c:['#1a1405','#6b5214','#ffd76a'] },
+  { id:'old',  n:'الستاير القديمة', c:['#1d1700','#5a5a14','#c8c84a'], pat:'repeating-linear-gradient(135deg,#ffffff0f 0 12px,transparent 12px 24px)' },
+  { id:'pink', n:'وردي', c:['#2a0b1f','#a02a68','#ff7ab8'] },
+  { id:'ocn',  n:'المحيط', c:['#02111f','#0b4a7a','#4cc9f0'] },
+  { id:'vio',  n:'بنفسجي', c:['#120726','#5b2aa8','#b98cff'] }
 ];
-const lsGet = (k, d) => { try{ return JSON.parse(localStorage.getItem(k) || d); }catch(_){ return JSON.parse(d); } };
-const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){} };
-const thmMap = () => lsGet('qasi-thm-' + me.uid, '{}'), nickMap = () => lsGet('qasi-nick-' + me.uid, '{}'), sysMap = () => lsGet('qasi-sys-' + me.uid, '{}');
-const dispName = (uid, name) => nickMap()[uid] || name;
-function addSys(peer, e){ const m = sysMap(), a = m[peer] || []; a.push({ t:Date.now(), ...e }); m[peer] = a.slice(-30); lsSet('qasi-sys-' + me.uid, m); }
+let prefsData = {}, prefsOff = null, evSeen = null;
+const pf = peer => prefsData[peer] || {};
+const thmId = peer => (pf(peer).theme || {}).id || 'dflt';
+const nickOf = peer => (pf(peer).n || {})[peer] || '';
+const evsOf = peer => Object.entries(pf(peer).ev || {}).map(([k, v]) => ({ k2:k, ...v }));
+const dispName = (uid, name) => nickOf(uid) || name;
+async function pushPref(peer, patch, ev){
+  const t = Date.now(), key = push(R('prefs/' + me.uid + '/' + peer + '/ev')).key, up = {};
+  [[me.uid, peer], [peer, me.uid]].forEach(([a, b]) => {
+    const base = a + '/' + b;
+    if(patch.theme) up[base + '/theme'] = { id:patch.theme, by:me.uid, t };
+    if(patch.nick) up[base + '/n/' + patch.nick.tg] = patch.nick.v || null;
+    up[base + '/ev/' + key] = { ...ev, by:me.uid, t };
+  });
+  await update(R('prefs'), up);
+}
 function sysEl(e){
-  const d = mk('div', 'sysline'), lk = (t, fn) => { const a = mk('span', 'lk', t); a.onclick = fn; return a; };
-  if(e.k === 'theme'){ const th = THEMES.find(x => x.id === e.v) || THEMES[0]; d.append(mk('span', '', 'غيّرت الثيم إلى'), mk('b', '', th.n), lk('تخصيص المحادثة', openThm)); }
-  else if(e.k === 'nick'){ if(e.v){ const b = mk('b', '', e.v); b.setAttribute('data-noi18n', ''); d.append(mk('span', '', 'حطيت اسم مستعار'), b); } else d.append(mk('span', '', 'شلت الاسم المستعار')); d.append(lk('تعديل', openNick)); }
+  const d = mk('div', 'sysline' + (evSeen && !evSeen.has(e.k2) ? ' new' : '')), lk = (t, fn) => { const a = mk('span', 'lk', t); a.onclick = fn; return a; };
+  const mine = e.by === me.uid, nb = t => { const b = mk('b', '', t); b.setAttribute('data-noi18n', ''); return b; };
+  const who = nb(peerNow ? (peerNow.name || '@' + peerNow.username) : '');
+  if(e.k === 'theme'){ const th = THEMES.find(x => x.id === e.v) || THEMES[0]; if(!mine) d.append(who); d.append(mk('span', '', mine ? 'غيّرت الثيم إلى' : 'غيّر الثيم إلى'), mk('b', '', th.n), lk('تخصيص المحادثة', openThm)); }
+  else if(e.k === 'nick'){
+    const tg = nb(e.tg === me.uid ? me.name : (peerNow ? (peerNow.name || '@' + peerNow.username) : ''));
+    if(!mine) d.append(who);
+    if(e.v){ d.append(mk('span', '', mine ? 'حطيت اسم مستعار' : 'حط اسم مستعار'), nb(e.v), mk('span', '', 'لـ'), tg); }
+    else d.append(mk('span', '', mine ? 'شلت الاسم المستعار لـ' : 'شال الاسم المستعار لـ'), tg);
+    d.append(lk('تعديل', openNick));
+  }
   return d;
 }
-function applyTheme(id){
-  const l = $('thList'), th = THEMES.find(x => x.id === id);
-  l.style.background = th && th.css ? th.css : ''; l.classList.toggle('themed', !!(th && th.css));
+let curThm = 'dflt';
+const th0 = id => { const t = THEMES.find(x => x.id === id); return t && t.c ? id : 'dflt'; };
+function syncTheme(){
+  const L = $('thFull'), on = curThm !== 'dflt' && (curScreen === 's-thread' || curScreen === 's-thinfo');
+  L.classList.toggle('on', on); document.body.classList.toggle('thm-on', on);
+}
+function applyTheme(id, anim){
+  const L = $('thFull'), th = THEMES.find(x => x.id === id); curThm = th && th.c ? id : 'dflt';
+  if(th && th.c){ L.style.setProperty('--c1', th.c[0]); L.style.setProperty('--c2', th.c[1]); L.style.setProperty('--c3', th.c[2]); L.style.setProperty('--pat', th.pat || 'none'); }
+  if(anim && curThm !== 'dflt'){ L.classList.remove('rev'); void L.offsetWidth; L.classList.add('rev'); setTimeout(() => L.classList.remove('rev'), 1000); }
+  syncTheme();
 }
 let thmSel = null;
 function openThm(){
-  if(!peerNow) return; const cur = thmMap()[peerNow.uid] || 'dflt'; thmSel = cur;
+  if(!peerNow) return; if($('s-thread').classList.contains('hidden')) openThread(peerNow);
+  const cur = thmId(peerNow.uid); thmSel = cur;
   const g = $('thmGrid'); g.textContent = '';
   THEMES.forEach(th => {
-    const c = mk('div', 'tc' + (th.id === cur ? ' on' : '')), sw = mk('div', 'sw'); sw.style.background = th.css || 'rgba(128,128,128,.25)';
+    const c = mk('div', 'tc' + (th.id === cur ? ' on' : '')), sw = mk('div', 'sw');
+    sw.style.background = th.c ? 'radial-gradient(circle at 80% 85%,' + th.c[2] + '88,transparent 60%),linear-gradient(160deg,' + th.c[0] + ',' + th.c[1] + ')' : 'rgba(128,128,128,.25)';
     c.append(sw, mk('span', '', th.n));
-    c.onclick = () => { thmSel = th.id; g.querySelectorAll('.tc').forEach(x => x.classList.remove('on')); c.classList.add('on'); applyTheme(th.id); };
+    c.onclick = () => { thmSel = th.id; g.querySelectorAll('.tc').forEach(x => x.classList.remove('on')); c.classList.add('on'); applyTheme(th.id, true); };
     g.append(c);
   });
-  if($('s-thread').classList.contains('hidden')) openThread(peerNow);
   $('thmBg').classList.add('show');
 }
 function closeThm(save){
   $('thmBg').classList.remove('show'); if(!peerNow) return;
-  const prev = thmMap()[peerNow.uid] || 'dflt';
-  if(save && thmSel !== prev){ const m = thmMap(); if(thmSel === 'dflt') delete m[peerNow.uid]; else m[peerNow.uid] = thmSel; lsSet('qasi-thm-' + me.uid, m); addSys(peerNow.uid, { k:'theme', v:thmSel }); applyTheme(thmSel); renderThread(false); const l = $('thList'); l.scrollTop = l.scrollHeight; }
-  else applyTheme(prev);
+  const prev = thmId(peerNow.uid);
+  if(save && thmSel !== prev){
+    const pr = peerNow, id = thmSel;
+    pushPref(pr.uid, { theme:id }, { k:'theme', v:id }).then(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }).catch(() => { toast('ما انحفظ، جرّب مرة تانية'); applyTheme(thmId(pr.uid), true); });
+  }else applyTheme(prev, thmSel !== prev);
 }
 $('thmApply').onclick = () => closeThm(true); $('thmCancel').onclick = () => closeThm(false); $('thmBg').onclick = e => { if(e.target === $('thmBg')) closeThm(false); };
 function openNick(){
   if(!peerNow) return; if($('s-thread').classList.contains('hidden')) openThread(peerNow);
-  $('nickIn').value = nickMap()[peerNow.uid] || ''; $('nickBg').classList.add('show'); setTimeout(() => $('nickIn').focus(), 300);
+  $('nickIn').value = nickOf(peerNow.uid); $('nickBg').classList.add('show'); setTimeout(() => $('nickIn').focus(), 300);
 }
 function saveNick(v){
   $('nickBg').classList.remove('show'); if(!peerNow) return; v = (v || '').trim().slice(0, 20);
-  const m = nickMap(), prev = m[peerNow.uid] || ''; if(v === prev) return;
-  if(v) m[peerNow.uid] = v; else delete m[peerNow.uid];
-  lsSet('qasi-nick-' + me.uid, m); addSys(peerNow.uid, { k:'nick', v });
-  setHead(); renderThread(false); const l = $('thList'); l.scrollTop = l.scrollHeight; if(!$('s-thinfo').classList.contains('hidden')) openInfo(); refreshMsgs();
+  if(v === nickOf(peerNow.uid)) return;
+  const ev = { k:'nick', tg:peerNow.uid }; if(v) ev.v = v;
+  pushPref(peerNow.uid, { nick:{ tg:peerNow.uid, v } }, ev).then(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }).catch(() => toast('ما انحفظ، جرّب مرة تانية'));
 }
 $('nickSave').onclick = () => saveNick($('nickIn').value); $('nickClear').onclick = () => saveNick(''); $('nickCancel').onclick = () => $('nickBg').classList.remove('show');
 $('nickBg').onclick = e => { if(e.target === $('nickBg')) $('nickBg').classList.remove('show'); };
@@ -2840,7 +2900,19 @@ const muteKey = () => 'qasi-mute-' + me.uid;
 const muteMap = () => { try{ return JSON.parse(localStorage.getItem(muteKey()) || '{}'); }catch(_){ return {}; } };
 const isMuted = uid => !!muteMap()[uid];
 const isUnread = (c, rm) => !!c.lastIn && !isMuted(c.uid) && c.lastIn.t > (rm[c.uid] || 0);
+function subPrefs(){
+  if(prefsOff) return;
+  prefsOff = onValue(R('prefs/' + me.uid), snap => {
+    prefsData = snap.val() || {};
+    const vis = id => !$(id).classList.contains('hidden');
+    if((vis('s-thread') || vis('s-thinfo')) && peerNow){ const id = thmId(peerNow.uid); if((th0(id)) !== curThm) applyTheme(id, true); }
+    if(vis('s-thread') && peerNow){ setHead(); renderThread(false); }
+    if(vis('s-thinfo') && peerNow) openInfo();
+    refreshMsgs();
+  }, () => {});
+}
 function subMail(){
+  subPrefs();
   if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; refreshMsgs(); }, () => {});
   if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; refreshMsgs(); }, () => {});
 }
@@ -2885,7 +2957,7 @@ function renderThread(first){
   const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
   l.textContent = '';
   const c = convs().find(x => x.uid === peerNow.uid), tq = norm($('thQ').value || ''), items = (c ? c.items : []).filter(m => !tq || norm(m.text).includes(tq));
-  const keys = [], evs = tq ? [] : (sysMap()[peerNow.uid] || []);
+  const keys = [], evs = tq ? [] : evsOf(peerNow.uid);
   if(!items.length && !evs.length) l.append(mk('p', 'small', 'ابدأ المحادثة مع ' + dispName(peerNow.uid, peerNow.name || peerNow.username) + ' 👋'));
   [...items.map(m => ({ t:m.t, m })), ...evs.map(e => ({ t:e.t, e }))].sort((a, b) => a.t - b.t).forEach(x => {
     if(x.e){ l.append(sysEl(x.e)); return; }
@@ -2903,7 +2975,7 @@ function renderThread(first){
       ['🗑 حذف عندي', () => delAnim(b, () => delMine(m)), true]
     ] });
   });
-  thSeen = new Set(keys);
+  thSeen = new Set(keys); evSeen = new Set(evsOf(peerNow.uid).map(e => e.k2));
   if(c && c.lastIn) markRead(peerNow.uid, c.lastIn.t);
   if(first) l.scrollTop = l.scrollHeight; else if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
 }
@@ -2913,8 +2985,8 @@ function delMine(m){
 }
 function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); }
 function openThread(peer){
-  peerNow = peer; thSeen = null; show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
-  setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmMap()[peer.uid] || 'dflt');
+  peerNow = peer; thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
+  setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmId(peer.uid), thmId(peer.uid) !== 'dflt');
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
 }
@@ -2922,7 +2994,7 @@ $('thName').onclick = () => { if(peerNow) openInfo(); };
 $('thQ').oninput = () => renderThread(false);
 function openInfo(){
   const pr = peerNow; if(!pr) return; show('s-thinfo');
-  const nm = pr.name || ('@' + pr.username), nk = nickMap()[pr.uid];
+  const nm = pr.name || ('@' + pr.username), nk = nickOf(pr.uid);
   const av = $('tiAv'); av.textContent = ''; av.append(avatarEl(pr.uid, nm, 'lg'));
   $('tiName').textContent = nk || nm; $('tiUser').textContent = (pr.username ? '@' + pr.username : '') + (nk ? ' · ' + nm : '');
   paintMute(); $('tiBlock').textContent = blockSet[pr.uid] ? '✓ محظور' : '🚫 حظر'; $('tiBlock').disabled = !!blockSet[pr.uid];
