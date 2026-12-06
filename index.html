@@ -531,6 +531,20 @@
   .tiacts .ti{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(var(--w),.1);border:1px solid rgba(var(--w),.16);transition:transform .2s}
   .tiacts button:active .ti{transform:scale(.9)}
   .tilist button{display:block;width:100%;text-align:start;margin-top:8px}
+  #thmBg{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #thmBg .sheet{box-shadow:0 -10px 50px rgba(0,0,0,.5)}
+  .thmgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 12px}
+  .thmgrid .tc{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;cursor:pointer;color:var(--muted);text-align:center}
+  .thmgrid .sw{width:100%;aspect-ratio:.72;border-radius:12px;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(var(--w),.2)}
+  .thmgrid .tc.on{color:var(--gold2);font-weight:700}
+  .thmgrid .tc.on .sw{border-color:var(--gold)}
+  .thlist.themed{border-radius:20px;padding:10px;color:#fff;transition:background .3s}
+  .thlist.themed .cmsg{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.16);color:#fff}
+  .thlist.themed .cmsg.mine{background:rgba(var(--ac),.42);border-color:rgba(var(--ac),.6)}
+  .thlist.themed .cmsg .cb,.thlist.themed .cmsg .who,.thlist.themed .small,.thlist.themed .sysline{color:rgba(255,255,255,.82)}
+  .sysline{align-self:center;text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:92%}
+  .sysline .lk{color:var(--gold2);font-weight:700;cursor:pointer}
+  .thlist.themed .sysline .lk{color:#ffe7a3}
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:rgba(var(--sol),.92);color:var(--text);padding:10px 18px;border-radius:99px;border:1px solid rgba(var(--w),.18);z-index:120;opacity:0;pointer-events:none;transition:.3s;font-size:14px}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -927,6 +941,8 @@ apply();})();</script>
       <button id="tiOpt"><span class="ti">⋯</span><span>خيارات</span></button>
     </div>
     <div class="tilist">
+      <button class="ghost" id="tiTheme">🎨 الثيم</button>
+      <button class="ghost" id="tiNick">✏️ الأسماء المستعارة</button>
       <button class="ghost" id="tiBlock">🚫 حظر</button>
       <button class="ghost" id="tiRep">🚩 بلّغ عن الشخص</button>
       <button class="ghost" id="tiDel" style="color:#ff6b86">🗑 حذف المحادثة عندي</button>
@@ -1091,6 +1107,8 @@ apply();})();</script>
   <button class="ghost" id="shCancel">إلغاء</button>
   <p class="small" id="shMsg"></p>
 </div></div>
+<div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
+<div class="sheetbg" id="nickBg"><div class="sheet"><h3>الأسماء المستعارة</h3><p class="small">اسم مستعار للشخص</p><input id="nickIn" maxlength="20" placeholder="اكتب اسم مستعار…" autocomplete="off"><button id="nickSave">حفظ</button><button class="ghost" id="nickClear">إزالة الاسم</button><button class="ghost" id="nickCancel">إلغاء</button></div></div>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
 <div class="flash" id="flash"></div>
@@ -1469,6 +1487,29 @@ apply();})();</script>
 تحذف المحادثة عندك؟|Delete the chat for you?|¿Eliminar el chat para ti?|Supprimer la discussion pour vous ?|仅为你删除此对话？|क्या आपके लिए चैट हटाएँ?|Excluir a conversa para você?|Удалить чат у вас?
 تم كتم المحادثة|Chat muted|Chat silenciado|Discussion en sourdine|对话已静音|चैट म्यूट हुई|Conversa silenciada|Чат отключён
 انلغى كتم المحادثة|Chat unmuted|Chat con sonido|Son réactivé|已取消静音|चैट अनम्यूट हुई|Conversa reativada|Звук чата включён
+الافتراضي|Default|Predeterminado|Par défaut|默认|डिफ़ॉल्ट|Padrão|По умолчанию
+غروب دمشق|Damascus sunset|Atardecer de Damasco|Coucher de soleil sur Damas|大马士革日落|दमिश्क का सूर्यास्त|Pôr do sol de Damasco|Закат над Дамаском
+ياسمين|Jasmine|Jazmín|Jasmin|茉莉|चमेली|Jasmim|Жасмин
+ليل الصحراء|Desert night|Noche del desierto|Nuit du désert|沙漠之夜|रेगिस्तान की रात|Noite no deserto|Ночь в пустыне
+الغابة|Forest|Bosque|Forêt|森林|जंगल|Floresta|Лес
+ذهبي|Golden|Dorado|Doré|金色|सुनहरा|Dourado|Золотой
+الستاير القديمة|Old curtains|Cortinas viejas|Vieux rideaux|老窗帘|पुराने पर्दे|Cortinas antigas|Старые шторы
+وردي|Pink|Rosa|Rose|粉色|गुलाबी|Rosa|Розовый
+المحيط|Ocean|Océano|Océan|海洋|समुद्र|Oceano|Океан
+بنفسجي|Purple|Morado|Violet|紫色|बैंगनी|Roxo|Фиолетовый
+تخصيص المحادثة|Customise chat|Personalizar chat|Personnaliser la discussion|自定义对话|चैट कस्टमाइज़ करें|Personalizar conversa|Настроить чат
+الثيم|Theme|Tema|Thème|主题|थीम|Tema|Тема
+🎨 الثيم|🎨 Theme|🎨 Tema|🎨 Thème|🎨 主题|🎨 थीम|🎨 Tema|🎨 Тема
+✏️ الأسماء المستعارة|✏️ Nicknames|✏️ Apodos|✏️ Surnoms|✏️ 昵称|✏️ उपनाम|✏️ Apelidos|✏️ Псевдонимы
+الأسماء المستعارة|Nicknames|Apodos|Surnoms|昵称|उपनाम|Apelidos|Псевдонимы
+تطبيق|Apply|Aplicar|Appliquer|应用|लागू करें|Aplicar|Применить
+اسم مستعار للشخص|Nickname for this person|Apodo para esta persona|Surnom pour cette personne|给对方的昵称|इस व्यक्ति का उपनाम|Apelido para esta pessoa|Псевдоним для этого человека
+اكتب اسم مستعار…|Enter a nickname…|Escribe un apodo…|Saisissez un surnom…|输入昵称…|उपनाम लिखें…|Digite um apelido…|Введите псевдоним…
+إزالة الاسم|Remove nickname|Quitar apodo|Retirer le surnom|移除昵称|उपनाम हटाएँ|Remover apelido|Убрать псевдоним
+غيّرت الثيم إلى|You changed the theme to|Cambiaste el tema a|Vous avez changé le thème en|你把主题改为|आपने थीम बदली:|Você mudou o tema para|Вы сменили тему на
+حطيت اسم مستعار|You set a nickname|Pusiste un apodo|Vous avez défini un surnom|你设置了昵称|आपने उपनाम सेट किया|Você definiu um apelido|Вы задали псевдоним
+شلت الاسم المستعار|You removed the nickname|Quitaste el apodo|Vous avez retiré le surnom|你移除了昵称|आपने उपनाम हटाया|Você removeu o apelido|Вы убрали псевдоним
+تعديل|Edit|Editar|Modifier|编辑|संपादित करें|Editar|Изменить
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -2734,6 +2775,67 @@ function convs(){
   arr.forEach(c => { c.items.sort((a, b) => a.t - b.t); c.last = c.items[c.items.length - 1]; c.lastIn = [...c.items].reverse().find(x => !x.mine); });
   return arr.sort((a, b) => b.last.t - a.last.t);
 }
+const THEMES = [
+  { id:'dflt', n:'الافتراضي', css:'' },
+  { id:'dusk', n:'غروب دمشق', css:'linear-gradient(180deg,#2b1030,#8a2e4d 60%,#e07a3f)' },
+  { id:'jas',  n:'ياسمين', css:'radial-gradient(circle at 50% 50%,#ffffff26 0 3px,transparent 4px) 0 0/44px 44px,linear-gradient(180deg,#1f4d3c,#3f8a6b)' },
+  { id:'dsrt', n:'ليل الصحراء', css:'radial-gradient(circle,#fffc 0 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle,#fff9 0 1px,transparent 2px) 35px 40px/70px 70px,linear-gradient(180deg,#050a24,#1b2a5a 70%,#4a3a2a)' },
+  { id:'frst', n:'الغابة', css:'linear-gradient(180deg,#06140c,#14472b)' },
+  { id:'gold', n:'ذهبي', css:'linear-gradient(180deg,#1a1405,#6b5214 70%,#c79a2c)' },
+  { id:'old',  n:'الستاير القديمة', css:'repeating-linear-gradient(135deg,#ffffff0f 0 12px,transparent 12px 24px),linear-gradient(180deg,#1d1700,#5a5a14 70%,#1d1700)' },
+  { id:'pink', n:'وردي', css:'linear-gradient(180deg,#2a0b1f,#a02a68)' },
+  { id:'ocn',  n:'المحيط', css:'linear-gradient(180deg,#02111f,#0b4a7a)' },
+  { id:'vio',  n:'بنفسجي', css:'linear-gradient(180deg,#120726,#5b2aa8)' }
+];
+const lsGet = (k, d) => { try{ return JSON.parse(localStorage.getItem(k) || d); }catch(_){ return JSON.parse(d); } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){} };
+const thmMap = () => lsGet('qasi-thm-' + me.uid, '{}'), nickMap = () => lsGet('qasi-nick-' + me.uid, '{}'), sysMap = () => lsGet('qasi-sys-' + me.uid, '{}');
+const dispName = (uid, name) => nickMap()[uid] || name;
+function addSys(peer, e){ const m = sysMap(), a = m[peer] || []; a.push({ t:Date.now(), ...e }); m[peer] = a.slice(-30); lsSet('qasi-sys-' + me.uid, m); }
+function sysEl(e){
+  const d = mk('div', 'sysline'), lk = (t, fn) => { const a = mk('span', 'lk', t); a.onclick = fn; return a; };
+  if(e.k === 'theme'){ const th = THEMES.find(x => x.id === e.v) || THEMES[0]; d.append(mk('span', '', 'غيّرت الثيم إلى'), mk('b', '', th.n), lk('تخصيص المحادثة', openThm)); }
+  else if(e.k === 'nick'){ if(e.v){ const b = mk('b', '', e.v); b.setAttribute('data-noi18n', ''); d.append(mk('span', '', 'حطيت اسم مستعار'), b); } else d.append(mk('span', '', 'شلت الاسم المستعار')); d.append(lk('تعديل', openNick)); }
+  return d;
+}
+function applyTheme(id){
+  const l = $('thList'), th = THEMES.find(x => x.id === id);
+  l.style.background = th && th.css ? th.css : ''; l.classList.toggle('themed', !!(th && th.css));
+}
+let thmSel = null;
+function openThm(){
+  if(!peerNow) return; const cur = thmMap()[peerNow.uid] || 'dflt'; thmSel = cur;
+  const g = $('thmGrid'); g.textContent = '';
+  THEMES.forEach(th => {
+    const c = mk('div', 'tc' + (th.id === cur ? ' on' : '')), sw = mk('div', 'sw'); sw.style.background = th.css || 'rgba(128,128,128,.25)';
+    c.append(sw, mk('span', '', th.n));
+    c.onclick = () => { thmSel = th.id; g.querySelectorAll('.tc').forEach(x => x.classList.remove('on')); c.classList.add('on'); applyTheme(th.id); };
+    g.append(c);
+  });
+  if($('s-thread').classList.contains('hidden')) openThread(peerNow);
+  $('thmBg').classList.add('show');
+}
+function closeThm(save){
+  $('thmBg').classList.remove('show'); if(!peerNow) return;
+  const prev = thmMap()[peerNow.uid] || 'dflt';
+  if(save && thmSel !== prev){ const m = thmMap(); if(thmSel === 'dflt') delete m[peerNow.uid]; else m[peerNow.uid] = thmSel; lsSet('qasi-thm-' + me.uid, m); addSys(peerNow.uid, { k:'theme', v:thmSel }); applyTheme(thmSel); renderThread(false); const l = $('thList'); l.scrollTop = l.scrollHeight; }
+  else applyTheme(prev);
+}
+$('thmApply').onclick = () => closeThm(true); $('thmCancel').onclick = () => closeThm(false); $('thmBg').onclick = e => { if(e.target === $('thmBg')) closeThm(false); };
+function openNick(){
+  if(!peerNow) return; if($('s-thread').classList.contains('hidden')) openThread(peerNow);
+  $('nickIn').value = nickMap()[peerNow.uid] || ''; $('nickBg').classList.add('show'); setTimeout(() => $('nickIn').focus(), 300);
+}
+function saveNick(v){
+  $('nickBg').classList.remove('show'); if(!peerNow) return; v = (v || '').trim().slice(0, 20);
+  const m = nickMap(), prev = m[peerNow.uid] || ''; if(v === prev) return;
+  if(v) m[peerNow.uid] = v; else delete m[peerNow.uid];
+  lsSet('qasi-nick-' + me.uid, m); addSys(peerNow.uid, { k:'nick', v });
+  setHead(); renderThread(false); const l = $('thList'); l.scrollTop = l.scrollHeight; if(!$('s-thinfo').classList.contains('hidden')) openInfo(); refreshMsgs();
+}
+$('nickSave').onclick = () => saveNick($('nickIn').value); $('nickClear').onclick = () => saveNick(''); $('nickCancel').onclick = () => $('nickBg').classList.remove('show');
+$('nickBg').onclick = e => { if(e.target === $('nickBg')) $('nickBg').classList.remove('show'); };
+$('nickIn').onkeydown = e => { if(e.key === 'Enter') saveNick($('nickIn').value); };
 const muteKey = () => 'qasi-mute-' + me.uid;
 const muteMap = () => { try{ return JSON.parse(localStorage.getItem(muteKey()) || '{}'); }catch(_){ return {}; } };
 const isMuted = uid => !!muteMap()[uid];
@@ -2766,7 +2868,7 @@ function renderConvs(){
   list.filter(c => !q || norm(c.name || '').includes(q) || norm(c.username || '').startsWith(q)).forEach(c => {
     seen.add(c.uid);
     const l = c.last, name = c.name || ('@' + c.username);
-    const row = convRow(avatarEl(c.uid, name, 'lg'), name + (isMuted(c.uid) ? ' 🔕' : ''), (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
+    const row = convRow(avatarEl(c.uid, name, 'lg'), dispName(c.uid, name) + (isMuted(c.uid) ? ' 🔕' : ''), (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
     sig[c.uid] = l.t; if(convSig && convSig[c.uid] !== l.t) row.classList.add('bump');
     box.append(row);
   });
@@ -2783,9 +2885,11 @@ function renderThread(first){
   const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
   l.textContent = '';
   const c = convs().find(x => x.uid === peerNow.uid), tq = norm($('thQ').value || ''), items = (c ? c.items : []).filter(m => !tq || norm(m.text).includes(tq));
-  const keys = [];
-  if(!items.length) l.append(mk('p', 'small', 'ابدأ المحادثة مع ' + (peerNow.name || peerNow.username) + ' 👋'));
-  items.forEach(m => {
+  const keys = [], evs = tq ? [] : (sysMap()[peerNow.uid] || []);
+  if(!items.length && !evs.length) l.append(mk('p', 'small', 'ابدأ المحادثة مع ' + dispName(peerNow.uid, peerNow.name || peerNow.username) + ' 👋'));
+  [...items.map(m => ({ t:m.t, m })), ...evs.map(e => ({ t:e.t, e }))].sort((a, b) => a.t - b.t).forEach(x => {
+    if(x.e){ l.append(sysEl(x.e)); return; }
+    const m = x.m;
     const key = m.id || ('t' + m.t); keys.push(key);
     const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); b.append(mk('div', '', m.text));
     const cb = mk('div', 'cb', ago(m.t));
@@ -2807,9 +2911,10 @@ function delMine(m){
   if(String(m.id).startsWith('l')){ const d = { ...sentData }; delete d[m.id]; sentData = d; refreshMsgs(); return; }
   set(R((m.mine ? 'sent/' : 'mail/') + me.uid + '/' + m.id), null).catch(() => toast('ما انحذفت'));
 }
+function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); }
 function openThread(peer){
   peerNow = peer; thSeen = null; show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
-  { const nm = peer.name || ('@' + peer.username), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(peer.uid, nm, 'sm'), sp); $('thQ').value = ''; $('thQ').classList.add('hidden'); }
+  setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmMap()[peer.uid] || 'dflt');
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
 }
@@ -2817,9 +2922,9 @@ $('thName').onclick = () => { if(peerNow) openInfo(); };
 $('thQ').oninput = () => renderThread(false);
 function openInfo(){
   const pr = peerNow; if(!pr) return; show('s-thinfo');
-  const nm = pr.name || ('@' + pr.username);
+  const nm = pr.name || ('@' + pr.username), nk = nickMap()[pr.uid];
   const av = $('tiAv'); av.textContent = ''; av.append(avatarEl(pr.uid, nm, 'lg'));
-  $('tiName').textContent = nm; $('tiUser').textContent = pr.username ? '@' + pr.username : '';
+  $('tiName').textContent = nk || nm; $('tiUser').textContent = (pr.username ? '@' + pr.username : '') + (nk ? ' · ' + nm : '');
   paintMute(); $('tiBlock').textContent = blockSet[pr.uid] ? '✓ محظور' : '🚫 حظر'; $('tiBlock').disabled = !!blockSet[pr.uid];
 }
 function paintMute(){ const m = peerNow && isMuted(peerNow.uid); $('tiMuteIc').textContent = m ? '🔔' : '🔕'; $('tiMuteTx').textContent = m ? 'إلغاء الكتم' : 'كتم'; }
@@ -2832,6 +2937,8 @@ $('tiMute').onclick = () => {
   try{ localStorage.setItem(muteKey(), JSON.stringify(mm)); }catch(_){}
   paintMute(); toast(on ? 'تم كتم المحادثة' : 'انلغى كتم المحادثة'); refreshMsgs();
 };
+$('tiTheme').onclick = () => { if(peerNow){ const pr = peerNow; openThread(pr); setTimeout(openThm, 120); } };
+$('tiNick').onclick = () => openNick();
 $('tiBlock').onclick = async () => { if(!peerNow) return; try{ await setBlock(peerNow.uid, true); toast('تم الحظر ✓'); openMsgs(); }catch(_){ toast('ما تم'); } };
 $('tiRep').onclick = () => { if(peerNow) askReport({ kind:'m', cid:'chat', target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:'' }); };
 $('tiDel').onclick = async () => {
