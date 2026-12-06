@@ -520,6 +520,17 @@
   .rx.mine{border-color:rgba(var(--ac),.6);background:rgba(var(--ac),.16)}
   .post .rx{margin:6px 0 0}
   .cx button::after,.cmsg button::after,.citem button::after,.post button::after,.cform button::after,.rx::after{display:none !important}
+  #thName{display:flex;align-items:center;justify-content:center;gap:9px}
+  #thName .av{width:34px;height:34px;font-size:14px}
+  .tiav{display:flex;justify-content:center;margin:6px 0 12px}
+  .tiav .av{width:116px;height:116px;font-size:46px;box-shadow:0 0 0 3px rgba(var(--w),.2),0 10px 30px #0006}
+  .tiname{text-align:center;margin:0 0 2px;font-size:22px}
+  .tiacts{display:flex;justify-content:space-around;margin:18px 0 22px}
+  .tiacts button{background:none;border:0;box-shadow:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:7px;width:auto;margin:0;padding:6px 8px;font-size:13px;overflow:visible}
+  .tiacts button::after{display:none !important}
+  .tiacts .ti{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(var(--w),.1);border:1px solid rgba(var(--w),.16);transition:transform .2s}
+  .tiacts button:active .ti{transform:scale(.9)}
+  .tilist button{display:block;width:100%;text-align:start;margin-top:8px}
   .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:rgba(var(--sol),.92);color:var(--text);padding:10px 18px;border-radius:99px;border:1px solid rgba(var(--w),.18);z-index:120;opacity:0;pointer-events:none;transition:.3s;font-size:14px}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -898,9 +909,28 @@ apply();})();</script>
 
   <section id="s-thread" class="screen hidden">
     <div class="topbar"><button class="back" id="thBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="thName" style="cursor:pointer"></h2><span class="sp" style="flex:0 0 42px"></span></div>
+    <input id="thQ" class="msgq hidden" placeholder="🔍 بحث في المحادثة…" autocomplete="off" maxlength="30">
     <div id="thList" class="chatlist thlist"></div>
     <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thSend">↑</button></div>
     <p class="small" id="thMsg"></p>
+  </section>
+
+  <section id="s-thinfo" class="screen hidden">
+    <div class="topbar"><button class="back" id="tiBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2></h2><span class="sp" style="flex:0 0 42px"></span></div>
+    <div id="tiAv" class="tiav"></div>
+    <h2 id="tiName" class="tiname" data-noi18n></h2>
+    <p class="small" id="tiUser" data-noi18n></p>
+    <div class="tiacts">
+      <button id="tiProf"><span class="ti">👤</span><span>الملف</span></button>
+      <button id="tiSrch"><span class="ti">🔎</span><span>بحث</span></button>
+      <button id="tiMute"><span class="ti" id="tiMuteIc">🔕</span><span id="tiMuteTx">كتم</span></button>
+      <button id="tiOpt"><span class="ti">⋯</span><span>خيارات</span></button>
+    </div>
+    <div class="tilist">
+      <button class="ghost" id="tiBlock">🚫 حظر</button>
+      <button class="ghost" id="tiRep">🚩 بلّغ عن الشخص</button>
+      <button class="ghost" id="tiDel" style="color:#ff6b86">🗑 حذف المحادثة عندي</button>
+    </div>
   </section>
 
   <!-- تعديل الملف -->
@@ -1426,7 +1456,20 @@ apply();})();</script>
 ★ حفظ|★ Save|★ Guardar|★ Enregistrer|★ 保存|★ सहेजें|★ Salvar|★ Сохранить
 ★ إزالة من المحفوظات|★ Remove from saved|★ Quitar de guardados|★ Retirer des enregistrés|★ 从收藏移除|★ सहेजे हुए से हटाएँ|★ Remover dos salvos|★ Убрать из сохранённых
 تم النسخ ✓|Copied ✓|Copiado ✓|Copié ✓|已复制 ✓|कॉपी हो गया ✓|Copiado ✓|Скопировано ✓
-ما انحفظ التفاعل|Reaction not saved|No se guardó la reacción|Réaction non enregistrée|反应未保存|प्रतिक्रिया सहेजी नहीं गई|Reação não salva|Реакция не сохранена`;
+ما انحفظ التفاعل|Reaction not saved|No se guardó la reacción|Réaction non enregistrée|反应未保存|प्रतिक्रिया सहेजी नहीं गई|Reação não salva|Реакция не сохранена
+الملف|Profile|Perfil|Profil|主页|प्रोफ़ाइल|Perfil|Профиль
+بحث|Search|Buscar|Rechercher|搜索|खोजें|Buscar|Поиск
+كتم|Mute|Silenciar|Muet|静音|म्यूट|Silenciar|Выключить звук
+إلغاء الكتم|Unmute|Activar sonido|Réactiver|取消静音|अनम्यूट|Reativar|Включить звук
+خيارات|Options|Opciones|Options|选项|विकल्प|Opções|Опции
+🚫 حظر|🚫 Block|🚫 Bloquear|🚫 Bloquer|🚫 屏蔽|🚫 ब्लॉक करें|🚫 Bloquear|🚫 Заблокировать
+🚩 بلّغ عن الشخص|🚩 Report user|🚩 Denunciar usuario|🚩 Signaler l'utilisateur|🚩 举报用户|🚩 उपयोगकर्ता की रिपोर्ट करें|🚩 Denunciar usuário|🚩 Пожаловаться на пользователя
+🗑 حذف المحادثة عندي|🗑 Delete chat for you|🗑 Eliminar chat para mí|🗑 Supprimer la discussion pour moi|🗑 仅为我删除对话|🗑 मेरे लिए चैट हटाएँ|🗑 Excluir conversa para mim|🗑 Удалить чат у меня
+🔍 بحث في المحادثة…|🔍 Search in chat…|🔍 Buscar en el chat…|🔍 Rechercher dans la discussion…|🔍 搜索对话…|🔍 चैट में खोजें…|🔍 Buscar na conversa…|🔍 Поиск в чате…
+تحذف المحادثة عندك؟|Delete the chat for you?|¿Eliminar el chat para ti?|Supprimer la discussion pour vous ?|仅为你删除此对话？|क्या आपके लिए चैट हटाएँ?|Excluir a conversa para você?|Удалить чат у вас?
+تم كتم المحادثة|Chat muted|Chat silenciado|Discussion en sourdine|对话已静音|चैट म्यूट हुई|Conversa silenciada|Чат отключён
+انلغى كتم المحادثة|Chat unmuted|Chat con sonido|Son réactivé|已取消静音|चैट अनम्यूट हुई|Conversa reativada|Звук чата включён
+`;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
   RAW.split('\n').forEach(function(line){
@@ -1555,9 +1598,9 @@ const norm = s => s.trim().toLowerCase()
 const WELCOME_MSG = "أهلاً فيكم 🤍";
 
 const $ = id => document.getElementById(id);
-const SCREENS = ['s-login','s-auth','s-verify','s-register','s-banned','s-home','s-clips','s-songs','s-msg','s-edit','s-settings','s-profile','s-admin','s-search','s-chat','s-thread','s-notif','s-end'];
+const SCREENS = ['s-login','s-auth','s-verify','s-register','s-banned','s-home','s-clips','s-songs','s-msg','s-edit','s-settings','s-profile','s-admin','s-search','s-chat','s-thread','s-thinfo','s-notif','s-end'];
 const TABBED = { 's-home':'s-home', 's-clips':'s-clips', 's-songs':'s-clips', 's-msg':'s-msg', 's-chat':'s-msg', 's-notif':'s-home', 's-search':'s-search', 's-profile':'s-none' };
-const ORDER = ['s-login','s-auth','s-verify','s-register','s-home','s-search','s-notif','s-clips','s-songs','s-chat','s-msg','s-thread','s-profile','s-edit','s-settings','s-admin'];
+const ORDER = ['s-login','s-auth','s-verify','s-register','s-home','s-search','s-notif','s-clips','s-songs','s-chat','s-msg','s-thread','s-thinfo','s-profile','s-edit','s-settings','s-admin'];
 let curScreen = null, swTok = 0;
 
 /* الكبسولة اللي تنزلق تحت التبويب المختار */
@@ -2691,7 +2734,10 @@ function convs(){
   arr.forEach(c => { c.items.sort((a, b) => a.t - b.t); c.last = c.items[c.items.length - 1]; c.lastIn = [...c.items].reverse().find(x => !x.mine); });
   return arr.sort((a, b) => b.last.t - a.last.t);
 }
-const isUnread = (c, rm) => !!c.lastIn && c.lastIn.t > (rm[c.uid] || 0);
+const muteKey = () => 'qasi-mute-' + me.uid;
+const muteMap = () => { try{ return JSON.parse(localStorage.getItem(muteKey()) || '{}'); }catch(_){ return {}; } };
+const isMuted = uid => !!muteMap()[uid];
+const isUnread = (c, rm) => !!c.lastIn && !isMuted(c.uid) && c.lastIn.t > (rm[c.uid] || 0);
 function subMail(){
   if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; refreshMsgs(); }, () => {});
   if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; refreshMsgs(); }, () => {});
@@ -2720,7 +2766,7 @@ function renderConvs(){
   list.filter(c => !q || norm(c.name || '').includes(q) || norm(c.username || '').startsWith(q)).forEach(c => {
     seen.add(c.uid);
     const l = c.last, name = c.name || ('@' + c.username);
-    const row = convRow(avatarEl(c.uid, name, 'lg'), name, (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
+    const row = convRow(avatarEl(c.uid, name, 'lg'), name + (isMuted(c.uid) ? ' 🔕' : ''), (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
     sig[c.uid] = l.t; if(convSig && convSig[c.uid] !== l.t) row.classList.add('bump');
     box.append(row);
   });
@@ -2736,7 +2782,7 @@ let convFirst = false;
 function renderThread(first){
   const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
   l.textContent = '';
-  const c = convs().find(x => x.uid === peerNow.uid), items = c ? c.items : [];
+  const c = convs().find(x => x.uid === peerNow.uid), tq = norm($('thQ').value || ''), items = (c ? c.items : []).filter(m => !tq || norm(m.text).includes(tq));
   const keys = [];
   if(!items.length) l.append(mk('p', 'small', 'ابدأ المحادثة مع ' + (peerNow.name || peerNow.username) + ' 👋'));
   items.forEach(m => {
@@ -2763,11 +2809,39 @@ function delMine(m){
 }
 function openThread(peer){
   peerNow = peer; thSeen = null; show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
-  $('thName').textContent = peer.name || ('@' + peer.username);
+  { const nm = peer.name || ('@' + peer.username), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(peer.uid, nm, 'sm'), sp); $('thQ').value = ''; $('thQ').classList.add('hidden'); }
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
 }
-$('thName').onclick = () => { if(peerNow) openProfile(peerNow.uid); };
+$('thName').onclick = () => { if(peerNow) openInfo(); };
+$('thQ').oninput = () => renderThread(false);
+function openInfo(){
+  const pr = peerNow; if(!pr) return; show('s-thinfo');
+  const nm = pr.name || ('@' + pr.username);
+  const av = $('tiAv'); av.textContent = ''; av.append(avatarEl(pr.uid, nm, 'lg'));
+  $('tiName').textContent = nm; $('tiUser').textContent = pr.username ? '@' + pr.username : '';
+  paintMute(); $('tiBlock').textContent = blockSet[pr.uid] ? '✓ محظور' : '🚫 حظر'; $('tiBlock').disabled = !!blockSet[pr.uid];
+}
+function paintMute(){ const m = peerNow && isMuted(peerNow.uid); $('tiMuteIc').textContent = m ? '🔔' : '🔕'; $('tiMuteTx').textContent = m ? 'إلغاء الكتم' : 'كتم'; }
+$('tiBack').onclick = () => { if(peerNow) openThread(peerNow); else openMsgs(); };
+$('tiProf').onclick = () => { if(peerNow) openProfile(peerNow.uid); };
+$('tiSrch').onclick = () => { if(!peerNow) return; const pr = peerNow; openThread(pr); $('thQ').classList.remove('hidden'); setTimeout(() => $('thQ').focus(), 250); };
+$('tiMute').onclick = () => {
+  if(!peerNow) return; const mm = muteMap(), on = !mm[peerNow.uid];
+  if(on) mm[peerNow.uid] = 1; else delete mm[peerNow.uid];
+  try{ localStorage.setItem(muteKey(), JSON.stringify(mm)); }catch(_){}
+  paintMute(); toast(on ? 'تم كتم المحادثة' : 'انلغى كتم المحادثة'); refreshMsgs();
+};
+$('tiBlock').onclick = async () => { if(!peerNow) return; try{ await setBlock(peerNow.uid, true); toast('تم الحظر ✓'); openMsgs(); }catch(_){ toast('ما تم'); } };
+$('tiRep').onclick = () => { if(peerNow) askReport({ kind:'m', cid:'chat', target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:'' }); };
+$('tiDel').onclick = async () => {
+  if(!peerNow || !confirm('تحذف المحادثة عندك؟')) return;
+  const c = convs().find(x => x.uid === peerNow.uid); if(!c){ openMsgs(); return; }
+  const loc = { ...sentData };
+  await Promise.all(c.items.map(m => { if(String(m.id).startsWith('l')){ delete loc[m.id]; return null; } return set(R((m.mine ? 'sent/' : 'mail/') + me.uid + '/' + m.id), null).catch(() => {}); }));
+  sentData = loc; openMsgs();
+};
+$('tiOpt').onclick = () => { if(!peerNow) return; openMenu([[blockSet[peerNow.uid] ? '✓ محظور' : '🚫 حظر', () => $('tiBlock').click()], ['🚩 بلّغ عن الشخص', () => $('tiRep').click()], ['🗑 حذف المحادثة عندي', () => $('tiDel').click(), true]]); };
 $('thBack').onclick = () => openMsgs();
 async function sendThread(){
   const text = $('thIn').value.trim().slice(0, 500), st = $('thMsg'), btn = $('thSend');
@@ -3381,7 +3455,7 @@ $('homeSeg').onclick = e => {
 };
 
 /* ---------- التنقل ---------- */
-const GO = { 's-home': () => openHome(false), 's-clips': openClips, 's-songs': openSongs, 's-msg': openMsgs, 's-me': () => openProfile(me.uid), 's-edit': openMe, 's-settings': openSettings, 's-chat': openChat, 's-search': openSearch, 's-thread': openMsgs, 's-notif': () => openNotif() };
+const GO = { 's-home': () => openHome(false), 's-clips': openClips, 's-songs': openSongs, 's-msg': openMsgs, 's-me': () => openProfile(me.uid), 's-edit': openMe, 's-settings': openSettings, 's-chat': openChat, 's-search': openSearch, 's-thread': openMsgs, 's-thinfo': openMsgs, 's-notif': () => openNotif() };
 $('tabs').onclick = e => {
   const b = e.target.closest('button'); if(!b || !GO[b.dataset.t]) return;
   b.classList.add('tap'); setTimeout(() => b.classList.remove('tap'), 450); GO[b.dataset.t]();
