@@ -852,7 +852,7 @@ apply();})();</script>
     <input type="file" id="avFile" accept="image/*" hidden>
     <input type="file" id="bnFile" accept="image/*" hidden>
     <button class="ghost" id="meCtyBtn" type="button">🌍 الدولة (اختياري)</button>
-    <select id="meCity" class="hidden"><option value="">📍 المحافظة (اختياري)</option><option value="دمشق">دمشق</option><option value="ريف دمشق">ريف دمشق</option><option value="حلب">حلب</option><option value="حمص">حمص</option><option value="حماة">حماة</option><option value="اللاذقية">اللاذقية</option><option value="طرطوس">طرطوس</option><option value="إدلب">إدلب</option><option value="دير الزور">دير الزور</option><option value="الرقة">الرقة</option><option value="الحسكة">الحسكة</option><option value="درعا">درعا</option><option value="السويداء">السويداء</option><option value="القنيطرة">القنيطرة</option><option value="برّا سوريا">برّا سوريا</option></select>
+    <select id="meCity" class="hidden"><option value="">📍 المحافظة (اختياري)</option></select>
     <textarea id="meBio" placeholder="نبذة عنك…" maxlength="150" style="min-height:70px"></textarea>
     <button id="bioBtn">احفظ</button>
     <p class="small" id="meMsg"></p>
@@ -1321,7 +1321,20 @@ apply();})();</script>
 ما لقيت دولة|No country found|No encontré ningún país|Aucun pays trouvé|没有找到国家/地区|कोई देश नहीं मिला|Nenhum país encontrado|Страна не найдена
 اللغة · |Language · |Idioma · |Langue · |语言 · |भाषा · |Idioma · |Язык · 
 اللغة|Language|Idioma|Langue|语言|भाषा|Idioma|Язык
-محاولات|attempts|intentos|essais|次|कोशिशें|tentativas|попыток`;
+محاولات|attempts|intentos|essais|次|कोशिशें|tentativas|попыток
+الرياض|Riyadh|Riad|Riyad|利雅得|रियाद|Riade|Эр-Рияд
+مكة المكرمة|Makkah|La Meca|La Mecque|麦加|मक्का|Meca|Мекка
+المدينة المنورة|Madinah|Medina|Médine|麦地那|मदीना|Medina|Медина
+القصيم|Al-Qassim|Al Qasim|Al-Qassim|盖西姆|अल-कसीम|Al-Qassim|Эль-Касим
+المنطقة الشرقية|Eastern Province|Provincia Oriental|Province de l'Est|东部省|पूर्वी प्रांत|Província Oriental|Восточная провинция
+عسير|Asir|Asir|Asir|阿西尔|असीर|Asir|Асир
+تبوك|Tabuk|Tabuk|Tabuk|塔布克|तबूक|Tabuk|Табук
+حائل|Hail|Hail|Haïl|哈伊勒|हाइल|Hail|Хаиль
+الحدود الشمالية|Northern Borders|Fronteras del Norte|Frontières du Nord|北部边境|उत्तरी सीमाएँ|Fronteiras do Norte|Северные границы
+جازان|Jazan|Jazán|Jizan|吉赞|जाज़ान|Jazan|Джазан
+نجران|Najran|Najrán|Najran|奈季兰|नजरान|Najran|Наджран
+الباحة|Al-Baha|Al Bahah|Al-Baha|巴哈|अल-बाहा|Al-Baha|Эль-Баха
+الجوف|Al-Jawf|Al Jawf|Al-Jawf|焦夫|अल-जौफ़|Al-Jawf|Эль-Джауф`;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
   RAW.split('\n').forEach(function(line){
@@ -2649,17 +2662,27 @@ function openMsgs(){ show('s-msg'); $('msgQ').value = ''; peerNow = null; subMai
 
 /* ---------- الدولة واللغة ---------- */
 let meCountry = '';
+const REGIONS = {
+  SY:['دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس','إدلب','دير الزور','الرقة','الحسكة','درعا','السويداء','القنيطرة','برّا سوريا'],
+  SA:['الرياض','مكة المكرمة','المدينة المنورة','القصيم','المنطقة الشرقية','عسير','تبوك','حائل','الحدود الشمالية','جازان','نجران','الباحة','الجوف']
+};
+function fillCity(){
+  const sel = $('meCity'), keep = sel.value; sel.textContent = '';
+  const o0 = mk('option', '', '📍 المحافظة (اختياري)'); o0.value = ''; sel.append(o0);
+  (REGIONS[meCountry] || []).forEach(g => { const o = mk('option', '', g); o.value = g; sel.append(o); });
+  sel.value = keep;
+}
 function paintCty(){
   const b = $('meCtyBtn');
   b.textContent = meCountry ? Q.flag(meCountry) + ' ' + Q.cname(meCountry) : '🌍 الدولة (اختياري)';
-  $('meCity').classList.toggle('hidden', meCountry !== 'SY');
+  fillCity(); $('meCity').classList.toggle('hidden', !REGIONS[meCountry]);
 }
 function renderCty(){
   const q = norm($('ctyQ').value), l = $('ctyList'); l.textContent = '';
   const all = Q.CODES.map(c => ({ c, n:Q.cname(c), e:Q.cnameEn(c) })).sort((a, b) => a.n.localeCompare(b.n, Q.loc()));
-  const sy = all.find(x => x.c === 'SY'), list = [sy, ...all.filter(x => x.c !== 'SY')];
+  const list = all;
   const hit = list.filter(x => !q || norm(x.n).includes(q) || norm(x.e).includes(q) || x.c.toLowerCase() === q);
-  hit.forEach(x => { const b = mk('div', 'ctyrow', Q.flag(x.c) + ' ' + x.n); b.setAttribute('data-noi18n', ''); b.onclick = () => { meCountry = x.c; if(x.c !== 'SY') $('meCity').value = ''; paintCty(); $('ctyBg').classList.remove('show'); }; l.append(b); });
+  hit.forEach(x => { const b = mk('div', 'ctyrow', Q.flag(x.c) + ' ' + x.n); b.setAttribute('data-noi18n', ''); b.onclick = () => { if(meCountry !== x.c) $('meCity').value = ''; meCountry = x.c; paintCty(); $('ctyBg').classList.remove('show'); }; l.append(b); });
   if(!hit.length) l.append(mk('p', 'small', 'ما لقيت دولة'));
 }
 $('meCtyBtn').onclick = () => { $('ctyQ').value = ''; renderCty(); $('ctyBg').classList.add('show'); };
@@ -2680,7 +2703,7 @@ function openMe(){
   $('spBox').classList.toggle('hidden', !isAdmin); $('spMsg').textContent = '';
   const box = $('meAvBox'); box.textContent = ''; box.append(avatarEl(me.uid, me.name, 'xl'));
   paintBanner($('meBanner'), me.uid);
-  getProf(me.uid).then(p => { $('meBio').value = p.bio || ''; meCountry = p.country || (p.city ? 'SY' : ''); $('meCity').value = p.city || ''; paintCty(); });
+  getProf(me.uid).then(p => { $('meBio').value = p.bio || ''; meCountry = p.country || (p.city ? 'SY' : ''); paintCty(); $('meCity').value = p.city || ''; });
 }
 function openSettings(){
   show('s-settings'); paintTheme();
@@ -2717,7 +2740,7 @@ $('bioBtn').onclick = async () => {
   const bio = $('meBio').value.trim().slice(0, 150), m = $('meMsg'), btn = $('bioBtn'); m.classList.remove('ok');
   btn.disabled = true;
   try{
-    const city = meCountry === 'SY' ? $('meCity').value : '', oldP = await getProf(me.uid), upd = { bio: bio || null, t: Date.now() };
+    const city = REGIONS[meCountry] ? $('meCity').value : '', oldP = await getProf(me.uid), upd = { bio: bio || null, t: Date.now() };
     if(city !== (oldP.city || '')) upd.city = city || null;
     if(meCountry !== (oldP.country || '')) upd.country = meCountry || null;
     await update(R('profiles/' + me.uid), upd);
