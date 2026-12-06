@@ -1012,6 +1012,9 @@ apply();})();</script>
     <h2 class="st-title">🚩 البلاغات</h2>
     <div id="adminList" class="inbox"></div>
     <p class="small" id="adminMsg"></p>
+    <h2 class="st-title" style="margin-top:22px">🚫 المحظورون</h2>
+    <div id="banList" class="inbox"></div>
+    <p class="small" id="banMsg"></p>
     <button id="adminBack" class="ghost">↩ رجوع</button>
   </section>
 
@@ -3079,6 +3082,24 @@ async function openAdmin(){
       row.append(num, cb, ig); box.appendChild(row); list.appendChild(box);
     });
   }catch(e){ msg.textContent = 'ما قدرت أجيب البلاغات'; }
+  loadBanned();
+}
+async function loadBanned(){
+  const box = $('banList'), m = $('banMsg'); box.textContent = ''; m.textContent = '';
+  try{
+    const all = (await get(R('users'))).val() || {}, now = Date.now();
+    const bs = Object.entries(all).filter(([uid, u]) => u && (u.banUntil === -1 || (u.banUntil && u.banUntil > now))).sort((a, b) => (a[1].banUntil === -1 ? 9e15 : a[1].banUntil) - (b[1].banUntil === -1 ? 9e15 : b[1].banUntil));
+    if(!bs.length){ m.textContent = 'ما في محظورين ✓'; return; }
+    bs.forEach(([uid, u]) => {
+      const row = mk('div', 'rep'), until = u.banUntil === -1 ? 'للأبد' : 'لين ' + new Date(u.banUntil).toLocaleDateString(Q.loc());
+      const t = mk('div', 'body', (u.name || '—') + ' @' + (u.username || '—')); t.setAttribute('data-noi18n', '');
+      const sub = mk('div', 'small', '⛔ ' + until);
+      const vp = mk('button', 'ghost', '👁️ شوف الملف'); vp.style.cssText = 'width:auto;padding:4px 12px;font-size:12px;margin:6px 6px 0 0'; vp.onclick = () => openProfile(uid);
+      const un = mk('button', '', '✅ رفع الحظر'); un.style.cssText = 'width:auto;padding:6px 14px;font-size:13px;margin:6px 0 0';
+      un.onclick = async () => { un.disabled = true; try{ await set(R('users/' + uid + '/banUntil'), null); row.remove(); m.textContent = 'انرفع الحظر عن ' + (u.name || '') + ' ✓'; if(!box.children.length) m.textContent += ' · ما بقي محظورين'; }catch(e){ un.disabled = false; m.textContent = 'ما انرفع: ' + (e.code || e.message); } };
+      row.append(t, sub, vp, un); box.append(row);
+    });
+  }catch(e){ m.textContent = 'ما قدرت أجيب المحظورين: ' + (e.code || e.message); }
 }
 $('spBtn').onclick = async ()=>{
   const m = $('spMsg'); if(!dir) await loadDir();
