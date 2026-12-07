@@ -3963,7 +3963,7 @@ const tmEl = t => { const e = mk('i', 'tmx', clk(t)); e.setAttribute('data-noi18
 const msgSg = m => { const l = m.closest('.chatlist'); if(!l) return 1; const lr = l.getBoundingClientRect(), r = m.getBoundingClientRect(); return (r.left - lr.left) < (lr.right - r.right) ? 1 : -1; };
 (function(){
   let n = null, tgt = null, ic = null, sx = 0, sy = 0, dx = 0, on = false, hit = false, sg = 1;
-  const reset = snap => { if(tgt){ const t = tgt; t.style.transition = snap ? 'transform .3s cubic-bezier(.2,.9,.25,1)' : ''; t.style.transform = ''; setTimeout(() => { t.style.transition = ''; t.classList.remove('swing'); }, 320); } if(ic){ ic.remove(); ic = null; } n = tgt = null; on = false; hit = false; dx = 0; };
+  const reset = snap => { if(tgt){ const t = tgt; t.style.transition = snap ? 'transform .3s cubic-bezier(.2,.9,.25,1)' : ''; t.style.transform = ''; setTimeout(() => { t.style.transition = ''; t.classList.remove('swing'); }, 320); } if(ic){ ic.remove(); ic = null; } n = tgt = null; on = false; hit = false; dx = 0; document.querySelectorAll('#thList,#chatList').forEach(l => { if(l.scrollLeft) l.scrollLeft = 0; }); };
   document.addEventListener('pointerdown', e => {
     if(e.pointerType === 'mouse') return;
     const m = e.target.closest && e.target.closest('#thList .cmsg,#chatList .cmsg'); if(!m || !m._rep || e.target.closest('button,input,a,.rx')) return;
