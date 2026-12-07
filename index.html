@@ -476,7 +476,16 @@
   @keyframes bellRing{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}35%{transform:rotate(-16deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
   @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,.7)}100%{box-shadow:0 0 0 12px rgba(255,77,109,0)}}
   @keyframes typeDot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
-  .cmsg.new{animation:msgIn .45s cubic-bezier(.2,1.2,.4,1) both}
+  :root{--dx:1} html.ltr{--dx:-1}
+  @keyframes flyMine{0%{opacity:0;transform:translate(calc(var(--dx) * -64vw),110px) scale(.5) rotate(calc(var(--dx) * -8deg))}58%{opacity:1;transform:translate(calc(var(--dx) * 8px),-7px) scale(1.05) rotate(0)}80%{transform:translate(0,2px) scale(.99)}100%{opacity:1;transform:none}}
+  @keyframes flyTheirs{0%{opacity:0;transform:translate(calc(var(--dx) * 64vw),110px) scale(.5) rotate(calc(var(--dx) * 8deg))}58%{opacity:1;transform:translate(calc(var(--dx) * -8px),-7px) scale(1.05) rotate(0)}80%{transform:translate(0,2px) scale(.99)}100%{opacity:1;transform:none}}
+  @keyframes quoteIn{0%{opacity:0;transform:translateY(-10px) scaleY(.5)}100%{opacity:1;transform:none}}
+  @keyframes repIn{0%{opacity:0;transform:translateY(34px) scale(.9)}60%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+  @keyframes rplPulse{0%{box-shadow:0 0 0 0 rgba(var(--ac),.8)}100%{box-shadow:0 0 0 16px rgba(var(--ac),0)}}
+  .cmsg.new.mine{animation:flyMine .65s cubic-bezier(.2,.9,.25,1.05) both}
+  .cmsg.new:not(.mine){animation:flyTheirs .65s cubic-bezier(.2,.9,.25,1.05) both}
+  .cmsg.new .quote{transform-origin:top;animation:quoteIn .5s .3s cubic-bezier(.2,1.2,.4,1) both}
+  .cmsg.rpl{animation:rplPulse .7s ease-out}
   .cmsg.gone,.citem.gone{animation:msgOut .3s ease-in forwards;overflow:hidden;pointer-events:none}
   .citem.new{animation:msgIn .4s cubic-bezier(.2,1.2,.4,1) both}
   .stag > *{animation:rowIn .45s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0) * 45ms)}
@@ -570,7 +579,7 @@
   .quote{border-inline-start:3px solid var(--gold);padding:3px 9px;margin:0 0 6px;background:rgba(var(--w),.09);border-radius:8px;font-size:12.5px;text-align:start;max-width:240px}
   .quote b{display:block;color:var(--gold2);font-size:12px}
   .quote span{display:block;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .repbar{display:flex;align-items:center;gap:8px;margin:8px 2px 0;padding:6px 10px;border-radius:14px;background:rgba(var(--w),.09);border-inline-start:3px solid var(--gold);animation:up .25s both;text-align:start}
+  .repbar{display:flex;align-items:center;gap:8px;margin:8px 2px 0;padding:6px 10px;border-radius:14px;background:rgba(var(--w),.09);border-inline-start:3px solid var(--gold);animation:repIn .42s cubic-bezier(.2,1.1,.3,1) both;text-align:start}
   .repbar .rq{flex:1;min-width:0}
   .repbar b{display:block;color:var(--gold2);font-size:12px}
   .repbar span{display:block;font-size:13px;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -680,6 +689,7 @@
   @keyframes glint{0%,60%{left:-60%}100%{left:140%}}
 
   /* شاشة معلومات الشات */
+  .thlist,#chatList{padding-bottom:12px}
   .tihero{display:flex;flex-direction:column;align-items:center;margin:2px 0 4px}
   body.fs .topbar{margin:0 0 12px}
   .tiring{padding:5px;border-radius:50%;background:conic-gradient(from var(--a),#1fa35a,#fff,#1b1b1b,#ce1126,#1fa35a);animation:spin 7s linear infinite;box-shadow:0 12px 36px rgba(0,0,0,.45),0 0 40px rgba(var(--ac),.25)}
@@ -3280,8 +3290,12 @@ function renderConvs(){
   if(convFirst){ convFirst = false; stagger(box); }
 }
 let convFirst = false;
+function snapEnd(l){
+  l.scrollTop = l.scrollHeight; requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; });
+  setTimeout(() => { if(l.scrollHeight - l.scrollTop - l.clientHeight < 240) l.scrollTop = l.scrollHeight; }, 260);
+}
 function renderThread(first){
-  const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
+  const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 160 || (l._snap && Date.now() - l._snap < 900), st0 = l.scrollTop;
   l.textContent = '';
   const c = convs().find(x => x.uid === peerNow.uid), tq = norm($('thQ').value || ''), items = (c ? c.items : []).filter(m => !tq || norm(m.text).includes(tq));
   const keys = [], evs = tq ? [] : evsOf(peerNow.uid);
@@ -3307,7 +3321,7 @@ function renderThread(first){
   });
   thSeen = new Set(keys); evSeen = new Set(evsOf(peerNow.uid).map(e => e.k2));
   if(c && c.lastIn){ markRead(peerNow.uid, c.lastIn.t); pushSeen(peerNow.uid, c.lastIn.t); }
-  if(first) l.scrollTop = l.scrollHeight; else if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
+  if(first || atEnd){ l._snap = Date.now(); snapEnd(l); } else l.scrollTop = st0;
 }
 function delMine(m){
   if(String(m.id).startsWith('l')){ const d = { ...sentData }; delete d[m.id]; sentData = d; refreshMsgs(); return; }
@@ -3918,7 +3932,7 @@ function openCtx(el, cfg){
     tgt.style.transform = 'translateX(' + d + 'px)'; ic.style.opacity = Math.min(1, dx / 46); ic.style.transform = 'translateY(-50%) scale(' + (.6 + Math.min(dx, 60) / 150) + ')';
     const h = dx >= 56; ic.classList.toggle('hit', h); if(h && !hit){ try{ navigator.vibrate && navigator.vibrate(10); }catch(_){} } hit = h;
   }, { passive:true });
-  const end = () => { if(!n) return; if(on && dx >= 56){ const f = n._rep; reset(true); f(); } else reset(on); };
+  const end = () => { if(!n) return; if(on && dx >= 56){ const f = n._rep, el = n; reset(true); f(); fx(el, 'rpl', 750); } else reset(on); };
   ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, end, { passive:true }));
 })();
 const copyTxt = t => { try{ navigator.clipboard.writeText(t).then(() => toast('تم النسخ ✓')).catch(() => {}); }catch(_){} };
@@ -3942,7 +3956,7 @@ const stagger = box => { [...box.children].forEach((c, i) => c.style.setProperty
 const delAnim = (el, fn) => { if(el){ el.classList.add('gone'); setTimeout(fn, 280); } else fn(); };
 let chatSeen = null, chatLoaded = false;
 function paintChat(){
-  const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 80, st0 = l.scrollTop;
+  const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 160 || (l._snap && Date.now() - l._snap < 900), st0 = l.scrollTop;
   l.textContent = '';
   const es = Object.entries(chatData).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
   if(!es.length) l.append(mk('p', 'small', 'ما في رسائل لهلق، ابدأ إنت 👋'));
@@ -3963,7 +3977,7 @@ function paintChat(){
     ] });
   });
   chatSeen = new Set(es.map(e => e[0]));
-  if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
+  if(atEnd){ l._snap = Date.now(); snapEnd(l); } else l.scrollTop = st0;
 }
 function openChat(){
   chatSeen = null; repSt.chat = null; paintRep('chat'); if(!chatOff) chatLoaded = false; show('s-chat'); $('chatMsg').textContent = '';
