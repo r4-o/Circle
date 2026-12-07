@@ -725,6 +725,25 @@
     body.fs #thList,body.fs #chatList{flex:1;min-height:0;max-height:none;margin:6px 0}
     body.fs #thList > :first-child,body.fs #chatList > :first-child{margin-top:auto}
     body.fs #thWrap .thlist{margin:0}
+    /* شريط الكتابة زجاجي عائم والرسائل تبان من تحته */
+    body.fs .card{position:relative}
+    body.fs:not(.fs-tab) .card{padding-bottom:0}
+    body.fs .cbar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:5}
+    body.fs.fs-tab .cbar{bottom:6px}
+    body.thm-on.fs .cbar{--w:255,255,255;--text:#fff}
+    body.fs .cbar .small:empty{display:none}
+    body.fs .cbar .small{margin:6px 8px 0}
+    body.fs .cbar .cform{margin:0;padding:6px;gap:8px;align-items:center;border-radius:34px;background:rgba(var(--w),.1);border:1px solid rgba(var(--w),.26);
+      -webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 12px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(var(--w),.28)}
+    body.fs .cbar .cform input{height:44px;padding:0 14px;border:0;border-radius:24px;background:transparent !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+    body.fs .cbar .cform button{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(var(--w),.18) !important;border:1px solid rgba(var(--w),.34);color:var(--text);font-size:20px;box-shadow:inset 0 1px 0 rgba(var(--w),.32);transition:background .25s,transform .25s}
+    body.fs .cbar .cform.has button{background:rgba(var(--w),.38) !important;box-shadow:inset 0 1px 0 rgba(var(--w),.4),0 0 18px rgba(var(--w),.3)}
+    body.fs .cbar .repbar{margin:0 0 8px;border-radius:20px;background:rgba(var(--w),.16);border:1px solid rgba(var(--w),.22);border-inline-start:3px solid var(--gold);
+      -webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+    body.fs.fs-tab .card{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 98px)}
+    body.fs #thList,body.fs #chatList{padding-bottom:calc(var(--cb,64px) + 22px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px);mask-image:linear-gradient(to bottom,transparent 0,#000 26px)}
+    body.fs.fs-tab #chatList{padding-bottom:calc(var(--cb,64px) + 6px)}
+
   }
   .mrow{display:flex;align-items:flex-end;gap:7px;align-self:flex-start;max-width:94%}
   .mrow .cmsg{max-width:none;min-width:0;align-self:auto}
@@ -1044,9 +1063,11 @@ apply();})();</script>
     <h2 class="st-title">💬 الشات العام</h2>
     <div class="seg gosw"><button data-go="s-msg">الرسائل</button><button data-go="s-chat" class="on">الشات العام</button></div>
     <div id="chatList" class="chatlist"></div>
+    <div class="cbar">
     <div class="repbar hidden" id="chatRep"><div class="rq"><b></b><span></span></div><button id="chatRepX" aria-label="إلغاء">✕</button></div>
     <div class="cform"><input id="chatIn" maxlength="300" placeholder="اكتب رسالة…" autocomplete="off"><button id="chatSend">↑</button></div>
     <p class="small" id="chatMsg"></p>
+    </div>
   </section>
 
   <!-- المقاطع القصيرة -->
@@ -1114,9 +1135,11 @@ apply();})();</script>
     <div class="topbar"><button class="back" id="thBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="thName" style="cursor:pointer"></h2><span class="sp" style="flex:0 0 42px"></span></div>
     <input id="thQ" class="msgq hidden" placeholder="🔍 بحث في المحادثة…" autocomplete="off" maxlength="30">
     <div id="thWrap" class="thwrap"><div id="thList" class="chatlist thlist"></div></div>
+    <div class="cbar">
     <div class="repbar hidden" id="thRep"><div class="rq"><b></b><span></span></div><button id="thRepX" aria-label="إلغاء">✕</button></div>
     <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thSend">↑</button></div>
     <p class="small" id="thMsg"></p>
+    </div>
   </section>
 
   <section id="s-thinfo" class="screen hidden">
@@ -3290,6 +3313,8 @@ function renderConvs(){
   if(convFirst){ convFirst = false; stagger(box); }
 }
 let convFirst = false;
+document.querySelectorAll('.cbar .cform input').forEach(i => i.addEventListener('input', () => i.parentNode.classList.toggle('has', !!i.value.trim())));
+if(window.ResizeObserver){ const ro = new ResizeObserver(() => document.querySelectorAll('.cbar').forEach(b => { if(b.offsetHeight) document.body.style.setProperty('--cb', b.offsetHeight + 'px'); })); document.querySelectorAll('.cbar').forEach(b => ro.observe(b)); }
 function snapEnd(l){
   l.scrollTop = l.scrollHeight; requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; });
   setTimeout(() => { if(l.scrollHeight - l.scrollTop - l.clientHeight < 240) l.scrollTop = l.scrollHeight; }, 260);
@@ -3329,7 +3354,7 @@ function delMine(m){
 }
 function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); }
 function openThread(peer){
-  peerNow = peer; repSt.th = null; paintRep('th'); thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = '';
+  peerNow = peer; repSt.th = null; paintRep('th'); thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = ''; $('thIn').parentNode.classList.remove('has');
   setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmId(peer.uid), thmId(peer.uid) !== 'dflt');
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
@@ -3374,7 +3399,7 @@ async function sendThread(){
   try{
     const mb = { from:me.name, fromUser:me.username, uid:me.uid, text, t }, rp = repSt.th; if(rp){ mb.rn = rp.n; mb.rt = rp.t; }
     await push(R('mail/' + peer.uid), mb);
-    $('thIn').value = ''; if(rp){ repSt.th = null; paintRep('th'); }
+    $('thIn').value = ''; $('thIn').parentNode.classList.remove('has'); if(rp){ repSt.th = null; paintRep('th'); }
     const copy = { to:peer.uid, toName:peer.name || '', toUser:peer.username || '', text, t }; if(rp){ copy.rn = rp.n; copy.rt = rp.t; }
     push(R('sent/' + me.uid), copy).catch(() => { sentData = { ...sentData, ['l' + t]: copy }; refreshMsgs(); });
     burstAt(btn, 40);
@@ -3989,7 +4014,7 @@ async function sendChat(){
   const inp = $('chatIn'), t = inp.value.trim().slice(0, 300); if(!t) return;
   if(Date.now() - lastChat < 1500){ $('chatMsg').textContent = 'على مهلك شوي 😅'; return; }
   lastChat = Date.now(); $('chatMsg').textContent = ''; fx($('chatSend'), 'fly', 520);
-  try{ const body = { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }; if(repSt.chat){ body.rn = repSt.chat.n; body.rt = repSt.chat.t; } await push(R('chat'), body); inp.value = ''; if(repSt.chat){ repSt.chat = null; paintRep('chat'); } }
+  try{ const body = { by:me.name, byUser:me.username, uid:me.uid, text:t, t:Date.now() }; if(repSt.chat){ body.rn = repSt.chat.n; body.rt = repSt.chat.t; } await push(R('chat'), body); inp.value = ''; inp.parentNode.classList.remove('has'); if(repSt.chat){ repSt.chat = null; paintRep('chat'); } }
   catch(e){ $('chatMsg').textContent = 'ما انرسلت: ' + (e.code || e.message); }
 }
 $('chatSend').onclick = sendChat; $('chatIn').onkeydown = e => { if(e.key === 'Enter') sendChat(); };
