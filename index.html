@@ -658,6 +658,7 @@
   #thList .cmsg,#chatList .cmsg,#thList .mrow,#chatList .mrow{touch-action:pan-y}
   .swing{position:relative}
   .swic{position:absolute;left:-44px;top:50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--w),.18);color:var(--text);font-style:normal;font-size:17px;font-weight:800;opacity:0;pointer-events:none;transform:translateY(-50%);transition:background .15s,color .15s}
+  .swic.swr{left:auto;right:-44px}
   .swic.hit{background:var(--gold);color:var(--btn)}
   .cb .tk{margin-inline-start:6px;font-size:12px;letter-spacing:-.18em;opacity:.7}
   .cb .tk.rd{color:#53bdeb;opacity:1;font-weight:800}
@@ -3314,7 +3315,14 @@ function renderConvs(){
 }
 let convFirst = false;
 document.querySelectorAll('.cbar .cform input').forEach(i => i.addEventListener('input', () => i.parentNode.classList.toggle('has', !!i.value.trim())));
-if(window.ResizeObserver){ const ro = new ResizeObserver(() => document.querySelectorAll('.cbar').forEach(b => { if(b.offsetHeight) document.body.style.setProperty('--cb', b.offsetHeight + 'px'); })); document.querySelectorAll('.cbar').forEach(b => ro.observe(b)); }
+if(window.ResizeObserver){
+  const ro = new ResizeObserver(() => document.querySelectorAll('.cbar').forEach(b => {
+    if(!b.offsetHeight) return;
+    document.body.style.setProperty('--cb', b.offsetHeight + 'px');
+    const l = b.parentNode.querySelector('#thList,#chatList'); if(l && l.offsetParent){ requestAnimationFrame(() => { if(l.scrollHeight - l.scrollTop - l.clientHeight < 300 || (l._snap && Date.now() - l._snap < 1500)) snapEnd(l); }); }
+  }));
+  document.querySelectorAll('.cbar').forEach(b => ro.observe(b));
+}
 function snapEnd(l){
   l.scrollTop = l.scrollHeight; requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; });
   setTimeout(() => { if(l.scrollHeight - l.scrollTop - l.clientHeight < 240) l.scrollTop = l.scrollHeight; }, 260);
@@ -3940,21 +3948,21 @@ function openCtx(el, cfg){
   document.addEventListener('keydown', e => { if(e.key === 'Escape') cxClose(); });
 })();
 (function(){
-  let n = null, tgt = null, ic = null, sx = 0, sy = 0, dx = 0, on = false, hit = false;
+  let n = null, tgt = null, ic = null, sx = 0, sy = 0, dx = 0, on = false, hit = false, sg = 1;
   const reset = snap => { if(tgt){ const t = tgt; t.style.transition = snap ? 'transform .3s cubic-bezier(.2,.9,.25,1)' : ''; t.style.transform = ''; setTimeout(() => { t.style.transition = ''; t.classList.remove('swing'); }, 320); } if(ic){ ic.remove(); ic = null; } n = tgt = null; on = false; hit = false; dx = 0; };
   document.addEventListener('pointerdown', e => {
     if(e.pointerType === 'mouse') return;
     const m = e.target.closest && e.target.closest('#thList .cmsg,#chatList .cmsg'); if(!m || !m._rep || e.target.closest('button,input,a,.rx')) return;
-    n = m; tgt = m.closest('.mrow') || m; sx = e.clientX; sy = e.clientY; dx = 0; on = false; hit = false;
+    n = m; tgt = m.closest('.mrow') || m; sx = e.clientX; sy = e.clientY; dx = 0; on = false; hit = false; sg = (m.classList.contains('mine') ? 1 : -1) * (svRtl() ? 1 : -1);
   }, { passive:true });
   document.addEventListener('pointermove', e => {
     if(!n) return; const x = e.clientX - sx, y = e.clientY - sy;
     if(!on){
       if(Math.abs(y) > 12 && Math.abs(y) > Math.abs(x)){ n = null; tgt = null; return; }
-      if(x > 10 && x > Math.abs(y) * 1.3){ on = true; ic = mk('i', 'swic', '↩'); tgt.classList.add('swing'); tgt.append(ic); } else return;
+      if(x * sg > 10 && x * sg > Math.abs(y) * 1.3){ on = true; ic = mk('i', 'swic' + (sg < 0 ? ' swr' : ''), '↩'); tgt.classList.add('swing'); tgt.append(ic); } else return;
     }
-    dx = Math.max(0, Math.min(x, 100)); const d = dx > 60 ? 60 + (dx - 60) * .3 : dx;
-    tgt.style.transform = 'translateX(' + d + 'px)'; ic.style.opacity = Math.min(1, dx / 46); ic.style.transform = 'translateY(-50%) scale(' + (.6 + Math.min(dx, 60) / 150) + ')';
+    dx = Math.max(0, Math.min(x * sg, 100)); const d = dx > 60 ? 60 + (dx - 60) * .3 : dx;
+    tgt.style.transform = 'translateX(' + (d * sg) + 'px)'; ic.style.opacity = Math.min(1, dx / 46); ic.style.transform = 'translateY(-50%) scale(' + (.6 + Math.min(dx, 60) / 150) + ')';
     const h = dx >= 56; ic.classList.toggle('hit', h); if(h && !hit){ try{ navigator.vibrate && navigator.vibrate(10); }catch(_){} } hit = h;
   }, { passive:true });
   const end = () => { if(!n) return; if(on && dx >= 56){ const f = n._rep, el = n; reset(true); f(); fx(el, 'rpl', 750); } else reset(on); };
