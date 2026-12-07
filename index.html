@@ -607,6 +607,70 @@
   body.thm-on .asheet .arow{color:#fff}
   body.thm-on .asheet .arow.danger{color:#ff9bb0}
 
+  /* القصص */
+  .stories{display:flex;gap:14px;overflow-x:auto;padding:4px var(--g,2px) 12px;margin:0 calc(var(--g,0px) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .stories::-webkit-scrollbar{display:none}
+  .stories:empty{display:none}
+  .stt{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;animation:rowIn .45s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0) * 50ms)}
+  .stt span{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stwrap{position:relative}
+  .string{padding:3px;border-radius:50%;background:conic-gradient(from var(--a),#1fa35a,#fff,#ce1126,#1fa35a);animation:spin 6s linear infinite}
+  .string.seen{background:rgba(var(--w),.28);animation:none}
+  .string.none{background:rgba(var(--w),.2);animation:none}
+  .string .av{width:62px;height:62px;font-size:24px;border:3px solid rgba(var(--sol),1);box-shadow:none !important}
+  .stplus{position:absolute;bottom:-1px;inset-inline-end:-1px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--btn);display:grid;place-items:center;font-weight:900;font-size:17px;line-height:1;border:2px solid rgb(var(--sol))}
+  .stprev{display:block;width:100%;max-height:42vh;object-fit:contain;border-radius:18px;background:#000;margin:6px 0 10px}
+  .sv{position:fixed;inset:0;z-index:300;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;animation:svIn .3s cubic-bezier(.2,.9,.25,1) both}
+  .sv.hidden{display:none}
+  @keyframes svIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .sv > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
+  .sv > img.on{opacity:1}
+  .svl,.svr{position:absolute;top:70px;bottom:90px;width:50%}
+  .svl{left:0} .svr{right:0}
+  .svtop{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 26px;background:linear-gradient(to bottom,rgba(0,0,0,.65),transparent);direction:ltr;pointer-events:none}
+  .svtop button{pointer-events:auto}
+  .svbars{display:flex;gap:4px;margin-bottom:10px}
+  .svbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+  .svbars i b{display:block;height:100%;width:0;background:#fff}
+  .svbars i.done b{width:100%}
+  .svhead{display:flex;align-items:center;gap:10px;color:#fff}
+  .svhead .av{width:38px;height:38px;font-size:16px}
+  .svhead b{font-size:15px} .svhead time{font-size:13px;opacity:.75}
+  .svsp{flex:1}
+  .svb{width:40px;height:40px;padding:0;margin:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:0;box-shadow:none;font-size:17px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .svb::after{display:none !important}
+  .svb.hidden{display:none}
+  .svcap{position:absolute;left:0;right:0;bottom:0;padding:40px 22px calc(env(safe-area-inset-bottom,0px) + 26px);color:#fff;font-size:18px;line-height:1.6;text-align:center;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);pointer-events:none;word-break:break-word}
+  .svcap:empty{display:none}
+  .svspin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:ptrSpin .7s linear infinite;opacity:0;pointer-events:none;transition:opacity .2s}
+  .sv.load .svspin{opacity:1}
+
+  /* سحب الرسالة للرد + علامات القراءة */
+  #thList .cmsg,#chatList .cmsg,#thList .mrow,#chatList .mrow{touch-action:pan-y}
+  .swing{position:relative}
+  .swic{position:absolute;left:-44px;top:50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--w),.18);color:var(--text);font-style:normal;font-size:17px;font-weight:800;opacity:0;pointer-events:none;transform:translateY(-50%);transition:background .15s,color .15s}
+  .swic.hit{background:var(--gold);color:var(--btn)}
+  .cb .tk{margin-inline-start:6px;font-size:12px;letter-spacing:-.18em;opacity:.7}
+  .cb .tk.rd{color:#53bdeb;opacity:1;font-weight:800}
+
+  /* هيكل التحميل + سحب للتحديث */
+  .sk-wrap.hidden{display:none}
+  .sk-post{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid rgba(var(--w),.1)}
+  .sk-av{flex:none;width:46px;height:46px;border-radius:50%}
+  .sk-col{flex:1;display:flex;flex-direction:column;gap:9px;padding-top:4px}
+  .sk-col b,.sk-col u,.sk-col s{display:block;height:12px;border-radius:8px}
+  .sk-col b{width:38%} .sk-col u{width:92%} .sk-col u + u{width:66%} .sk-col s{width:100%;height:150px;border-radius:16px;margin-top:4px}
+  .sk-av,.sk-col b,.sk-col u,.sk-col s{background:linear-gradient(100deg,rgba(var(--w),.07) 30%,rgba(var(--w),.18) 50%,rgba(var(--w),.07) 70%) 0 0/250% 100%;animation:skShim 1.4s linear infinite}
+  @keyframes skShim{to{background-position:-250% 0}}
+  html{overscroll-behavior-y:contain}
+  .ptr{position:fixed;top:0;left:50%;z-index:60;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate(-50%,-60px);
+    background:rgba(var(--sol),.85);border:1px solid var(--edge);box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .ptr.snap{transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .3s}
+  .ptr i{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(var(--w),.25);border-top-color:var(--gold2);transition:border-top-color .2s}
+  .ptr.ready i{border-top-color:#ce1126}
+  .ptr.spin i{animation:ptrSpin .7s linear infinite}
+  @keyframes ptrSpin{to{transform:rotate(360deg)}}
+
   /* لمعة زجاجية على أزرار الرأس: جرس، زائد، قلم، إعدادات، رجوع */
   .hbtn,.cbtn,.back,.fab{position:relative;overflow:hidden}
   .hbtn{border-radius:50%;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(var(--w),.3)}
@@ -949,9 +1013,11 @@ apply();})();</script>
       <input type="file" id="pVideoF" accept="video/*" hidden>
     </div>
     </div></div></div>
+    <div class="stories" id="storyRow"></div>
     <div class="seg" id="homeSeg"><button data-m="trend" class="on">الرائج</button><button data-m="new">الأحدث</button><button data-m="fol">المتابعون</button></div>
     <div class="tagbar hidden" id="tbHome"></div>
     <p class="small hidden" id="postEmpty"></p>
+    <div class="sk-wrap" id="postSk" aria-hidden="true"><div class="sk-post"><i class="sk-av"></i><div class="sk-col"><b></b><u></u><u></u><s></s></div></div><div class="sk-post"><i class="sk-av"></i><div class="sk-col"><b></b><u></u><u></u><s></s></div></div><div class="sk-post"><i class="sk-av"></i><div class="sk-col"><b></b><u></u><u></u><s></s></div></div><div class="sk-post"><i class="sk-av"></i><div class="sk-col"><b></b><u></u><u></u><s></s></div></div></div>
     <div id="postList"></div>
   </section>
 
@@ -1225,6 +1291,9 @@ apply();})();</script>
   <p class="small" id="shMsg"></p>
 </div></div>
 <div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
+<div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
+<input type="file" id="stF" accept="image/*" hidden>
+<div class="sv hidden" id="sv"><img id="svImg" alt=""><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
 <div class="sheetbg" id="nickBg"><div class="sheet"><h3>الأسماء المستعارة</h3><p class="small">اسم مستعار للشخص</p><input id="nickIn" maxlength="20" placeholder="اكتب اسم مستعار…" autocomplete="off"><button id="nickSave">حفظ</button><button class="ghost" id="nickClear">إزالة الاسم</button><button class="ghost" id="nickCancel">إلغاء</button></div></div>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
@@ -1318,6 +1387,14 @@ apply();})();</script>
 حذف حسابي|Delete my account|Eliminar mi cuenta|Supprimer mon compte|删除我的账号|मेरा खाता हटाएँ|Excluir minha conta|Удалить аккаунт
 حسابك محظور|Your account is banned|Tu cuenta está bloqueada|Ton compte est banni|你的账号已被封禁|आपका खाता प्रतिबंधित है|Sua conta está banida|Ваш аккаунт заблокирован
 حسابي|My account|Mi cuenta|Mon compte|我的账号|मेरा खाता|Minha conta|Мой аккаунт
+قصتك|Your story|Tu historia|Votre story|你的快拍|आपकी स्टोरी|Seu story|Ваша история
+أضف قصة|Add story|Añadir historia|Ajouter une story|添加快拍|स्टोरी जोड़ें|Adicionar story|Добавить историю
+اكتب تعليق…|Write a caption…|Escribe un pie de foto…|Écrire une légende…|添加说明…|कैप्शन लिखें…|Escreva uma legenda…|Добавьте подпись…
+انشر القصة|Share story|Compartir historia|Partager la story|发布快拍|स्टोरी शेयर करें|Compartilhar story|Поделиться историей
+تنحذف القصة بعد 24 ساعة|The story disappears after 24 hours|La historia desaparece tras 24 horas|La story disparaît après 24 h|快拍将在24小时后消失|स्टोरी 24 घंटे बाद गायब हो जाएगी|O story some após 24 horas|История исчезнет через 24 часа
+تحذف القصة؟|Delete the story?|¿Eliminar la historia?|Supprimer la story ?|删除快拍？|स्टोरी हटाएँ?|Excluir o story?|Удалить историю?
+انضافت القصة ✓|Story added ✓|Historia añadida ✓|Story ajoutée ✓|快拍已添加 ✓|स्टोरी जुड़ गई ✓|Story adicionado ✓|История добавлена ✓
+ما انضافت القصة|Couldn't add the story|No se pudo añadir la historia|Impossible d'ajouter la story|添加快拍失败|स्टोरी नहीं जुड़ सकी|Não foi possível adicionar o story|Не удалось добавить историю
 حلب|Aleppo|Alepo|Alep|阿勒颇|अलेप्पो|Alepo|Алеппо
 حماة|Hama|Hama|Hama|哈马|हमा|Hama|Хама
 حمص|Homs|Homs|Homs|霍姆斯|होम्स|Homs|Хомс
@@ -2044,7 +2121,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ [inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ [storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -2154,11 +2231,13 @@ let postsData = {}, likesData = {}, clipsData = {}, songsData = {}, postNodes = 
 let profOff = null, activeTag = '', pend = null, profFrom = 's-home', profUid = null, clipObs = null;
 const profCache = {}, bannerCache = {}, mediaCache = {};
 
+let seenOff = null, seenData = {}, seenW = {};
 function resetState(){
+  seenData = {}; seenW = {}; storiesData = {}; storyImg = {};
   postsData = {}; likesData = {}; clipsData = {}; songsData = {}; postNodes = {}; profNodes = {}; profPosts = {};
   Object.keys(profCache).forEach(k => delete profCache[k]); Object.keys(bannerCache).forEach(k => delete bannerCache[k]); Object.keys(mediaCache).forEach(k => delete mediaCache[k]);
   if(profOff){ try{ profOff(); }catch(e){} profOff = null; }
-  activeTag = ''; pend = null; curScreen = null;
+  activeTag = ''; pend = null; curScreen = null; postsLoaded = false;
   ['postList','pPosts','clipFeed','songList'].forEach(id => { const e = $(id); if(e) e.textContent = ''; });
 }
 
@@ -2641,11 +2720,41 @@ function renderProfPosts(){
   $('pCount').textContent = all.length ? '' : (profMode === 'saved' ? 'ما حفظت شي لهلق' : 'ما نشر شي لهلق');
   sync($('pPosts'), profNodes, all, postEl, updPost);
 }
+let postsLoaded = false;
+function subPosts(){
+  if(postsOff) return; $('postSk').classList.toggle('hidden', postsLoaded);
+  postsOff = onValue(query(R('posts'), limitToLast(60)), snap => { postsData = snap.val() || {}; rescoreNow = true; postsLoaded = true; $('postSk').classList.add('hidden'); renderPosts(); }, () => { postsLoaded = true; $('postSk').classList.add('hidden'); $('postMsg').textContent = 'ما قدرت أجيب المنشورات'; });
+}
+/* سحب للتحديث في الرئيسية */
+const ptrEl = mk('div', 'ptr'); ptrEl.append(mk('i')); document.body.append(ptrEl);
+const ptr = { y:0, d:0, on:false, busy:false };
+function setPtr(d, snap){
+  ptrEl.classList.toggle('snap', !!snap); ptrEl.classList.toggle('ready', d >= 64);
+  ptrEl.style.opacity = d > 4 ? Math.min(1, d / 50) : 0;
+  ptrEl.style.transform = 'translate(-50%,' + (d - 56 + (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0)) + 'px) rotate(' + (d * 4) + 'deg)';
+}
+async function doRefresh(){
+  ptr.busy = true; ptrEl.classList.add('spin'); setPtr(62, true);
+  try{ if(postsOff){ postsOff(); postsOff = null; } postsLoaded = false; $('postList').textContent = ''; postNodes = {}; subPosts(); }catch(_){}
+  await new Promise(r => setTimeout(r, 900));
+  ptrEl.classList.remove('spin'); setPtr(0, true); ptr.busy = false;
+}
+addEventListener('touchstart', e => {
+  if(curScreen !== 's-home' || ptr.busy || scrollY > 0 || e.touches.length !== 1 || document.querySelector('.sheetbg.show')) return;
+  ptr.y = e.touches[0].clientY; ptr.on = true; ptr.d = 0;
+}, { passive:true });
+addEventListener('touchmove', e => {
+  if(!ptr.on) return; const d = e.touches[0].clientY - ptr.y;
+  if(d <= 0 || scrollY > 0){ ptr.d = 0; setPtr(0); return; }
+  ptr.d = Math.min(d * .5, 110); setPtr(ptr.d);
+}, { passive:true });
+addEventListener('touchend', () => { if(!ptr.on) return; ptr.on = false; if(ptr.d >= 64) doRefresh(); else setPtr(0, true); });
+addEventListener('touchcancel', () => { ptr.on = false; setPtr(0, true); });
 function openHome(first){
   show('s-home'); $('who').textContent = me.name; renderTagbars();
   { const h = $('hdAv'); h.textContent = ''; h.append(avatarEl(me.uid, me.name, 'sm')); }
   if(first || !welcomed){ welcomed = true; typeText($('msgText'), WELCOME_MSG); burstAt($('card'), 80); startHearts(5); }
-  if(!postsOff) postsOff = onValue(query(R('posts'), limitToLast(60)), snap => { postsData = snap.val() || {}; rescoreNow = true; renderPosts(); }, () => { $('postMsg').textContent = 'ما قدرت أجيب المنشورات'; });
+  subPosts(); subStories();
   if(!followOff) followOff = onValue(R('follows/' + me.uid), snap => { followSet = snap.val() || {}; if(homeMode === 'fol') renderPosts(); }, () => {});
   if(!saveOff) saveOff = onValue(R('saves/' + me.uid), snap => { saveSet = snap.val() || {}; renderPosts(); renderProfPosts(); if(profMode === 'saved' && curScreen === 's-profile') loadSaved(); }, () => {});
   if(!blocksOff) blocksOff = onValue(R('blocks/' + me.uid), snap => { blockSet = snap.val() || {}; renderPosts(); renderProfPosts(); renderClips(); renderSongs(); renderBlocked(); }, () => {});
@@ -2702,6 +2811,115 @@ $('postBtn').onclick = async () => {
   }catch(e){ m.textContent = (e.code || '').startsWith('storage/') ? stErr(e) : 'ما اننشر: ' + (e.code || e.message); }
   finally{ btn.disabled = false; }
 };
+
+/* ---------- القصص (24 ساعة) ---------- */
+const SDAY = 864e5, SDUR = 5200;
+let storiesData = {}, storiesOff = null, storyImg = {}, pendStory = null;
+const sseenKey = () => 'qasi-sseen-' + (me ? me.uid : '');
+const sseen = () => { try{ return JSON.parse(localStorage.getItem(sseenKey()) || '{}'); }catch(_){ return {}; } };
+const markSeen = id => { try{ const m = sseen(); if(m[id]) return; m[id] = Date.now(); const k = Object.keys(m); if(k.length > 300) k.sort((a, b) => m[a] - m[b]).slice(0, 100).forEach(x => delete m[x]); localStorage.setItem(sseenKey(), JSON.stringify(m)); }catch(_){} };
+function storyGroups(){
+  const now = Date.now(), g = {};
+  Object.entries(storiesData).forEach(([id, s]) => { if(s && s.t > now - SDAY && !blockSet[s.uid]) (g[s.uid] || (g[s.uid] = { uid:s.uid, by:s.by, items:[] })).items.push([id, s]); });
+  Object.values(g).forEach(x => x.items.sort((a, b) => a[1].t - b[1].t));
+  return g;
+}
+function renderStories(){
+  const row = $('storyRow'); if(!row || !me) return; row.textContent = '';
+  const g = storyGroups(), sn = sseen(), mine = g[me.uid];
+  const tile = (uid, name, grp, isMe, i) => {
+    const t = mk('div', 'stt'); t.style.setProperty('--i', i);
+    const w = mk('div', 'stwrap'), ring = mk('div', 'string' + (!grp ? ' none' : grp.items.every(([id]) => sn[id]) ? ' seen' : ''));
+    ring.append(avatarEl(uid, name, 'lg')); w.append(ring);
+    if(isMe){ const pl = mk('div', 'stplus', '+'); pl.onclick = e => { e.stopPropagation(); $('stF').click(); }; w.append(pl); }
+    const lb = mk('span', '', isMe ? 'قصتك' : name); if(!isMe) lb.setAttribute('data-noi18n', '');
+    t.append(w, lb);
+    t.onclick = () => { if(grp) openStory(grp); else if(isMe) $('stF').click(); };
+    return t;
+  };
+  let i = 0; row.append(tile(me.uid, me.name, mine, true, i++));
+  const others = Object.values(g).filter(x => x.uid !== me.uid).map(x => ({ x, unseen:!x.items.every(([id]) => sn[id]), last:x.items[x.items.length - 1][1].t }));
+  others.sort((a, b) => (b.unseen - a.unseen) || (b.last - a.last));
+  others.forEach(o => row.append(tile(o.x.uid, o.x.by, o.x, false, i++)));
+}
+function subStories(){
+  if(storiesOff) return;
+  storiesOff = onValue(query(R('stories'), limitToLast(150)), snap => {
+    storiesData = snap.val() || {}; renderStories();
+    Object.entries(storiesData).forEach(([id, s]) => { if(s && s.uid === me.uid && s.t < Date.now() - SDAY) delStory(id, true); });
+  }, () => {});
+}
+async function delStory(id, quiet){
+  try{ await set(R('storyMedia/' + id), null).catch(() => {}); await set(R('stories/' + id), null); delete storyImg[id]; }catch(_){ if(!quiet) toast(Q.t('ما انحذفت')); }
+}
+/* إضافة قصة */
+$('stF').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  try{ pendStory = await fitPhoto(f); $('stPrev').src = pendStory; $('stCap').value = ''; $('stBg').classList.add('show'); }
+  catch(_){ toast(Q.t('ما قدرت أقرأ الصورة')); }
+};
+$('stCancel').onclick = () => { $('stBg').classList.remove('show'); pendStory = null; };
+$('stBg').onclick = e => { if(e.target === $('stBg')){ $('stBg').classList.remove('show'); pendStory = null; } };
+$('stGo').onclick = async () => {
+  if(!pendStory) return; const b = $('stGo'); b.disabled = true;
+  try{
+    const pr = push(R('stories')), data = pendStory;
+    await set(pr, clean({ by:me.name, byUser:me.username, uid:me.uid, t:Date.now(), cap:$('stCap').value.trim().slice(0, 120) }));
+    try{ await set(R('storyMedia/' + pr.key), { d:data }); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
+    storyImg[pr.key] = data; $('stBg').classList.remove('show'); pendStory = null; toast(Q.t('انضافت القصة ✓')); burstAt(b, 40);
+  }catch(e){ toast(Q.t('ما انضافت القصة')); }
+  finally{ b.disabled = false; }
+};
+/* عارض القصص */
+const SV = { grp:null, i:0, raf:0, t0:0, rem:SDUR, paused:false, tok:0 };
+const svRtl = () => document.documentElement.dir === 'rtl';
+function svBars(){ const bx = $('svBars'); bx.textContent = ''; SV.grp.items.forEach((_, k) => { const i = mk('i'); i.append(mk('b')); if(k < SV.i) i.classList.add('done'); bx.append(i); }); }
+async function svShow(k){
+  SV.i = k; const [id, s] = SV.grp.items[k], tok = ++SV.tok; cancelAnimationFrame(SV.raf); SV.paused = false; SV.rem = SDUR;
+  svBars(); const img = $('svImg'); img.classList.remove('on'); $('sv').classList.add('load');
+  $('svName').textContent = SV.grp.uid === me.uid ? Q.t('قصتك') : SV.grp.by; $('svTime').textContent = ago(s.t); $('svCap').textContent = s.cap || '';
+  const av = $('svAv'); av.textContent = ''; av.append(avatarEl(SV.grp.uid, SV.grp.by, 'sm'));
+  $('svDel').classList.toggle('hidden', !(SV.grp.uid === me.uid || isAdmin)); markSeen(id);
+  let d = storyImg[id];
+  if(!d){ try{ const sn = await get(R('storyMedia/' + id)); d = sn.exists() ? sn.val().d : null; if(d) storyImg[id] = d; }catch(_){} }
+  if(tok !== SV.tok) return;
+  if(!d){ svNext(); return; }
+  img.onload = () => { if(tok !== SV.tok) return; img.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); svTick(tok); };
+  img.src = d; if(img.complete && img.naturalWidth) img.onload();
+}
+function svTick(tok){
+  const bar = $('svBars').children[SV.i] && $('svBars').children[SV.i].firstChild;
+  const f = now => {
+    if(tok !== SV.tok) return;
+    if(SV.paused){ SV.t0 = now - (SDUR - SV.rem); SV.raf = requestAnimationFrame(f); return; }
+    const el = now - SV.t0; SV.rem = Math.max(0, SDUR - el); if(bar) bar.style.width = Math.min(100, el / SDUR * 100) + '%';
+    if(el >= SDUR){ svNext(); return; } SV.raf = requestAnimationFrame(f);
+  };
+  SV.raf = requestAnimationFrame(f);
+}
+function svNext(){ if(SV.i < SV.grp.items.length - 1) svShow(SV.i + 1); else svClose(); }
+function svPrev(){ svShow(Math.max(0, SV.i - 1)); }
+function svClose(){ SV.tok++; cancelAnimationFrame(SV.raf); $('sv').classList.add('hidden'); $('svImg').removeAttribute('src'); renderStories(); }
+function openStory(grp){
+  const sn = sseen(); let k = grp.items.findIndex(([id]) => !sn[id]); if(k < 0) k = 0;
+  SV.grp = grp; $('sv').classList.remove('hidden'); svShow(k);
+}
+$('svX').onclick = svClose;
+$('svDel').onclick = async () => {
+  if(!confirm(Q.t('تحذف القصة؟'))) return; const id = SV.grp.items[SV.i][0]; SV.paused = true;
+  await delStory(id); SV.grp.items.splice(SV.i, 1);
+  if(!SV.grp.items.length) svClose(); else svShow(Math.min(SV.i, SV.grp.items.length - 1));
+};
+$('svL').onclick = () => svRtl() ? svNext() : svPrev();
+$('svR').onclick = () => svRtl() ? svPrev() : svNext();
+(function(){
+  const sv = $('sv'); let y0 = 0, dy = 0, hold = 0, held = false, on = false;
+  sv.addEventListener('pointerdown', e => { if(e.target.closest('button')) return; on = true; y0 = e.clientY; dy = 0; held = false; hold = setTimeout(() => { SV.paused = true; held = true; }, 220); });
+  sv.addEventListener('pointermove', e => { if(!on) return; dy = e.clientY - y0; if(dy > 10){ clearTimeout(hold); SV.paused = true; sv.style.transform = 'translateY(' + dy + 'px) scale(' + (1 - Math.min(dy, 300) / 1500) + ')'; sv.style.opacity = 1 - Math.min(dy, 300) / 500; } });
+  const up = () => { if(!on) return; on = false; clearTimeout(hold); if(dy > 110){ sv.style.transform = sv.style.opacity = ''; svClose(); return; } sv.style.transform = sv.style.opacity = ''; SV.paused = false; if(held || dy > 10){ const c = e => e.stopPropagation(); sv.addEventListener('click', c, { capture:true, once:true }); setTimeout(() => sv.removeEventListener('click', c, true), 50); } };
+  sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
+  document.addEventListener('keydown', e => { if(sv.classList.contains('hidden')) return; if(e.key === 'Escape') svClose(); else if(e.key === 'ArrowRight') (svRtl() ? svPrev : svNext)(); else if(e.key === 'ArrowLeft') (svRtl() ? svNext : svPrev)(); });
+})();
 
 /* ---------- ملف شخص ---------- */
 async function folCount(uid){
@@ -3011,8 +3229,16 @@ function subChatLast(){
   if(chatLastOff) return;
   chatLastOff = onValue(query(R('chat'), limitToLast(1)), snap => { const v = snap.val() || {}; chatLast = Object.values(v)[0] || null; if(!$('s-msg').classList.contains('hidden')) renderConvs(); }, () => {});
 }
+function subSeen(){
+  if(seenOff) return;
+  seenOff = onValue(R('rseen/' + me.uid), snap => { seenData = snap.val() || {}; if(peerNow && !$('s-thread').classList.contains('hidden')) renderThread(false); }, () => {});
+}
+function pushSeen(peer, t){
+  if(!peer || !t || (seenW[peer] || 0) >= t || document.hidden) return; seenW[peer] = t;
+  set(R('rseen/' + peer + '/' + me.uid), t).catch(() => {});
+}
 function subMail(){
-  subPrefs(); subChatLast();
+  subPrefs(); subChatLast(); subSeen();
   if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; refreshMsgs(); }, () => {});
   if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; refreshMsgs(); }, () => {});
 }
@@ -3066,10 +3292,12 @@ function renderThread(first){
     const key = m.id || ('t' + m.t); keys.push(key);
     const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); { const qe = quoteEl(m.rn, m.rt); if(qe) b.append(qe); } b.append(mk('div', '', m.text));
     const cb = mk('div', 'cb', ago(m.t));
+    if(m.mine){ const rd = String(m.id).startsWith('l') ? null : (seenData[peerNow.uid] || 0) >= m.t, tk = mk('span', 'tk' + (rd ? ' rd' : ''), String(m.id).startsWith('l') ? '🕓' : rd ? '✓✓' : '✓'); tk.setAttribute('data-noi18n', ''); cb.append(tk); }
     if(!m.mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text, after:() => { r.textContent = '✓'; r.disabled = true; } }); cb.append(r); }
     const rid = dmId(peerNow.uid, m.t), rx = rxEl(rid); if(rx) b.append(rx);
     b.append(cb);
     { const nx = arr[i + 1]; if(m.mine) l.append(b); else l.append(mrow(peerNow.uid, peerNow.name || peerNow.username, b, !nx || nx.e || nx.m.mine)); }
+    b._rep = () => replyTo($('thIn'), m.mine ? me.name : (peerNow.name || peerNow.username), m.text);
     b._ctx = () => ({ react:e => setReact(rid, e), cur:() => myReact(rid), items:[
       ['↩️ رد', () => replyTo($('thIn'), m.mine ? me.name : (peerNow.name || peerNow.username), m.text)],
       ['📋 نسخ', () => copyTxt(m.text)],
@@ -3078,7 +3306,7 @@ function renderThread(first){
     ] });
   });
   thSeen = new Set(keys); evSeen = new Set(evsOf(peerNow.uid).map(e => e.k2));
-  if(c && c.lastIn) markRead(peerNow.uid, c.lastIn.t);
+  if(c && c.lastIn){ markRead(peerNow.uid, c.lastIn.t); pushSeen(peerNow.uid, c.lastIn.t); }
   if(first) l.scrollTop = l.scrollHeight; else if(atEnd) l.scrollTo({ top:l.scrollHeight, behavior:reduce ? 'auto' : 'smooth' }); else l.scrollTop = st0;
 }
 function delMine(m){
@@ -3672,6 +3900,27 @@ function openCtx(el, cfg){
   document.addEventListener('click', e => { if(Date.now() - fired < 500){ e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('keydown', e => { if(e.key === 'Escape') cxClose(); });
 })();
+(function(){
+  let n = null, tgt = null, ic = null, sx = 0, sy = 0, dx = 0, on = false, hit = false;
+  const reset = snap => { if(tgt){ const t = tgt; t.style.transition = snap ? 'transform .3s cubic-bezier(.2,.9,.25,1)' : ''; t.style.transform = ''; setTimeout(() => { t.style.transition = ''; t.classList.remove('swing'); }, 320); } if(ic){ ic.remove(); ic = null; } n = tgt = null; on = false; hit = false; dx = 0; };
+  document.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'mouse') return;
+    const m = e.target.closest && e.target.closest('#thList .cmsg,#chatList .cmsg'); if(!m || !m._rep || e.target.closest('button,input,a,.rx')) return;
+    n = m; tgt = m.closest('.mrow') || m; sx = e.clientX; sy = e.clientY; dx = 0; on = false; hit = false;
+  }, { passive:true });
+  document.addEventListener('pointermove', e => {
+    if(!n) return; const x = e.clientX - sx, y = e.clientY - sy;
+    if(!on){
+      if(Math.abs(y) > 12 && Math.abs(y) > Math.abs(x)){ n = null; tgt = null; return; }
+      if(x > 10 && x > Math.abs(y) * 1.3){ on = true; ic = mk('i', 'swic', '↩'); tgt.classList.add('swing'); tgt.append(ic); } else return;
+    }
+    dx = Math.max(0, Math.min(x, 100)); const d = dx > 60 ? 60 + (dx - 60) * .3 : dx;
+    tgt.style.transform = 'translateX(' + d + 'px)'; ic.style.opacity = Math.min(1, dx / 46); ic.style.transform = 'translateY(-50%) scale(' + (.6 + Math.min(dx, 60) / 150) + ')';
+    const h = dx >= 56; ic.classList.toggle('hit', h); if(h && !hit){ try{ navigator.vibrate && navigator.vibrate(10); }catch(_){} } hit = h;
+  }, { passive:true });
+  const end = () => { if(!n) return; if(on && dx >= 56){ const f = n._rep; reset(true); f(); } else reset(on); };
+  ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, end, { passive:true }));
+})();
 const copyTxt = t => { try{ navigator.clipboard.writeText(t).then(() => toast('تم النسخ ✓')).catch(() => {}); }catch(_){} };
 const repSt = { chat:null, th:null };
 function paintRep(w){
@@ -3705,6 +3954,7 @@ function paintChat(){
     if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
     const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); m.append(cb);
     { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, !nx || nx[1].uid !== c.uid)); }
+    m._rep = () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '');
     m._ctx = () => ({ react:e => setReact(k, e), cur:() => myReact(k), items:[
       ['↩️ رد', () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '')],
       ['📋 نسخ', () => copyTxt(c.text || '')],
