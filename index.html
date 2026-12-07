@@ -3337,7 +3337,7 @@ function snapEnd(l){
   setTimeout(() => { if(l.scrollHeight - l.scrollTop - l.clientHeight < 240) l.scrollTop = l.scrollHeight; }, 260);
 }
 const SEEN = { ar:['شافها الحين','شافها قبل {n} د','شافها قبل {n} س','شافها قبل {n} يوم'], en:['Seen now','Seen {n} min ago','Seen {n} h ago','Seen {n} d ago'], es:['Visto ahora','Visto hace {n} min','Visto hace {n} h','Visto hace {n} d'], fr:['Vu à l’instant','Vu il y a {n} min','Vu il y a {n} h','Vu il y a {n} j'], zh:['刚刚已读','{n}分钟前已读','{n}小时前已读','{n}天前已读'], hi:['अभी देखा गया','{n} मिनट पहले देखा गया','{n} घंटे पहले देखा गया','{n} दिन पहले देखा गया'], pt:['Visto agora','Visto há {n} min','Visto há {n} h','Visto há {n} d'], ru:['Просмотрено сейчас','Просмотрено {n} мин назад','Просмотрено {n} ч назад','Просмотрено {n} дн назад'] };
-function seenTxt(t){ const s = Math.max(0, (Date.now() - (t || 0)) / 1000), L = SEEN[LANG] || SEEN.en; if(s < 60) return L[0]; if(s < 3600) return L[1].replace('{n}', Math.floor(s / 60)); if(s < 86400) return L[2].replace('{n}', Math.floor(s / 3600)); return L[3].replace('{n}', Math.floor(s / 86400)); }
+function seenTxt(t){ const s = Math.max(0, (Date.now() - (t || 0)) / 1000), L = SEEN[Q.lang] || SEEN.en; if(s < 60) return L[0]; if(s < 3600) return L[1].replace('{n}', Math.floor(s / 60)); if(s < 86400) return L[2].replace('{n}', Math.floor(s / 3600)); return L[3].replace('{n}', Math.floor(s / 86400)); }
 setInterval(() => document.querySelectorAll('.seen').forEach(e => { if(e._ts) e.textContent = seenTxt(e._ts); }), 20000);
 function renderThread(first){
   const l = $('thList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 160 || (l._snap && Date.now() - l._snap < 900), st0 = l.scrollTop;
