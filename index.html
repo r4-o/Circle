@@ -657,6 +657,14 @@
   /* سحب الرسالة للرد + علامات القراءة */
   #thList .cmsg,#chatList .cmsg,#thList .mrow,#chatList .mrow{touch-action:pan-y}
   .swing{position:relative}
+  #thList,#chatList{overflow-x:hidden;touch-action:pan-y;--ts:0px;--tp:0}
+  #thList .cmsg,#chatList .cmsg{position:relative}
+  .tmx{position:absolute;top:50%;margin-top:-8px;line-height:16px;font-size:11.5px;font-weight:700;opacity:calc(var(--tp,0) * .75);white-space:nowrap;pointer-events:none;color:var(--text);transform:none}
+  html.ltr .tmx{left:calc(100% + var(--off,40px))}
+  html:not(.ltr) .tmx{right:calc(100% + var(--off,40px))}
+  .chatlist.tsa > .cmsg,.chatlist.tsa > .mrow{transform:translateX(calc(var(--ts,0px) * var(--dx)));transition:transform .28s cubic-bezier(.2,.9,.25,1)}
+  .chatlist.tsa.tsd > .cmsg,.chatlist.tsa.tsd > .mrow{transition:none}
+  .seen{align-self:flex-end;font-size:11px;font-weight:700;opacity:.65;padding:0 6px;margin-top:-2px}
   .swic{position:absolute;left:-44px;top:50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--w),.18);color:var(--text);font-style:normal;font-size:17px;font-weight:800;opacity:0;pointer-events:none;transform:translateY(-50%);transition:background .15s,color .15s}
   .swic.swr{left:auto;right:-44px}
   .swic.hit{background:var(--gold);color:var(--btn)}
@@ -1420,6 +1428,7 @@ apply();})();</script>
 تم ✓|Done ✓|Listo ✓|Terminé ✓|完成 ✓|हो गया ✓|Pronto ✓|Готово ✓
 حذف حسابي|Delete my account|Eliminar mi cuenta|Supprimer mon compte|删除我的账号|मेरा खाता हटाएँ|Excluir minha conta|Удалить аккаунт
 حسابك محظور|Your account is banned|Tu cuenta está bloqueada|Ton compte est banni|你的账号已被封禁|आपका खाता प्रतिबंधित है|Sua conta está banida|Ваш аккаунт заблокирован
+تمت المشاهدة|Seen|Visto|Vu|已读|देखा गया|Visto|Просмотрено
 حسابي|My account|Mi cuenta|Mon compte|我的账号|मेरा खाता|Minha conta|Мой аккаунт
 قصتك|Your story|Tu historia|Votre story|你的快拍|आपकी स्टोरी|Seu story|Ваша история
 أضف قصة|Add story|Añadir historia|Ajouter une story|添加快拍|स्टोरी जोड़ें|Adicionar story|Добавить историю
@@ -3338,11 +3347,11 @@ function renderThread(first){
     const m = x.m;
     const key = m.id || ('t' + m.t); keys.push(key);
     const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); { const qe = quoteEl(m.rn, m.rt); if(qe) b.append(qe); } b.append(mk('div', '', m.text));
-    const cb = mk('div', 'cb', ago(m.t));
-    if(m.mine){ const rd = String(m.id).startsWith('l') ? null : (seenData[peerNow.uid] || 0) >= m.t, tk = mk('span', 'tk' + (rd ? ' rd' : ''), String(m.id).startsWith('l') ? '🕓' : rd ? '✓✓' : '✓'); tk.setAttribute('data-noi18n', ''); cb.append(tk); }
+    const cb = mk('div', 'cb');
     if(!m.mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text, after:() => { r.textContent = '✓'; r.disabled = true; } }); cb.append(r); }
     const rid = dmId(peerNow.uid, m.t), rx = rxEl(rid); if(rx) b.append(rx);
-    b.append(cb);
+    if(cb.childNodes.length) b.append(cb);
+    b.append(tmEl(m.t));
     { const nx = arr[i + 1]; if(m.mine) l.append(b); else l.append(mrow(peerNow.uid, peerNow.name || peerNow.username, b, !nx || nx.e || nx.m.mine)); }
     b._rep = () => replyTo($('thIn'), m.mine ? me.name : (peerNow.name || peerNow.username), m.text);
     b._ctx = () => ({ react:e => setReact(rid, e), cur:() => myReact(rid), items:[
@@ -3352,6 +3361,8 @@ function renderThread(first){
       ['🗑 حذف عندي', () => delAnim(b, () => delMine(m)), true]
     ] });
   });
+  { const all = c ? c.items : [], lm = all.reduce((q, x) => (!q || x.t > q.t) ? x : q, null);
+    if(lm && lm.mine && !tq && !String(lm.id).startsWith('l') && (seenData[peerNow.uid] || 0) >= lm.t) l.append(mk('div', 'seen', 'تمت المشاهدة')); }
   thSeen = new Set(keys); evSeen = new Set(evsOf(peerNow.uid).map(e => e.k2));
   if(c && c.lastIn){ markRead(peerNow.uid, c.lastIn.t); pushSeen(peerNow.uid, c.lastIn.t); }
   if(first || atEnd){ l._snap = Date.now(); snapEnd(l); } else l.scrollTop = st0;
@@ -3947,13 +3958,16 @@ function openCtx(el, cfg){
   document.addEventListener('click', e => { if(Date.now() - fired < 500){ e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('keydown', e => { if(e.key === 'Escape') cxClose(); });
 })();
+const clk = t => { try{ return new Date(t).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12:false }); }catch(_){ return ''; } };
+const tmEl = t => { const e = mk('i', 'tmx', clk(t)); e.setAttribute('data-noi18n', ''); return e; };
+const msgSg = m => { const l = m.closest('.chatlist'); if(!l) return 1; const lr = l.getBoundingClientRect(), r = m.getBoundingClientRect(); return (r.left - lr.left) < (lr.right - r.right) ? 1 : -1; };
 (function(){
   let n = null, tgt = null, ic = null, sx = 0, sy = 0, dx = 0, on = false, hit = false, sg = 1;
   const reset = snap => { if(tgt){ const t = tgt; t.style.transition = snap ? 'transform .3s cubic-bezier(.2,.9,.25,1)' : ''; t.style.transform = ''; setTimeout(() => { t.style.transition = ''; t.classList.remove('swing'); }, 320); } if(ic){ ic.remove(); ic = null; } n = tgt = null; on = false; hit = false; dx = 0; };
   document.addEventListener('pointerdown', e => {
     if(e.pointerType === 'mouse') return;
     const m = e.target.closest && e.target.closest('#thList .cmsg,#chatList .cmsg'); if(!m || !m._rep || e.target.closest('button,input,a,.rx')) return;
-    n = m; tgt = m.closest('.mrow') || m; sx = e.clientX; sy = e.clientY; dx = 0; on = false; hit = false; sg = (m.classList.contains('mine') ? 1 : -1) * (svRtl() ? 1 : -1);
+    n = m; tgt = m.closest('.mrow') || m; sx = e.clientX; sy = e.clientY; dx = 0; on = false; hit = false; sg = msgSg(m);
   }, { passive:true });
   document.addEventListener('pointermove', e => {
     if(!n) return; const x = e.clientX - sx, y = e.clientY - sy;
@@ -3966,6 +3980,35 @@ function openCtx(el, cfg){
     const h = dx >= 56; ic.classList.toggle('hit', h); if(h && !hit){ try{ navigator.vibrate && navigator.vibrate(10); }catch(_){} } hit = h;
   }, { passive:true });
   const end = () => { if(!n) return; if(on && dx >= 56){ const f = n._rep, el = n; reset(true); f(); fx(el, 'rpl', 750); } else reset(on); };
+  ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, end, { passive:true }));
+})();
+(function(){
+  let l = null, sx = 0, sy = 0, on = false, msg = null, td = -1, tmr = 0;
+  const W = 52, setTs = v => { l.style.setProperty('--ts', v + 'px'); l.style.setProperty('--tp', Math.min(1, v / 34)); };
+  document.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'mouse') return;
+    const x = e.target.closest && e.target.closest('#thList,#chatList'); if(!x || e.target.closest('button,input,a,.rx')) return;
+    l = x; sx = e.clientX; sy = e.clientY; on = false; msg = e.target.closest('.cmsg'); td = svRtl() ? 1 : -1;
+  }, { passive:true });
+  document.addEventListener('pointermove', e => {
+    if(!l) return; const x = e.clientX - sx, y = e.clientY - sy;
+    if(!on){
+      if(Math.abs(y) > 12 && Math.abs(y) > Math.abs(x)){ l = null; return; }
+      if(x * td > 10 && x * td > Math.abs(y) * 1.3){
+        if(msg && msg._rep && msgSg(msg) === td){ l = null; return; }
+        on = true; clearTimeout(tmr);
+        const lr = l.getBoundingClientRect(), cs = getComputedStyle(l), rtl = svRtl();
+        const edge = rtl ? lr.left + parseFloat(cs.paddingLeft) : lr.right - parseFloat(cs.paddingRight);
+        l.querySelectorAll('.cmsg').forEach(m => {
+          let t = m.querySelector(':scope > .tmx'); if(!t) return;
+          const r = m.getBoundingClientRect(); t.style.setProperty('--off', Math.max(4, rtl ? r.left - edge : edge - r.right) + 'px');
+        });
+        l.classList.add('tsa', 'tsd');
+      } else return;
+    }
+    const v = Math.max(0, Math.min(x * td, W + 40)); setTs(v > W ? W + (v - W) * .25 : v);
+  }, { passive:true });
+  const end = () => { if(!l) return; const k = l, was = on; l = null; if(!was) return; k.classList.remove('tsd'); k.style.setProperty('--ts', '0px'); k.style.setProperty('--tp', '0'); tmr = setTimeout(() => k.classList.remove('tsa'), 320); };
   ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, end, { passive:true }));
 })();
 const copyTxt = t => { try{ navigator.clipboard.writeText(t).then(() => toast('تم النسخ ✓')).catch(() => {}); }catch(_){} };
@@ -3996,10 +4039,10 @@ function paintChat(){
   es.forEach(([k, c], i) => {
     const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : '') + (chatSeen && !chatSeen.has(k) ? ' new' : ''));
     const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid);
-    const cb = mk('div', 'cb', ago(c.t));
+    const cb = mk('div', 'cb');
     if(!mine){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'h', cid:k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' }); cb.append(r); }
     if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
-    const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); m.append(cb);
+    const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); if(cb.childNodes.length) m.append(cb); m.append(tmEl(c.t));
     { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, !nx || nx[1].uid !== c.uid)); }
     m._rep = () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '');
     m._ctx = () => ({ react:e => setReact(k, e), cur:() => myReact(k), items:[
