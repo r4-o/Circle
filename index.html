@@ -530,7 +530,6 @@
   .tiacts button::after{display:none !important}
   .tiacts .ti{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(var(--w),.1);border:1px solid rgba(var(--w),.16);transition:transform .2s}
   .tiacts button:active .ti{transform:scale(.9)}
-  .tilist button{display:block;width:100%;text-align:start;margin-top:8px}
   #thmBg{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   #thmBg .sheet{box-shadow:0 -10px 50px rgba(0,0,0,.5)}
   .thmgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 12px}
@@ -577,6 +576,60 @@
   .repbar span{display:block;font-size:13px;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .repbar button{width:30px;height:30px;padding:0;margin:0;border-radius:50%;flex:none;font-size:14px;background:rgba(var(--w),.12);box-shadow:none;color:var(--text);border:0}
   .repbar button::after{display:none !important}
+
+  /* ===== قوائم فخمة بطابع سوري (ثلاث نقاط + معلومات الشات) ===== */
+  html.syria:not(.light){--sol:8,36,23}
+  .asheet{position:relative;overflow:hidden;padding:12px 12px calc(14px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0;
+    background:linear-gradient(170deg,rgba(var(--sol),.94),rgba(var(--sol),.8));box-shadow:0 -14px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(var(--w),.3)}
+  .asheet::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1fa35a 0 34%,#fff 34% 66%,#101010 66%)}
+  .asheet::after{content:"";position:absolute;top:-70px;inset-inline-end:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(var(--ac),.28),transparent 68%);pointer-events:none}
+  .grab{display:block;width:44px;height:5px;border-radius:5px;background:rgba(var(--w),.32);margin:8px auto 4px}
+  .astars{text-align:center;color:#ce1126;font-size:11px;letter-spacing:.55em;text-indent:.55em;margin:0 0 12px;text-shadow:0 0 10px rgba(206,17,38,.45)}
+  .alist,.tilist{position:relative;z-index:1;border-radius:24px;background:rgba(var(--w),.08);border:1px solid rgba(var(--w),.16);overflow:hidden;box-shadow:inset 0 1px 0 rgba(var(--w),.14)}
+  .alist .arow,.tilist .arow,.asheet .arow{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:14px 16px;border:0;border-radius:0;background:transparent;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;color:var(--text);font-size:16.5px;font-weight:700;text-align:start;transition:background .2s,transform .2s;animation:arIn .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0) * 45ms + 80ms)}
+  .arow + .arow{border-top:1px solid rgba(var(--w),.1) !important}
+  .arow:active{background:rgba(var(--ac),.2) !important;transform:scale(.985)}
+  .arow::after,.acancel::after,.tiacts button::after{display:none !important}
+  .aic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(145deg,rgba(var(--ac),.38),rgba(var(--ac),.12));border:1px solid rgba(var(--ac),.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .alb{flex:1;min-width:0}
+  .ach{flex:none;width:9px;height:15px;opacity:.5;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M7.5 1.5 1.8 7.5l5.7 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M7.5 1.5 1.8 7.5l5.7 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  html.ltr .ach{transform:scaleX(-1)}
+  .arow.danger{color:#ff6b86}
+  .arow.danger .aic{background:linear-gradient(145deg,rgba(255,107,134,.32),rgba(255,107,134,.1));border-color:rgba(255,107,134,.5)}
+  .arow.noic{padding-inline-start:20px}
+  .arow:disabled{opacity:.55}
+  .acancel{position:relative;z-index:1;display:block;width:100%;margin:10px 0 0 !important;padding:15px;border-radius:24px;font-size:16.5px;font-weight:800;color:var(--text);
+    background:rgba(var(--w),.12);border:1px solid rgba(var(--w),.2);box-shadow:inset 0 1px 0 rgba(var(--w),.16)}
+  @keyframes arIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  body.thm-on .asheet{--text:#fff;--w:255,255,255;color:#fff;background:linear-gradient(170deg,var(--c2,#222),var(--c1,#111))}
+  body.thm-on .asheet .arow{color:#fff}
+  body.thm-on .asheet .arow.danger{color:#ff9bb0}
+
+  /* شاشة معلومات الشات */
+  .tihero{display:flex;flex-direction:column;align-items:center;margin:2px 0 4px}
+  body.fs .topbar{margin:0 0 12px}
+  .tiring{padding:5px;border-radius:50%;background:conic-gradient(from var(--a),#1fa35a,#fff,#1b1b1b,#ce1126,#1fa35a);animation:spin 7s linear infinite;box-shadow:0 12px 36px rgba(0,0,0,.45),0 0 40px rgba(var(--ac),.25)}
+  .tiring .av{box-shadow:none !important;border:3px solid rgba(var(--sol),.95)}
+  .tistars{color:#ce1126;font-size:10px;letter-spacing:.55em;text-indent:.55em;margin:6px 0 2px;text-shadow:0 0 10px rgba(206,17,38,.5)}
+  .tiacts{margin:14px 0 20px}
+  .tiacts .ti{background:linear-gradient(145deg,rgba(var(--ac),.34),rgba(var(--ac),.1));border:1px solid rgba(var(--ac),.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 18px rgba(0,0,0,.25)}
+
+  /* الشات على حجم الشاشة كاملة (جوال) */
+  @media (max-width:700px){
+    body.fs{padding:0;align-items:stretch;min-height:100vh;min-height:100dvh}
+    body.fs .tilt{max-width:none;height:100vh;height:100dvh;transform:none !important}
+    body.fs .card{height:100vh;height:100dvh;border-radius:0;border-left:0;border-right:0;border-top:0;border-bottom:0;display:flex;flex-direction:column;
+      padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 12px)}
+    body.fs.fs-tab .card{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 98px)}
+    body.fs .screen:not(.hidden):not(.leaving){flex:1;min-height:0;display:flex;flex-direction:column}
+    body.fs #s-thinfo:not(.hidden){overflow:auto;-webkit-overflow-scrolling:touch}
+    body.fs #thWrap{flex:1;min-height:0;display:flex;flex-direction:column;margin:6px 0}
+    body.fs #thList,body.fs #chatList{flex:1;min-height:0;max-height:none;margin:6px 0}
+    body.fs #thList > :first-child,body.fs #chatList > :first-child{margin-top:auto}
+    body.fs #thWrap .thlist{margin:0}
+  }
   .mrow{display:flex;align-items:flex-end;gap:7px;align-self:flex-start;max-width:94%}
   .mrow .cmsg{max-width:none;min-width:0;align-self:auto}
   .mrow .av{width:30px;height:30px;font-size:13px;flex:none;cursor:pointer}
@@ -970,9 +1023,12 @@ apply();})();</script>
 
   <section id="s-thinfo" class="screen hidden">
     <div class="topbar"><button class="back" id="tiBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2></h2><span class="sp" style="flex:0 0 42px"></span></div>
-    <div id="tiAv" class="tiav"></div>
-    <h2 id="tiName" class="tiname" data-noi18n></h2>
-    <p class="small" id="tiUser" data-noi18n></p>
+    <div class="tihero">
+      <div id="tiAv" class="tiav"></div>
+      <h2 id="tiName" class="tiname" data-noi18n></h2>
+      <p class="small" id="tiUser" data-noi18n></p>
+      <div class="tistars" aria-hidden="true">★ ★ ★</div>
+    </div>
     <div class="tiacts">
       <button id="tiProf"><span class="ti">👤</span><span>الملف</span></button>
       <button id="tiSrch"><span class="ti">🔎</span><span>بحث</span></button>
@@ -980,11 +1036,11 @@ apply();})();</script>
       <button id="tiOpt"><span class="ti">⋯</span><span>خيارات</span></button>
     </div>
     <div class="tilist">
-      <button class="ghost" id="tiTheme">🎨 الثيم</button>
-      <button class="ghost" id="tiNick">✏️ الأسماء المستعارة</button>
-      <button class="ghost" id="tiBlock">🚫 حظر</button>
-      <button class="ghost" id="tiRep">🚩 بلّغ عن الشخص</button>
-      <button class="ghost" id="tiDel" style="color:#ff6b86">🗑 حذف المحادثة عندي</button>
+      <button class="arow" id="tiTheme" data-src="🎨 الثيم"></button>
+      <button class="arow" id="tiNick" data-src="✏️ الأسماء المستعارة"></button>
+      <button class="arow" id="tiBlock" data-src="🚫 حظر"></button>
+      <button class="arow" id="tiRep" data-src="🚩 بلّغ عن الشخص"></button>
+      <button class="arow danger" id="tiDel" data-src="🗑 حذف المحادثة عندي"></button>
     </div>
   </section>
 
@@ -1137,7 +1193,7 @@ apply();})();</script>
   <div class="rowbtns"><button id="cropOk">تم ✓</button><button class="ghost" id="cropCancel">إلغاء</button></div>
 </div></div>
 <div class="cx hidden" id="cx"></div>
-<div class="sheetbg" id="actBg"><div class="sheet"><div id="actList"></div><button class="ghost" id="actCancel">إلغاء</button></div></div>
+<div class="sheetbg" id="actBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><div id="actList" class="alist"></div><button class="acancel" id="actCancel">إلغاء</button></div></div>
 <div class="toast" id="toast"></div>
 <div class="sheetbg" id="sheetBg"><div class="sheet" id="sheet">
   <h3 id="shTitle">بلاغ</h3>
@@ -1733,6 +1789,8 @@ const show = id => {
     setTimeout(() => { if(tok !== swTok) return; p.classList.add('hidden'); p.classList.remove('leaving'); }, 240);
   } else if(prev && prev !== id){ $(prev).classList.add('hidden'); }
 
+  document.body.classList.toggle('fs', id === 's-thread' || id === 's-thinfo' || id === 's-chat');
+  document.body.classList.toggle('fs-tab', id === 's-chat');
   syncTheme();
   const h1 = card.offsetHeight;
   if(!reduce && h0 && h1 && h0 !== h1){
@@ -2871,7 +2929,7 @@ function syncTheme(){
 }
 function applyTheme(id, anim){
   const L = $('thFull'), th = THEMES.find(x => x.id === id); curThm = th && th.c ? id : 'dflt';
-  if(th && th.c){ L.style.setProperty('--c1', th.c[0]); L.style.setProperty('--c2', th.c[1]); L.style.setProperty('--c3', th.c[2]); L.style.setProperty('--pat', th.pat || 'none'); }
+  if(th && th.c){ const rs = document.documentElement.style; rs.setProperty('--c1', th.c[0]); rs.setProperty('--c2', th.c[1]); rs.setProperty('--c3', th.c[2]); L.style.setProperty('--c1', th.c[0]); L.style.setProperty('--c2', th.c[1]); L.style.setProperty('--c3', th.c[2]); L.style.setProperty('--pat', th.pat || 'none'); }
   if(anim && curThm !== 'dflt'){ L.classList.remove('rev'); void L.offsetWidth; L.classList.add('rev'); setTimeout(() => L.classList.remove('rev'), 1000); }
   syncTheme();
 }
@@ -3016,9 +3074,9 @@ $('thQ').oninput = () => renderThread(false);
 function openInfo(){
   const pr = peerNow; if(!pr) return; show('s-thinfo');
   const nm = pr.name || ('@' + pr.username), nk = nickOf(pr.uid);
-  const av = $('tiAv'); av.textContent = ''; av.append(avatarEl(pr.uid, nm, 'lg'));
+  const av = $('tiAv'); av.textContent = ''; const ring = mk('div', 'tiring'); ring.append(avatarEl(pr.uid, nm, 'lg')); av.append(ring);
   $('tiName').textContent = nk || nm; $('tiUser').textContent = (pr.username ? '@' + pr.username : '') + (nk ? ' · ' + nm : '');
-  paintMute(); $('tiBlock').textContent = blockSet[pr.uid] ? '✓ محظور' : '🚫 حظر'; $('tiBlock').disabled = !!blockSet[pr.uid];
+  paintMute(); $('tiBlock').dataset.src = blockSet[pr.uid] ? '✓ محظور' : '🚫 حظر'; $('tiBlock').disabled = !!blockSet[pr.uid]; paintInfoRows();
 }
 function paintMute(){ const m = peerNow && isMuted(peerNow.uid); $('tiMuteIc').textContent = m ? '🔔' : '🔕'; $('tiMuteTx').textContent = m ? 'إلغاء الكتم' : 'كتم'; }
 $('tiBack').onclick = () => { if(peerNow) openThread(peerNow); else openMsgs(); };
@@ -3459,11 +3517,22 @@ $('songFile').onchange = async e => {
 
 /* ---------- قائمة منبثقة، تنبيه، مشاركة، حفظ ---------- */
 function closeMenu(){ $('actBg').classList.remove('show'); }
+/* صف قائمة فخم: أيقونة + نص + سهم. النص يتترجم كامل ثم ينفصل عن الإيموجي */
+function fillRow(b, full){
+  const s = (window.Q && Q.t) ? Q.t(full) : full, m = s.match(/^((?:\p{Extended_Pictographic}|✓|✔)️?)\s+([\s\S]*)$/u);
+  b.textContent = '';
+  const lb = mk('span', 'alb', m ? m[2] : s); lb.setAttribute('data-noi18n', '');
+  if(m){ const ic = mk('span', 'aic', m[1]); ic.setAttribute('data-noi18n', ''); b.append(ic); } else b.classList.add('noic');
+  b.append(lb, mk('i', 'ach'));
+  b.dataset.src = full;
+}
 function openMenu(items){
   const l = $('actList'); l.textContent = '';
-  items.forEach(([t, fn, danger]) => { const b = mk('button', 'ghost' + (danger ? ' danger' : ''), t); b.onclick = () => { closeMenu(); fn(); }; l.append(b); });
+  items.forEach(([t, fn, danger], i) => { const b = mk('button', 'arow' + (danger ? ' danger' : '')); b.style.setProperty('--i', i); fillRow(b, t); b.onclick = () => { closeMenu(); fn(); }; l.append(b); });
   $('actBg').classList.add('show');
 }
+function paintInfoRows(){ document.querySelectorAll('#s-thinfo .arow[data-src]').forEach((b, i) => { b.style.setProperty('--i', i); fillRow(b, b.dataset.src); }); }
+document.addEventListener('qlang', paintInfoRows);
 $('actCancel').onclick = closeMenu; $('actBg').onclick = e => { if(e.target === $('actBg')) closeMenu(); };
 let toastT;
 function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 1900); }
