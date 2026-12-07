@@ -607,6 +607,14 @@
   body.thm-on .asheet .arow{color:#fff}
   body.thm-on .asheet .arow.danger{color:#ff9bb0}
 
+  /* لمعة زجاجية على أزرار الرأس: جرس، زائد، قلم، إعدادات، رجوع */
+  .hbtn,.cbtn,.back,.fab{position:relative;overflow:hidden}
+  .hbtn{border-radius:50%;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(var(--w),.3)}
+  .hbtns{gap:8px}
+  .hbtn::after,.cbtn::after,.back::after,.fab::after{display:block !important;width:45%;animation:glint 5.5s ease-in-out infinite;transition:none;pointer-events:none}
+  .hbtn + .hbtn::after,.ptop .grp .cbtn + .cbtn::after{animation-delay:.9s}
+  @keyframes glint{0%,60%{left:-60%}100%{left:140%}}
+
   /* شاشة معلومات الشات */
   .tihero{display:flex;flex-direction:column;align-items:center;margin:2px 0 4px}
   body.fs .topbar{margin:0 0 12px}
@@ -619,17 +627,23 @@
   /* الشات على حجم الشاشة كاملة (جوال) */
   @media (max-width:700px){
     /* كل الشاشات بعد الدخول: عرض الشاشة كامل مثل انستا، بدون بطاقة بالنص */
-    body.wide{padding:0;align-items:flex-start;min-height:100vh;min-height:100dvh}
+    body.wide{--g:clamp(16px,4.6vw,24px);padding:0;align-items:flex-start;min-height:100vh;min-height:100dvh}
     body.wide .tilt{max-width:none;transform:none !important}
+    body.wide .hdr{margin:0 0 10px}
+    body.wide .topbar{margin:0 0 14px}
+    body.wide .pbanner{margin:calc(-1 * (env(safe-area-inset-top,0px) + 14px)) calc(var(--g) * -1) 0;border-radius:0;height:176px}
+    body.wide .edhero .pbanner{margin:0;border-radius:24px;height:120px}
+    body.wide .ptop{top:calc(env(safe-area-inset-top,0px) + 4px)}
+    body.wide #s-profile .pbanner{height:176px}
     body.wide .card{min-height:100vh;min-height:100dvh;border-radius:0;border:0;background:transparent !important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;text-align:start;
-      padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 108px)}
+      padding:calc(env(safe-area-inset-top,0px) + 14px) var(--g) calc(env(safe-area-inset-bottom,0px) + 108px)}
     body.wide .card::after{display:none}
-    body.wide .post{margin-inline:-14px;padding-inline:14px}
-    body.wide .seg{margin-inline:-14px}
+    body.wide .post{margin-inline:calc(var(--g) * -1);padding-inline:var(--g)}
+    body.wide .seg{margin-inline:calc(var(--g) * -1)}
     body.fs{padding:0;align-items:stretch;min-height:100vh;min-height:100dvh}
     body.fs .tilt{max-width:none;height:100vh;height:100dvh;transform:none !important}
     body.fs .card{height:100vh;height:100dvh;border-radius:0;border-left:0;border-right:0;border-top:0;border-bottom:0;display:flex;flex-direction:column;
-      padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 12px)}
+      padding:calc(env(safe-area-inset-top,0px) + 14px) var(--g,16px) calc(env(safe-area-inset-bottom,0px) + 12px)}
     body.fs.fs-tab .card{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 98px)}
     body.fs .screen:not(.hidden):not(.leaving){flex:1;min-height:0;display:flex;flex-direction:column}
     body.fs #s-thinfo:not(.hidden){overflow:auto;-webkit-overflow-scrolling:touch}
