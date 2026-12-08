@@ -1093,6 +1093,17 @@
   .tabs button svg{stroke-width:2}
   .fab{bottom:calc(96px + env(safe-area-inset-bottom))}
   .gosw{margin:4px 0 10px}
+
+  /* ===== ضغط نظيف على الأزرار المسطحة (بدون مستطيل/لمعة/ريبل) ===== */
+  .ptabs button,.seg button,.tabs button,.setcard .setrow,.setcard .seg2 button,.ovb,.ovdt button{-webkit-tap-highlight-color:transparent}
+  .ptabs button::after,.seg button::after,.tabs button::after{display:none !important}
+  .ptabs .ripple,.seg .ripple,.tabs .ripple,.setcard .ripple,.seg2 .ripple,.ovb .ripple{display:none !important}
+  .ptabs button,.seg button{transition:color .2s,opacity .15s,border-color .2s;overflow:visible}
+  .ptabs button:hover,.ptabs button:active,.ptabs button:focus,.seg button:hover,.seg button:active,.seg button:focus{background:none !important;box-shadow:none !important;outline:0}
+  .ptabs button:active,.seg button:active{transform:none;opacity:.55}
+  .setcard .setrow{transition:background .15s}
+  .setcard .setrow:hover{box-shadow:none !important}
+  .setcard .setrow:active{transform:none;background:rgba(var(--w),.07) !important}
 </style>
 <script>(function(){var H=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
 function pref(){try{return localStorage.getItem('qasi-theme')||'auto'}catch(e){return 'auto'}}
@@ -2317,6 +2328,7 @@ addEventListener('pointerdown', e=>{
 document.addEventListener('pointerdown', e=>{
   const b = e.target.closest && e.target.closest('button');
   if(!b || reduce || b.closest('.tabs')) return;
+  { const cs = getComputedStyle(b); if(cs.backgroundImage === 'none' && /^rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)) return; }
   const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
   const sp = document.createElement('span'); sp.className = 'ripple';
   sp.style.cssText = 'width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
