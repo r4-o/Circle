@@ -634,6 +634,28 @@
   @keyframes svIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
   .sv > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
   .sv > img.on,.sv > video.on{opacity:1}
+  .scv{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;background:#07100c;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 calc(env(safe-area-inset-bottom,0px) + 10px);animation:svIn .3s cubic-bezier(.2,.9,.25,1) both}
+  .scbox{position:relative;flex:1;min-height:0;margin:0 0 12px;border-radius:26px;background:#000;overflow:hidden}
+  .scx{position:absolute;top:12px;inset-inline-start:12px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0;margin:0}
+  .scpick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:70px 22px 22px}
+  .scpick button{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:700;text-align:start;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .scpick button i{font-style:normal;font-size:26px;width:38px;text-align:center}
+  .scm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .sctext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 26px 90px;transition:background .3s}
+  .sctext textarea{width:100%;max-height:100%;background:none;border:0;outline:0;resize:none;color:#fff;font-size:30px;font-weight:800;text-align:center;line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,.35);margin:0;padding:0;box-shadow:none;font-family:inherit}
+  .sctext textarea::placeholder{color:rgba(255,255,255,.55)}
+  .scdots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:4}
+  .scdots i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);transition:transform .2s}
+  .scdots i.on{border-color:#fff;transform:scale(1.25)}
+  .sccap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:3}
+  .sccap input::placeholder{color:rgba(255,255,255,.7)}
+  .sccap input{width:100%;margin:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;color:#fff;font-size:17px;padding:8px 2px;box-shadow:none}
+  .scproc{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;font-weight:700}
+  .scproc .bar{width:60%;height:6px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+  .scproc .bar b{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .2s}
+  .scbar{display:flex;gap:10px;padding:0 14px;align-items:center}
+  .scmine{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:54px;margin:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;border:0;font-weight:800;font-size:16px;padding:0 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .scsend{width:54px;height:54px;border-radius:50%;margin:0;padding:0;font-size:22px;display:grid;place-items:center;flex:none}
   .sv > video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
   .svl,.svr{position:absolute;top:70px;bottom:90px;width:50%}
   .svl{left:0} .svr{right:0}
@@ -1367,8 +1389,24 @@ apply();})();</script>
   <p class="small" id="shMsg"></p>
 </div></div>
 <div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
-<div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><video id="stPrevV" class="stprev hidden" muted playsinline loop></video><p class="small hidden" id="stProc" data-noi18n>⏳ جاري تجهيز الفيديو… (لين 8 ثواني)</p><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
+<div class="scv hidden" id="sc">
+  <div class="scbox">
+    <button class="scx" id="scX" aria-label="إغلاق">✕</button>
+    <div class="scpick" id="scPick">
+      <button id="scTxt"><i>Aa</i>نص</button>
+      <button id="scGal"><i>🖼</i>صورة أو فيديو</button>
+      <button id="scCam"><i>📷</i>كاميرا</button>
+    </div>
+    <div class="hidden" id="scMedia"><img id="stPrev" class="scm" alt=""><video id="stPrevV" class="scm" muted playsinline loop></video>
+      <div class="sccap"><input id="stCap" maxlength="120" placeholder="أضف تعليق…" autocomplete="off"></div></div>
+    <div class="sctext hidden" id="scTextBox"><textarea id="scTa" maxlength="140" rows="3" placeholder="اكتب شي…"></textarea></div>
+    <div class="scdots hidden" id="scDots"></div>
+    <div class="scproc hidden" id="stProc"><span data-noi18n>⏳ جاري تجهيز الفيديو…</span><div class="bar"><b id="stProcB"></b></div></div>
+  </div>
+  <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
+</div>
 <input type="file" id="stFile" accept="image/*,video/*" hidden>
+<input type="file" id="stCam" accept="image/*,video/*" capture hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
 <div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><video id="svVid" muted playsinline></video><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
@@ -2372,35 +2410,51 @@ async function fitPhoto(file){
   for(const [s, q] of [[1200, .78], [1000, .7], [800, .64], [600, .58]]){ const d = await shrink(file, s, q); if(d.length <= 480000) return d; }
   throw new Error('big');
 }
-async function fitVideo(file){
+async function fitVideo(file, onProg){
   if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error('nosupport');
   const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => { try{ return MediaRecorder.isTypeSupported(m); }catch(_){ return false; } });
   if(!mime) throw new Error('nosupport');
   const url = URL.createObjectURL(file), v = document.createElement('video');
-  v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url;
+  v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.src = url;
+  v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1'; document.body.appendChild(v);
   try{
-    await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('read')); });
+    await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('read')); setTimeout(() => no(new Error('read')), 12000); });
     if(!v.videoWidth) throw new Error('read');
-    const MAXS = 8, dur = Math.min(isFinite(v.duration) && v.duration > 0 ? v.duration : MAXS, MAXS);
-    const sc = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+    const MAXS = 6, dur = Math.min(isFinite(v.duration) && v.duration > 0 ? v.duration : MAXS, MAXS);
+    const sc = Math.min(1, 400 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
-    const run = bps => new Promise(async (ok, no) => {
-      const chunks = []; let rec;
-      try{ rec = new MediaRecorder(cv.captureStream(24), { mimeType:mime, videoBitsPerSecond:bps }); }catch(e){ no(new Error('nosupport')); return; }
+    const run = (bps, pass) => new Promise(async (ok, no) => {
+      const chunks = []; let rec, done = false, lastT = -1, still = 0, iv = 0;
+      try{ rec = new MediaRecorder(cv.captureStream(20), { mimeType:mime, videoBitsPerSecond:bps }); }catch(e){ no(new Error('nosupport')); return; }
+      const fin = () => { if(done) return; done = true; clearInterval(iv); try{ v.pause(); }catch(_){} try{ if(rec.state !== 'inactive') rec.stop(); }catch(_){} };
       rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = () => ok(new Blob(chunks, { type:mime.split(';')[0] }));
-      rec.onerror = () => no(new Error('read'));
+      rec.onerror = () => { fin(); no(new Error('read')); };
       try{ v.currentTime = 0; await v.play(); }catch(e){ no(new Error('read')); return; }
       rec.start(250);
-      const draw = () => { cx.drawImage(v, 0, 0, W, H); if(v.ended || v.currentTime >= dur){ v.pause(); try{ rec.stop(); }catch(_){} return; } requestAnimationFrame(draw); };
+      const t0 = performance.now();
+      iv = setInterval(() => {
+        if(done) return;
+        if(v.currentTime === lastT) still++; else { still = 0; lastT = v.currentTime; }
+        if(still >= 4 && v.currentTime < .3){ fin(); chunks.length = 0; setTimeout(() => no(new Error('stuck')), 0); }
+        else if(performance.now() - t0 > (dur + 5) * 1000) fin();
+      }, 500);
+      const draw = () => {
+        if(done) return;
+        if(v.readyState >= 2) cx.drawImage(v, 0, 0, W, H);
+        if(onProg) onProg(Math.min(1, (pass + Math.min(1, v.currentTime / dur)) / (pass ? 2 : 1.35)));
+        if(v.ended || v.currentTime >= dur){ fin(); return; }
+        requestAnimationFrame(draw);
+      };
       draw();
     });
-    let bps = Math.min(600000, Math.floor(2432000 / dur)), blob = null;
-    for(let i = 0; i < 3; i++){ blob = await run(bps); if(blob.size > 0 && blob.size <= 380000) break; bps = Math.floor(bps * .6); }
+    let bps = Math.min(500000, Math.floor(2432000 / dur)), blob = null;
+    for(let i = 0; i < 3; i++){ blob = await run(bps, i); if(blob.size > 0 && blob.size <= 380000) break; bps = Math.floor(bps * .6); }
     if(!blob || !blob.size) throw new Error('read');
+    if(onProg) onProg(1);
     const d = await readURL(blob); if(d.length > 520000) throw new Error('big');
     return d;
-  }finally{ URL.revokeObjectURL(url); v.removeAttribute('src'); }
+  }finally{ URL.revokeObjectURL(url); v.pause(); v.removeAttribute('src'); v.remove(); }
 }
 async function fitCover(file, wh, limit){
   for(const q of [.82, .7, .58, .45]){ const d = await shrink(file, 0, q, wh); if(d.length <= limit) return d; }
@@ -2953,10 +3007,10 @@ function renderStories(){
     const t = mk('div', 'stt'); t.style.setProperty('--i', i);
     const w = mk('div', 'stwrap'), ring = mk('div', 'string' + (!grp ? ' none' : grp.items.every(([id]) => sn[id]) ? ' seen' : ''));
     ring.append(avatarEl(uid, name, 'lg')); w.append(ring);
-    if(isMe){ const pl = mk('div', 'stplus', '+'); pl.onclick = e => { e.stopPropagation(); $('stFile').click(); }; w.append(pl); }
+    if(isMe){ const pl = mk('div', 'stplus', '+'); pl.onclick = e => { e.stopPropagation(); openComposer(); }; w.append(pl); }
     const lb = mk('span', '', isMe ? 'قصتك' : name); if(!isMe) lb.setAttribute('data-noi18n', '');
     t.append(w, lb);
-    t.onclick = () => { if(grp) openStory(grp); else if(isMe) $('stFile').click(); };
+    t.onclick = () => { if(grp) openStory(grp); else if(isMe) openComposer(); };
     return t;
   };
   let i = 0; row.append(tile(me.uid, me.name, mine, true, i++));
@@ -2975,39 +3029,72 @@ async function delStory(id, quiet){
   try{ await set(R('storyMedia/' + id), null).catch(() => {}); await set(R('stories/' + id), null); delete storyImg[id]; }catch(_){ if(!quiet) toast(Q.t('ما انحذفت')); }
 }
 /* إضافة قصة */
-let stTok = 0;
-const stReset = () => { stTok++; pendStory = null; const pv = $('stPrevV'); try{ pv.pause(); }catch(_){} pv.removeAttribute('src'); $('stProc').classList.add('hidden'); };
-$('stFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+const SGRAD = [['#1fa971', '#0b3d2b'], ['#f5a623', '#d1202b'], ['#6a11cb', '#2575fc'], ['#ff5f6d', '#ffc371'], ['#0f2027', '#2c5364'], ['#c31432', '#240b36'], ['#11998e', '#38ef7d'], ['#232526', '#5a5d60']];
+const scBg = i => 'linear-gradient(160deg,' + SGRAD[i][0] + ',' + SGRAD[i][1] + ')';
+function textStoryData(text, gi){
+  const W = 720, H = 1280, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+  const g = cx.createLinearGradient(0, 0, W * .35, H); g.addColorStop(0, SGRAD[gi][0]); g.addColorStop(1, SGRAD[gi][1]); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  const rtl = /[֐-ࣿ]/.test(text), ff = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  cx.direction = rtl ? 'rtl' : 'ltr'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowBlur = 12;
+  const maxW = W - 120; let fs = 96, lines = [];
+  const wrap = () => { cx.font = '800 ' + fs + 'px ' + ff; lines = []; text.split('\n').forEach(par => { let cur = ''; par.split(/\s+/).filter(Boolean).forEach(w => { const t = cur ? cur + ' ' + w : w; if(cx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; }); lines.push(cur); }); };
+  wrap(); while(fs > 30 && (lines.length * fs * 1.3 > H - 360 || lines.some(l => cx.measureText(l).width > maxW))){ fs -= 4; wrap(); }
+  const lh = fs * 1.3, y0 = H / 2 - (lines.length - 1) * lh / 2; lines.forEach((l, i) => cx.fillText(l, W / 2, y0 + i * lh));
+  let q = .9, d = cv.toDataURL('image/jpeg', q); while(d.length > 480000 && q > .4){ q -= .1; d = cv.toDataURL('image/jpeg', q); } return d;
+}
+let stTok = 0, scGi = 0, scMode = '';
+function scPaint(){ $('scTextBox').style.background = scBg(scGi); [...$('scDots').children].forEach((d, i) => d.classList.toggle('on', i === scGi)); }
+function scView(mode){
+  scMode = mode;
+  $('scPick').classList.toggle('hidden', mode !== 'pick'); $('scMedia').classList.toggle('hidden', mode !== 'media'); $('scTextBox').classList.toggle('hidden', mode !== 'text'); $('scDots').classList.toggle('hidden', mode !== 'text'); $('scBar').classList.toggle('hidden', mode === 'pick');
+  if(mode === 'text'){ scPaint(); setTimeout(() => { try{ $('scTa').focus(); }catch(_){} }, 60); }
+}
+function stReset(){
+  stTok++; pendStory = null; const pv = $('stPrevV'); try{ pv.pause(); }catch(_){} pv.removeAttribute('src'); $('stPrev').removeAttribute('src'); $('stProc').classList.add('hidden'); $('stProcB').style.width = '0'; $('stCap').value = ''; $('scTa').value = '';
+}
+function openComposer(){
+  stReset(); const d = $('scDots'); if(!d.children.length) SGRAD.forEach((_, i) => { const e = mk('i'); e.style.background = scBg(i); e.onclick = () => { scGi = i; scPaint(); }; d.append(e); });
+  const av = $('scMineAv'); av.textContent = ''; try{ av.append(avatarEl(me.uid, me.name, 'sm')); }catch(_){}
+  $('sc').classList.remove('hidden'); scView('pick');
+}
+function closeComposer(){ stReset(); $('sc').classList.add('hidden'); try{ $('scTa').blur(); }catch(_){} }
+$('scX').onclick = () => { if(scMode === 'pick') closeComposer(); else { stReset(); scView('pick'); } };
+$('scTxt').onclick = () => scView('text');
+$('scGal').onclick = () => $('stFile').click();
+$('scCam').onclick = () => $('stCam').click();
+$('scTextBox').onclick = e => { if(e.target.id === 'scTa') return; scGi = (scGi + 1) % SGRAD.length; scPaint(); };
+async function scLoad(f){
   stReset(); const tk = stTok, pv = $('stPrevV'), pi = $('stPrev'), isV = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name || '');
+  scView('media'); pi.classList.add('hidden'); pv.classList.add('hidden');
+  if(isV) $('stProc').classList.remove('hidden');
   try{
-    $('stCap').value = '';
     if(isV){
-      pi.classList.add('hidden'); pv.classList.add('hidden'); $('stProc').classList.remove('hidden'); $('stGo').disabled = true; $('stBg').classList.add('show');
-      const d = await fitVideo(f); if(tk !== stTok) return;
+      const d = await fitVideo(f, p => { if(tk === stTok) $('stProcB').style.width = Math.round(p * 100) + '%'; }); if(tk !== stTok) return;
       pendStory = d; pv.src = d; pv.classList.remove('hidden'); pv.play().catch(() => {});
     }else{
-      pv.classList.add('hidden'); pi.classList.remove('hidden');
       const d = await fitPhoto(f); if(tk !== stTok) return;
-      pendStory = d; pi.src = d; $('stBg').classList.add('show');
+      pendStory = d; pi.src = d; pi.classList.remove('hidden');
     }
   }catch(err){
-    if(tk !== stTok) return; $('stBg').classList.remove('show');
-    toast(Q.t(err && err.message === 'nosupport' ? 'جوالك ما يدعم تجهيز الفيديو' : err && err.message === 'big' ? 'الفيديو كبير، جرّب أقصر' : isV ? 'ما قدرت أجهّز الفيديو' : 'ما قدرت أقرأ الصورة'));
-  }finally{ if(tk === stTok){ $('stProc').classList.add('hidden'); $('stGo').disabled = false; } }
-};
-$('stCancel').onclick = () => { $('stBg').classList.remove('show'); stReset(); };
-$('stBg').onclick = e => { if(e.target === $('stBg')){ $('stBg').classList.remove('show'); stReset(); } };
-$('stGo').onclick = async () => {
-  if(!pendStory) return; const b = $('stGo'); b.disabled = true;
+    if(tk !== stTok) return; scView('pick');
+    toast(Q.t(err && err.message === 'nosupport' ? 'جوالك ما يدعم تجهيز الفيديو' : err && err.message === 'big' ? 'الفيديو كبير، جرّب أقصر' : err && err.message === 'stuck' ? 'الفيديو علق، جرّب فيديو ثاني' : isV ? 'ما قدرت أجهّز الفيديو' : 'ما قدرت أقرأ الصورة'));
+  }finally{ if(tk === stTok) $('stProc').classList.add('hidden'); }
+}
+['stFile', 'stCam'].forEach(id => { $(id).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if(f) scLoad(f); }; });
+async function scPublish(){
+  const b = $('scGo'); if(b.disabled) return;
+  let data = pendStory, cap = $('stCap').value.trim().slice(0, 120);
+  if(scMode === 'text'){ const t = $('scTa').value.trim(); if(!t){ toast(Q.t('اكتب شي أول')); return; } data = textStoryData(t, scGi); cap = ''; }
+  if(!data) return; b.disabled = true;
   try{
-    const pr = push(R('stories')), data = pendStory;
-    await set(pr, clean({ by:me.name, byUser:me.username, uid:me.uid, t:Date.now(), cap:$('stCap').value.trim().slice(0, 120) }));
+    const pr = push(R('stories'));
+    await set(pr, clean({ by:me.name, byUser:me.username, uid:me.uid, t:Date.now(), cap }));
     try{ await set(R('storyMedia/' + pr.key), { d:data }); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
-    storyImg[pr.key] = data; $('stBg').classList.remove('show'); pendStory = null; toast(Q.t('انضافت القصة ✓')); burstAt(b, 40); stReset();
+    storyImg[pr.key] = data; burstAt(b, 40); closeComposer(); toast(Q.t('انضافت القصة ✓'));
   }catch(e){ toast(Q.t('ما انضافت القصة')); }
   finally{ b.disabled = false; }
-};
+}
+$('scGo').onclick = scPublish; $('scMine').onclick = scPublish;
 /* عارض القصص */
 const SV = { grp:null, i:0, raf:0, t0:0, rem:SDUR, dur:SDUR, vid:false, paused:false, tok:0 };
 const svRtl = () => document.documentElement.dir === 'rtl';
@@ -3025,7 +3112,8 @@ async function svShow(k){
   const vd = $('svVid'), isV = d.startsWith('data:video'); SV.vid = isV; SV.dur = SDUR; SV.rem = SDUR;
   if(isV){
     img.removeAttribute('src'); img.classList.remove('on'); vd.classList.remove('on');
-    vd.onloadeddata = () => { if(tok !== SV.tok) return; SV.dur = Math.min(Math.max((vd.duration || 5) * 1000, 2000), 9000); SV.rem = SV.dur; vd.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); vd.currentTime = 0; vd.play().catch(() => {}); svTick(tok); };
+    vd.onended = () => { if(tok === SV.tok) svNext(); };
+    vd.onloadeddata = () => { if(tok !== SV.tok) return; { const dd = vd.duration; SV.dur = isFinite(dd) && dd > 0 ? Math.min(Math.max(dd * 1000, 2000), 9000) : 6500; } SV.rem = SV.dur; vd.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); vd.currentTime = 0; vd.play().catch(() => {}); svTick(tok); };
     vd.onerror = () => { if(tok === SV.tok) svNext(); };
     vd.src = d; vd.load(); return;
   }
