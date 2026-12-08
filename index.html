@@ -634,38 +634,58 @@
   @keyframes svIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
   .sv > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
   .sv > img.on,.sv > video.on{opacity:1}
-  .scv{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;background:#07100c;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 calc(env(safe-area-inset-bottom,0px) + 10px);animation:svIn .3s cubic-bezier(.2,.9,.25,1) both}
-  .scbox{position:relative;flex:1;min-height:0;margin:0 0 12px;border-radius:26px;background:#000;overflow:hidden}
-  .scx{position:absolute;top:12px;inset-inline-start:12px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0;margin:0}
-  #scCamV{object-fit:cover}
-  #scCamV.mir{transform:scaleX(-1)}
-  .scaa{position:absolute;top:12px;inset-inline-end:12px;z-index:6;height:44px;min-width:44px;padding:0 14px;margin:0;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);width:auto}
-  .sccamerr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;line-height:1.9;padding:80px 34px}
-  .sccam{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 26px 26px;direction:ltr}
-  .scalb,.scflip{width:52px;height:52px;border-radius:15px;margin:0;padding:0;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.16);color:#fff;font-size:24px;display:grid;place-items:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .scflip{border-radius:50%;border:0;font-size:28px}
-  .scshut{--p:0;position:relative;width:82px;height:82px;border-radius:50%;margin:0;padding:0;border:0;background:conic-gradient(#ff3b30 calc(var(--p) * 1%),rgba(255,255,255,.55) 0);display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  .scshut i{display:block;width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid #000;transition:transform .2s,background .2s;box-sizing:border-box}
-  .scshut.rec i{transform:scale(.62);background:#ff3b30}
-  .scpick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:70px 22px 22px}
-  .scpick button{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:700;text-align:start;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .scpick button i{font-style:normal;font-size:26px;width:38px;text-align:center}
+  .scv{position:fixed;inset:0;z-index:310;background:#000;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);animation:svIn .3s cubic-bezier(.2,.9,.25,1) both}
+  .scbox{position:absolute;inset:0;overflow:hidden;background:#000}
   .scm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-  .sctext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 26px 90px;transition:background .3s}
-  .sctext textarea{width:100%;max-height:100%;background:none;border:0;outline:0;resize:none;color:#fff;font-size:30px;font-weight:800;text-align:center;line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,.35);margin:0;padding:0;box-shadow:none;font-family:inherit}
+  .scm.cv,#scCamV{object-fit:cover}
+  #scCamV.mir{transform:scaleX(-1)}
+  .sctop{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--st) + 10px) 14px 40px;background:linear-gradient(rgba(0,0,0,.5),transparent);pointer-events:none;transition:opacity .25s}
+  .sctop > *{pointer-events:auto}
+  .scg{width:46px;min-width:46px;height:46px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(30,30,30,.38);color:#fff;font-size:19px;font-weight:700;display:grid;place-items:center;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 4px 18px rgba(0,0,0,.3);transition:transform .15s,background .2s}
+  .scg:active{transform:scale(.9)}
+  .scg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .scflash svg{fill:currentColor;stroke:none}
+  .scflash:not(.on){color:rgba(255,255,255,.85)}
+  .scflash.on{background:#ffd60a;color:#1a1400;border-color:#ffd60a;box-shadow:0 0 22px rgba(255,214,10,.55)}
+  .scaa{width:auto;padding:0 18px;border-radius:99px}
+  .screcT{position:absolute;top:calc(var(--st) + 16px);left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;padding:7px 15px;border-radius:99px;background:rgba(255,59,48,.92);color:#fff;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:0 4px 18px rgba(255,59,48,.45)}
+  .screcT i{width:8px;height:8px;border-radius:50%;background:#fff;animation:recBlink 1s infinite}
+  @keyframes recBlink{50%{opacity:.25}}
+  .scv.rec .sctop,.scv.rec .scalb,.scv.rec .scflip{opacity:0;pointer-events:none}
+  .sccamerr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;line-height:1.9;padding:80px 34px}
+  .schint{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 134px);z-index:5;text-align:center;color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.7);pointer-events:none;transition:opacity .5s}
+  .schint.off{opacity:0}
+  .sccam{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:64px 30px calc(var(--sb) + 24px);direction:ltr;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+  .scalb,.scflip{width:54px;min-width:54px;height:54px;padding:0;margin:0;border-radius:16px;border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 4px 18px rgba(0,0,0,.3);transition:transform .15s,opacity .25s}
+  .scflip{border-radius:50%;border-color:rgba(255,255,255,.22);background:rgba(30,30,30,.38)}
+  .scalb svg,.scflip svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .scalb:active,.scflip:active{transform:scale(.9)}
+  .scflip:active svg{transform:rotate(180deg);transition:transform .3s}
+  .scshut{--p:0;position:relative;width:92px;min-width:92px;height:92px;border-radius:50%;margin:0;padding:0;border:0;background:transparent;display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:none}
+  .scshut::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff3b30 calc(var(--p) * 1%),rgba(255,255,255,.95) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))}
+  .scshut i{display:block;width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.2,.9,.25,1.2),background .2s,border-radius .2s}
+  .scshut:active i{transform:scale(.9)}
+  .scshut.rec i{transform:scale(.58);background:#ff3b30;border-radius:20px}
+  .scfl{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none;transition:opacity .18s}
+  .scfl.on{opacity:1}
+  .scfl.soft{opacity:.5;background:#fff3dc}
+  .scfl.blink{animation:scBlink .4s ease-out}
+  @keyframes scBlink{0%{opacity:.85}100%{opacity:0}}
+  .sctext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 80px) 26px calc(var(--sb) + 150px);transition:background .3s}
+  .sctext textarea{width:100%;max-height:100%;background:none;border:0;outline:0;resize:none;color:#fff;font-size:32px;font-weight:800;text-align:center;line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,.35);margin:0;padding:0;box-shadow:none;font-family:inherit}
   .sctext textarea::placeholder{color:rgba(255,255,255,.55)}
-  .scdots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:4}
+  .scdots{position:absolute;bottom:calc(var(--sb) + 96px);left:0;right:0;display:flex;justify-content:center;gap:11px;z-index:6}
   .scdots i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);transition:transform .2s}
   .scdots i.on{border-color:#fff;transform:scale(1.25)}
-  .sccap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:3}
+  .sccap{position:absolute;left:14px;right:14px;bottom:calc(var(--sb) + 96px);z-index:3}
+  .sccap input{width:100%;margin:0;background:rgba(20,20,20,.42);border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#fff;font-size:16px;padding:13px 20px;box-shadow:0 6px 24px rgba(0,0,0,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .sccap input::placeholder{color:rgba(255,255,255,.7)}
-  .sccap input{width:100%;margin:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;color:#fff;font-size:17px;padding:8px 2px;box-shadow:none}
-  .scproc{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;font-weight:700}
+  .scproc{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;font-weight:700}
   .scproc .bar{width:60%;height:6px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
   .scproc .bar b{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .2s}
-  .scbar{display:flex;gap:10px;padding:0 14px;align-items:center}
-  .scmine{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:54px;margin:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;border:0;font-weight:800;font-size:16px;padding:0 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .scsend{width:54px;height:54px;border-radius:50%;margin:0;padding:0;font-size:22px;display:grid;place-items:center;flex:none}
+  .scbar{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:10px;align-items:center;padding:50px 14px calc(var(--sb) + 14px);background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .scmine{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;margin:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.2);font-weight:800;font-size:16px;padding:0 14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .scsend{width:56px;height:56px;border-radius:50%;margin:0;padding:0;font-size:22px;display:grid;place-items:center;flex:none}
   .sv > video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
   .svl,.svr{position:absolute;top:70px;bottom:90px;width:50%}
   .svl{left:0} .svr{right:0}
@@ -1402,17 +1422,27 @@ apply();})();</script>
 <div class="scv hidden" id="sc">
   <div class="scbox">
     <video id="scCamV" class="scm" autoplay muted playsinline></video>
-    <button class="scx" id="scX" aria-label="إغلاق">✕</button>
-    <button class="scaa" id="scAa" aria-label="نص">Aa</button>
+    <div class="scfl" id="scFl"></div>
+    <div class="sctop">
+      <button class="scg" id="scX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="scg scflash" id="scFlash" aria-label="فلاش"><svg viewBox="0 0 24 24"><path d="M13.5 2L4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg></button>
+      <button class="scg scaa" id="scAa" aria-label="نص">Aa</button>
+    </div>
+    <div class="screcT hidden" id="scRecT"><i></i><span id="scRecS">0:00</span></div>
     <div class="sccamerr hidden" id="scCamErr" data-noi18n>ما قدرت أفتح الكاميرا 📷<br>اسمح للموقع بالكاميرا من إعدادات المتصفح، أو اختر من الألبوم</div>
-    <div class="sccam" id="scCamBar"><button class="scalb" id="scAlbum" aria-label="الألبوم">🖼</button><button class="scshut" id="scShut" aria-label="تصوير"><i></i></button><button class="scflip" id="scFlip" aria-label="قلب الكاميرا">⟲</button></div>
+    <div class="schint" id="scHint" data-noi18n>اضغط للصورة · اضغط مطوّلاً للفيديو</div>
+    <div class="sccam" id="scCamBar">
+      <button class="scalb" id="scAlbum" aria-label="الألبوم"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button>
+      <button class="scshut" id="scShut" aria-label="تصوير"><i></i></button>
+      <button class="scflip" id="scFlip" aria-label="قلب الكاميرا"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.5l1.7-2M20 20v-4.5h-4.5"/></svg></button>
+    </div>
     <div class="hidden" id="scMedia"><img id="stPrev" class="scm" alt=""><video id="stPrevV" class="scm" muted playsinline loop></video>
       <div class="sccap"><input id="stCap" maxlength="120" placeholder="أضف تعليق…" autocomplete="off"></div></div>
     <div class="sctext hidden" id="scTextBox"><textarea id="scTa" maxlength="140" rows="3" placeholder="اكتب شي…"></textarea></div>
     <div class="scdots hidden" id="scDots"></div>
     <div class="scproc hidden" id="stProc"><span data-noi18n>⏳ جاري تجهيز الفيديو…</span><div class="bar"><b id="stProcB"></b></div></div>
+    <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
   </div>
-  <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
 </div>
 <input type="file" id="stFile" accept="image/*,video/*" hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
@@ -2414,8 +2444,8 @@ async function shrink(file, maxSide, q, cover){
   }
   return c.toDataURL('image/jpeg', q);
 }
-async function fitPhoto(file){
-  for(const [s, q] of [[1200, .78], [1000, .7], [800, .64], [600, .58]]){ const d = await shrink(file, s, q); if(d.length <= 480000) return d; }
+async function fitPhoto(file, lim = 480000){
+  for(const [s, q] of (lim > 480000 ? [[1600, .82], [1400, .78]] : []).concat([[1200, .78], [1000, .7], [800, .64], [600, .58]])){ const d = await shrink(file, s, q); if(d.length <= lim) return d; }
   throw new Error('big');
 }
 async function fitVideo(file, onProg){
@@ -2429,7 +2459,7 @@ async function fitVideo(file, onProg){
     await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('read')); setTimeout(() => no(new Error('read')), 12000); });
     if(!v.videoWidth) throw new Error('read');
     const MAXS = 6, dur = Math.min(isFinite(v.duration) && v.duration > 0 ? v.duration : MAXS, MAXS);
-    const sc = Math.min(1, 400 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+    const sc = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
     const run = (bps, pass) => new Promise(async (ok, no) => {
       const chunks = []; let rec, done = false, lastT = -1, still = 0, iv = 0;
@@ -2456,11 +2486,11 @@ async function fitVideo(file, onProg){
       };
       draw();
     });
-    let bps = Math.min(500000, Math.floor(2432000 / dur)), blob = null;
-    for(let i = 0; i < 3; i++){ blob = await run(bps, i); if(blob.size > 0 && blob.size <= 380000) break; bps = Math.floor(bps * .6); }
+    let bps = Math.min(900000, Math.floor(4100000 / dur)), blob = null;
+    for(let i = 0; i < 3; i++){ blob = await run(bps, i); if(blob.size > 0 && blob.size <= 640000) break; bps = Math.floor(bps * .6); }
     if(!blob || !blob.size) throw new Error('read');
     if(onProg) onProg(1);
-    const d = await readURL(blob); if(d.length > 520000) throw new Error('big');
+    const d = await readURL(blob); if(d.length > 900000) throw new Error('big');
     return d;
   }finally{ URL.revokeObjectURL(url); v.pause(); v.removeAttribute('src'); v.remove(); }
 }
@@ -3050,24 +3080,29 @@ function textStoryData(text, gi){
   const lh = fs * 1.3, y0 = H / 2 - (lines.length - 1) * lh / 2; lines.forEach((l, i) => cx.fillText(l, W / 2, y0 + i * lh));
   let q = .9, d = cv.toDataURL('image/jpeg', q); while(d.length > 480000 && q > .4){ q -= .1; d = cv.toDataURL('image/jpeg', q); } return d;
 }
-let stTok = 0, scGi = 0, scMode = '', scStream = null, scFace = 'user', camTok = 0, scRec = null, scHold = 0, scDownAt = 0;
+let stTok = 0, scGi = 0, scMode = '', scStream = null, scFace = 'user', camTok = 0, scRec = null, scHold = 0, scDownAt = 0, scFlash = false, scHintT = 0;
+const SCMAXD = 900000;
 function scPaint(){ $('scTextBox').style.background = scBg(scGi); [...$('scDots').children].forEach((d, i) => d.classList.toggle('on', i === scGi)); }
-function camStop(){ camTok++; if(scRec){ scRec.done = true; try{ scRec.rec.stop(); }catch(_){} scRec = null; } clearTimeout(scHold); $('scShut').classList.remove('rec'); $('scShut').style.setProperty('--p', 0); if(scStream){ scStream.getTracks().forEach(t => { try{ t.stop(); }catch(_){} }); scStream = null; } const v = $('scCamV'); try{ v.pause(); }catch(_){} v.srcObject = null; }
+const scTrack = () => scStream && scStream.getVideoTracks()[0];
+const torchOK = () => { try{ const t = scTrack(); return !!(t && t.getCapabilities && t.getCapabilities().torch); }catch(_){ return false; } };
+async function setTorch(on){ const t = scTrack(); if(!t) return false; try{ await t.applyConstraints({ advanced:[{ torch:on }] }); return true; }catch(_){ return false; } }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function camStop(){ camTok++; if(scRec){ scRec.done = true; scRec.cancel = true; try{ scRec.rec.stop(); }catch(_){} scRec = null; } clearTimeout(scHold); $('sc').classList.remove('rec'); $('scRecT').classList.add('hidden'); $('scFl').className = 'scfl'; $('scShut').classList.remove('rec'); $('scShut').style.setProperty('--p', 0); if(scStream){ scStream.getTracks().forEach(t => { try{ t.stop(); }catch(_){} }); scStream = null; } const v = $('scCamV'); try{ v.pause(); }catch(_){} v.srcObject = null; }
 async function camStart(){
   camStop(); const tk = camTok, v = $('scCamV'), er = $('scCamErr'); er.classList.add('hidden');
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ er.classList.remove('hidden'); return; }
   try{
-    const st = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:scFace }, width:{ ideal:1080 }, height:{ ideal:1920 }, frameRate:{ ideal:24, max:30 } }, audio:false });
+    const st = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:scFace }, width:{ ideal:1080 }, height:{ ideal:1920 }, aspectRatio:{ ideal:9 / 16 }, frameRate:{ ideal:30, max:30 } }, audio:false });
     if(tk !== camTok || scMode !== 'cam'){ st.getTracks().forEach(t => t.stop()); return; }
     scStream = st; v.srcObject = st; v.classList.toggle('mir', scFace === 'user'); v.play().catch(() => {});
   }catch(e){ if(tk === camTok) er.classList.remove('hidden'); }
 }
 function scView(mode){
-  const was = scMode; scMode = mode;
-  $('scCamV').classList.toggle('hidden', mode !== 'cam'); $('scCamBar').classList.toggle('hidden', mode !== 'cam'); $('scAa').classList.toggle('hidden', mode !== 'cam');
+  scMode = mode;
+  ['scCamV', 'scCamBar', 'scAa', 'scFlash', 'scHint'].forEach(id => $(id).classList.toggle('hidden', mode !== 'cam'));
   if(mode !== 'cam'){ camStop(); $('scCamErr').classList.add('hidden'); }
   $('scMedia').classList.toggle('hidden', mode !== 'media'); $('scTextBox').classList.toggle('hidden', mode !== 'text'); $('scDots').classList.toggle('hidden', mode !== 'text'); $('scBar').classList.toggle('hidden', mode === 'cam');
-  if(mode === 'cam') camStart();
+  if(mode === 'cam'){ const h = $('scHint'); h.classList.remove('off'); clearTimeout(scHintT); scHintT = setTimeout(() => h.classList.add('off'), 4500); camStart(); }
   if(mode === 'text'){ scPaint(); setTimeout(() => { try{ $('scTa').focus(); }catch(_){} }, 60); }
 }
 function stReset(){
@@ -3083,7 +3118,13 @@ $('scX').onclick = () => { if(scMode === 'cam') closeComposer(); else { stReset(
 $('scAa').onclick = () => scView('text');
 $('scAlbum').onclick = () => $('stFile').click();
 $('scFlip').onclick = () => { scFace = scFace === 'user' ? 'environment' : 'user'; camStart(); };
+$('scFlash').onclick = () => {
+  scFlash = !scFlash; $('scFlash').classList.toggle('on', scFlash);
+  if(scFlash && scFace === 'environment' && !torchOK()) toast(Q.t('فلاش الكاميرا الخلفية ما يدعمه Safari بالآيفون، يشتغل بالأندرويد وبالكاميرا الأمامية'));
+};
 $('scTextBox').onclick = e => { if(e.target.id === 'scTa') return; scGi = (scGi + 1) % SGRAD.length; scPaint(); };
+$('stPrev').addEventListener('load', e => e.target.classList.toggle('cv', e.target.naturalWidth / e.target.naturalHeight < .8));
+$('stPrevV').addEventListener('loadedmetadata', e => e.target.classList.toggle('cv', e.target.videoWidth / e.target.videoHeight < .8));
 function scShown(d, isV){
   const pv = $('stPrevV'), pi = $('stPrev'); stReset(); pendStory = d; scView('media');
   if(isV){ pi.classList.add('hidden'); pv.classList.remove('hidden'); pv.src = d; pv.play().catch(() => {}); }
@@ -3091,45 +3132,59 @@ function scShown(d, isV){
 }
 function snapPhoto(){
   const v = $('scCamV'); if(!v.videoWidth) return;
-  let sc = Math.min(1, 1080 / Math.max(v.videoWidth, v.videoHeight)), d = '';
-  for(let i = 0; i < 4; i++){
-    const cv = document.createElement('canvas'); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc); cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
-    d = cv.toDataURL('image/jpeg', .8); if(d.length <= 480000) break; sc *= .75;
+  $('scFl').classList.remove('blink'); void $('scFl').offsetWidth; $('scFl').classList.add('blink'); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){}
+  let d = '';
+  outer: for(const sc0 of [1, .85, .7]){
+    const sc = Math.min(1, 1920 / Math.max(v.videoWidth, v.videoHeight)) * sc0, cv = document.createElement('canvas'); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc); cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
+    for(const q of [.88, .8, .72, .64]){ d = cv.toDataURL('image/jpeg', q); if(d.length <= SCMAXD - 20000) break outer; }
   }
-  if(d.length > 480000){ toast(Q.t('الصورة كبيرة')); return; }
+  if(d.length > SCMAXD - 20000){ toast(Q.t('الصورة كبيرة')); return; }
   scShown(d, false);
 }
-function startRec(){
+async function shoot(){
+  const fl = $('scFl');
+  if(scFlash){
+    if(torchOK()){ await setTorch(true); await wait(380); snapPhoto(); setTorch(false); return; }
+    if(scFace === 'user'){ fl.className = 'scfl on'; await wait(320); snapPhoto(); fl.className = 'scfl'; return; }
+  }
+  snapPhoto();
+}
+async function startRec(){
   const v = $('scCamV'); if(!v.videoWidth || scRec) return;
   const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => { try{ return window.MediaRecorder && MediaRecorder.isTypeSupported(m); }catch(_){ return false; } });
   if(!mime || !HTMLCanvasElement.prototype.captureStream){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
-  const sc = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+  const sc = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d'), chunks = [], tk = camTok;
-  let rec; try{ rec = new MediaRecorder(cv.captureStream(20), { mimeType:mime, videoBitsPerSecond:320000 }); }catch(_){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
-  const R0 = scRec = { rec, t0: performance.now(), done:false };
+  let rec; try{ rec = new MediaRecorder(cv.captureStream(24), { mimeType:mime, videoBitsPerSecond:700000 }); }catch(_){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
+  const R0 = scRec = { rec, t0: 0, done:false, torch:false };
+  if(scFlash){ if(torchOK()) R0.torch = await setTorch(true); else if(scFace === 'user') $('scFl').className = 'scfl soft'; }
+  if(R0.done || tk !== camTok){ if(R0.torch) setTorch(false); return; }
   rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
   rec.onstop = async () => {
     if(R0.cancel || tk !== camTok) return;
-    try{ const d = await readURL(new Blob(chunks, { type:mime.split(';')[0] })); if(d.length > 520000){ toast(Q.t('الفيديو كبير، جرّب أقصر')); return; } scShown(d, true); }
+    try{ const d = await readURL(new Blob(chunks, { type:mime.split(';')[0] })); if(d.length > SCMAXD){ toast(Q.t('الفيديو كبير، جرّب أقصر')); return; } scShown(d, true); }
     catch(_){ toast(Q.t('ما قدرت أجهّز الفيديو')); }
   };
-  rec.start(250); $('scShut').classList.add('rec');
+  R0.t0 = performance.now(); rec.start(250); $('scShut').classList.add('rec'); $('sc').classList.add('rec'); $('scRecT').classList.remove('hidden'); $('scHint').classList.add('off');
   const draw = () => {
     if(R0.done || tk !== camTok) return;
-    cx.drawImage(v, 0, 0, W, H); const p = (performance.now() - R0.t0) / 6000; $('scShut').style.setProperty('--p', Math.min(100, p * 100));
+    cx.drawImage(v, 0, 0, W, H); const el = performance.now() - R0.t0, p = el / 6000; $('scShut').style.setProperty('--p', Math.min(100, p * 100));
+    const sec = Math.floor(el / 1000); $('scRecS').textContent = '0:0' + Math.min(6, sec);
     if(p >= 1){ stopRec(); return; } requestAnimationFrame(draw);
   };
   draw();
 }
 function stopRec(){
-  const r = scRec; if(!r || r.done) return; r.done = true; scRec = null; $('scShut').classList.remove('rec'); $('scShut').style.setProperty('--p', 0);
-  if(performance.now() - r.t0 < 700){ r.cancel = true; try{ r.rec.stop(); }catch(_){} snapPhoto(); return; }
+  const r = scRec; if(!r || r.done) return; r.done = true; scRec = null;
+  $('scShut').classList.remove('rec'); $('scShut').style.setProperty('--p', 0); $('sc').classList.remove('rec'); $('scRecT').classList.add('hidden'); $('scRecS').textContent = '0:00'; $('scFl').className = 'scfl';
+  if(r.torch) setTorch(false);
+  if(!r.t0 || performance.now() - r.t0 < 700){ r.cancel = true; try{ r.rec.stop(); }catch(_){} snapPhoto(); return; }
   try{ r.rec.stop(); }catch(_){}
 }
 (function(){
   const sh = $('scShut');
   sh.addEventListener('pointerdown', e => { e.preventDefault(); try{ sh.setPointerCapture(e.pointerId); }catch(_){} scDownAt = performance.now(); clearTimeout(scHold); scHold = setTimeout(startRec, 350); });
-  const up = () => { clearTimeout(scHold); if(scRec) stopRec(); else if(scDownAt && performance.now() - scDownAt < 360) snapPhoto(); scDownAt = 0; };
+  const up = () => { clearTimeout(scHold); if(scRec) stopRec(); else if(scDownAt && performance.now() - scDownAt < 360) shoot(); scDownAt = 0; };
   sh.addEventListener('pointerup', up); sh.addEventListener('pointercancel', () => { clearTimeout(scHold); if(scRec){ scRec.cancel = true; stopRec(); } scDownAt = 0; });
   sh.addEventListener('contextmenu', e => e.preventDefault());
 })();
@@ -3142,7 +3197,7 @@ async function scLoad(f){
       const d = await fitVideo(f, p => { if(tk === stTok) $('stProcB').style.width = Math.round(p * 100) + '%'; }); if(tk !== stTok) return;
       pendStory = d; pv.src = d; pv.classList.remove('hidden'); pv.play().catch(() => {});
     }else{
-      const d = await fitPhoto(f); if(tk !== stTok) return;
+      const d = await fitPhoto(f, 880000); if(tk !== stTok) return;
       pendStory = d; pi.src = d; pi.classList.remove('hidden');
     }
   }catch(err){
