@@ -686,6 +686,14 @@
   .chatlist.tsr .tmx{left:calc(100% + var(--off,40px));right:auto}
   .chatlist.tsa > .cmsg,.chatlist.tsa > .mrow{transform:translateX(calc(var(--ts,0px) * var(--sd,1)));transition:transform .28s cubic-bezier(.2,.9,.25,1)}
   .chatlist.tsa.tsd > .cmsg,.chatlist.tsa.tsd > .mrow{transition:none}
+  .bdgrow{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;min-height:0}
+  .bdgrow:empty{display:none}
+  .bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:99px;font-size:12.5px;font-weight:800;letter-spacing:.2px;line-height:1.3;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+  .bdg.gold{background:linear-gradient(135deg,#ffe38a,#d9a52b 55%,#b98414);color:#3a2600}
+  .bdg.red{background:linear-gradient(135deg,#ff6a5e,#d1202b 60%,#8f0c17);color:#fff}
+  .bdg.mix{background:linear-gradient(110deg,#ffd75e,#e8903a 45%,#d1202b);color:#fff;text-shadow:0 1px 2px rgba(80,0,0,.45);box-shadow:0 2px 14px rgba(209,32,43,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+  .bdg.sm{font-size:10px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+  #pBadgeBtn{width:auto;margin:0;padding:3px 12px;font-size:12px}
   #chatList:not(.names) .cmsg .who{display:none}
   #chatList.names .cmsg .who{animation:arIn .28s both}
   .seen{align-self:flex-end;font-size:11px;font-weight:700;opacity:.65;padding:0 6px;margin-top:-2px}
@@ -1285,6 +1293,7 @@ apply();})();</script>
     </div>
     <h2 class="st-title" id="pName" style="margin-top:8px"></h2>
     <p class="sub" id="pUser" style="direction:ltr;margin-bottom:8px"></p>
+    <div class="bdgrow" id="pBadgeRow"><span id="pBadge"></span><button class="ghost hidden" id="pBadgeBtn" data-noi18n>🏅 لقب</button></div>
     <p class="bio" id="pBio"></p>
     <div class="stats">
       <div><b id="stF">0</b><span>المتابِعون</span></div>
@@ -2196,14 +2205,14 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 const R = p => ref(db, p);
-let saveOff = null, saveSet = {}, profMode = 'posts', savedPosts = {}, likesReady = false, rescoreNow = true, trendScore = {}, followOff = null, followSet = {}, chatOff = null, homeMode = 'trend', cmtOffs = new Set(), blocksOff = null, blockSet = {}, songsOff = null, postsOff = null, likesOff = null, clipsOff = null, me = null, isAdmin = false, dir = null, picked = null, inboxOff = null, inboxN = -1, welcomed = false;
+let saveOff = null, saveSet = {}, profMode = 'posts', savedPosts = {}, likesReady = false, rescoreNow = true, trendScore = {}, followOff = null, followSet = {}, chatOff = null, homeMode = 'trend', cmtOffs = new Set(), blocksOff = null, blockSet = {}, songsOff = null, postsOff = null, likesOff = null, clipsOff = null, me = null, isAdmin = false, badgeData = {}, badgesOff = null, dir = null, picked = null, inboxOff = null, inboxN = -1, welcomed = false;
 const HANDLE = /^[a-z0-9_]{3,20}$/;
 const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.test(x)) : HANDLE.test(x);
 
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [badgesOff, storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); badgesOff = storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; badgeData = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -2276,7 +2285,7 @@ async function route(user){
       $('banInfo').textContent = b === -1 ? 'الحظر دائم.' : 'ينتهي الحظر في ' + new Date(b).toLocaleDateString(Q.loc());
       show('s-banned'); return;
     }
-    flashGo(); openHome(true);
+    subBadges(); flashGo(); openHome(true);
   }catch(e){ show('s-auth'); $('authErr').textContent = 'صار خطأ، حدّث الصفحة وجرّب'; }
 }
 
@@ -3010,11 +3019,40 @@ async function folCount(uid){
     if(profUid === uid){ $('stF').textContent = a.size; $('stG').textContent = b.size; }
   }catch(_){}
 }
+const BKS = { gold:1, red:1, mix:1 };
+function badgeEl(uid, small){ const b = badgeData[uid]; if(!b || !b.t) return null; const e = mk('span', 'bdg ' + (BKS[b.k] ? b.k : 'gold') + (small ? ' sm' : ''), '✦ ' + b.t); e.setAttribute('data-noi18n', ''); return e; }
+function paintBadges(){
+  const box = $('pBadge'); if(box && profUid){ box.textContent = ''; const e = badgeEl(profUid); if(e) box.append(e); }
+  if(chatOff && curScreen === 's-chat') paintChat();
+}
+function subBadges(){
+  if(badgesOff) return;
+  badgesOff = onValue(R('badges'), snap => {
+    badgeData = snap.val() || {}; paintBadges();
+    if(isAdmin && me && !badgeData[me.uid]){
+      let done = ''; try{ done = localStorage.getItem('qasi_bdg0') || ''; }catch(_){}
+      if(!done){ try{ localStorage.setItem('qasi_bdg0', '1'); }catch(_){} set(R('badges/' + me.uid), { t:'ادمن', k:'mix' }).catch(() => {}); }
+    }
+  }, () => {});
+}
+function badgeMenu(uid){
+  const put = (t, k) => set(R('badges/' + uid), { t, k }).then(() => toast('تم ✓')).catch(() => toast('ما تم'));
+  openMenu([
+    ['✦ ادمن (ذهبي وأحمر)', () => put('ادمن', 'mix')],
+    ['✦ مشرف (ذهبي)', () => put('مشرف', 'gold')],
+    ['✦ مميز (أحمر)', () => put('مميز', 'red')],
+    ['✏️ لقب مخصص…', () => {
+      const t = String(prompt('اكتب اللقب (لين 18 حرف)') || '').trim().slice(0, 18); if(!t) return;
+      setTimeout(() => openMenu([['ذهبي', () => put(t, 'gold')], ['أحمر', () => put(t, 'red')], ['ذهبي وأحمر', () => put(t, 'mix')]]), 120);
+    }],
+    ...(badgeData[uid] ? [['✖ إزالة اللقب', () => set(R('badges/' + uid), null).then(() => toast('انشال ✓')).catch(() => toast('ما تم')), true]] : [])
+  ]);
+}
 async function openProfile(uid){
   if(!uid) return;
   if(curScreen && curScreen !== 's-profile') profFrom = curScreen;
   profUid = uid;
-  show('s-profile');
+  show('s-profile'); paintBadges(); $('pBadgeBtn').classList.toggle('hidden', !isAdmin); $('pBadgeBtn').onclick = () => badgeMenu(uid);
   $('pName').textContent = ''; $('pUser').textContent = ''; $('pPill').textContent = ''; $('pBio').textContent = ''; $('pAvBox').textContent = ''; $('pCount').textContent = ''; $('stF').textContent = $('stG').textContent = $('stP').textContent = '0'; profMode = 'posts'; savedPosts = {}; setPTab();
   $('pBanner').style.backgroundImage = ''; $('pPosts').textContent = ''; profNodes = {}; profPosts = {};
   $('pEdit').classList.toggle('hidden', uid !== me.uid); $('pGear').classList.toggle('hidden', uid !== me.uid); $('fab').classList.toggle('hidden', uid !== me.uid); $('pMsg').classList.toggle('hidden', uid === me.uid); $('pBlock').classList.toggle('hidden', uid === me.uid); $('pFollow').classList.toggle('hidden', uid === me.uid); $('pFol').textContent = ''; $('pTabSaved').classList.toggle('hidden', uid !== me.uid); $('pRep').classList.toggle('hidden', uid === me.uid);
@@ -4186,7 +4224,7 @@ function paintChat(){
   if(!es.length) l.append(mk('p', 'small', 'ما في رسائل لهلق، ابدأ إنت 👋'));
   es.forEach(([k, c], i) => {
     const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : '') + (chatSeen && !chatSeen.has(k) ? ' new' : ''));
-    const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid);
+    const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid); { const bd = badgeEl(c.uid, true); if(bd) w.append(bd); }
     const cb = mk('div', 'cb');
     const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); if(cb.childNodes.length) m.append(cb); m.append(tmEl(c.t));
     { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, true)); }
