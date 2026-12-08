@@ -1367,7 +1367,7 @@ apply();})();</script>
 </div></div>
 <div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
 <div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
-<input type="file" id="stF" accept="image/*" hidden>
+<input type="file" id="stFile" accept="image/*" hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
 <div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
@@ -2922,10 +2922,10 @@ function renderStories(){
     const t = mk('div', 'stt'); t.style.setProperty('--i', i);
     const w = mk('div', 'stwrap'), ring = mk('div', 'string' + (!grp ? ' none' : grp.items.every(([id]) => sn[id]) ? ' seen' : ''));
     ring.append(avatarEl(uid, name, 'lg')); w.append(ring);
-    if(isMe){ const pl = mk('div', 'stplus', '+'); pl.onclick = e => { e.stopPropagation(); $('stF').click(); }; w.append(pl); }
+    if(isMe){ const pl = mk('div', 'stplus', '+'); pl.onclick = e => { e.stopPropagation(); $('stFile').click(); }; w.append(pl); }
     const lb = mk('span', '', isMe ? 'قصتك' : name); if(!isMe) lb.setAttribute('data-noi18n', '');
     t.append(w, lb);
-    t.onclick = () => { if(grp) openStory(grp); else if(isMe) $('stF').click(); };
+    t.onclick = () => { if(grp) openStory(grp); else if(isMe) $('stFile').click(); };
     return t;
   };
   let i = 0; row.append(tile(me.uid, me.name, mine, true, i++));
@@ -2944,7 +2944,7 @@ async function delStory(id, quiet){
   try{ await set(R('storyMedia/' + id), null).catch(() => {}); await set(R('stories/' + id), null); delete storyImg[id]; }catch(_){ if(!quiet) toast(Q.t('ما انحذفت')); }
 }
 /* إضافة قصة */
-$('stF').onchange = async e => {
+$('stFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if(!f) return;
   try{ pendStory = await fitPhoto(f); $('stPrev').src = pendStory; $('stCap').value = ''; $('stBg').classList.add('show'); }
   catch(_){ toast(Q.t('ما قدرت أقرأ الصورة')); }
