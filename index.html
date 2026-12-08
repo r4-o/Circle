@@ -482,8 +482,8 @@
   @keyframes quoteIn{0%{opacity:0;transform:translateY(-10px) scaleY(.5)}100%{opacity:1;transform:none}}
   @keyframes repIn{0%{opacity:0;transform:translateY(34px) scale(.9)}60%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
   @keyframes rplPulse{0%{box-shadow:0 0 0 0 rgba(var(--ac),.8)}100%{box-shadow:0 0 0 16px rgba(var(--ac),0)}}
-  .cmsg.new.mine{animation:flyMine .65s cubic-bezier(.2,.9,.25,1.05) both}
-  .cmsg.new:not(.mine){animation:flyTheirs .65s cubic-bezier(.2,.9,.25,1.05) both}
+  .cmsg.new.mine{animation:flyMine .65s cubic-bezier(.2,.9,.25,1.05) backwards}
+  .cmsg.new:not(.mine){animation:flyTheirs .65s cubic-bezier(.2,.9,.25,1.05) backwards}
   .cmsg.new .quote{transform-origin:top;animation:quoteIn .5s .3s cubic-bezier(.2,1.2,.4,1) both}
   .cmsg.rpl{animation:rplPulse .7s ease-out}
   .cmsg.gone,.citem.gone{animation:msgOut .3s ease-in forwards;overflow:hidden;pointer-events:none}
@@ -673,6 +673,11 @@
   .pvtop{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:700}
   .pvtop span{flex:1;opacity:.85}
   .pvtop button{width:38px;height:38px;padding:0;margin:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;border:0;font-size:16px}
+  .pvwm{position:absolute;inset:0;pointer-events:none;opacity:.5;background-repeat:repeat}
+  .pvlock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;text-align:center;font-weight:700;pointer-events:none}
+  .pvlock b{font-size:54px}
+  .pvcv{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+  .pv.hold img{visibility:visible}
   @media print{.pv{display:none !important}}
   #thList,#chatList{overflow-x:hidden;touch-action:pan-y;--ts:0px;--tp:0}
   #thList .cmsg,#chatList .cmsg{position:relative}
@@ -1353,7 +1358,7 @@ apply();})();</script>
 <div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
 <input type="file" id="stF" accept="image/*" hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
-<div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
+<div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
 <div class="sheetbg" id="nickBg"><div class="sheet"><h3>الأسماء المستعارة</h3><p class="small">اسم مستعار للشخص</p><input id="nickIn" maxlength="20" placeholder="اكتب اسم مستعار…" autocomplete="off"><button id="nickSave">حفظ</button><button class="ghost" id="nickClear">إزالة الاسم</button><button class="ghost" id="nickCancel">إلغاء</button></div></div>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -1447,6 +1452,7 @@ apply();})();</script>
 تم ✓|Done ✓|Listo ✓|Terminé ✓|完成 ✓|हो गया ✓|Pronto ✓|Готово ✓
 حذف حسابي|Delete my account|Eliminar mi cuenta|Supprimer mon compte|删除我的账号|मेरा खाता हटाएँ|Excluir minha conta|Удалить аккаунт
 حسابك محظور|Your account is banned|Tu cuenta está bloqueada|Ton compte est banni|你的账号已被封禁|आपका खाता प्रतिबंधित है|Sua conta está banida|Ваш аккаунт заблокирован
+اضغط مطولاً عشان تشوف الصورة|Press and hold to view the photo|Mantén pulsado para ver la foto|Maintiens pour voir la photo|按住查看照片|फ़ोटो देखने के लिए दबाए रखें|Segure para ver a foto|Удерживай, чтобы увидеть фото
 أرسل صورة|Send a photo|Enviar una foto|Envoyer une photo|发送照片|फ़ोटो भेजें|Enviar uma foto|Отправить фото
 مرة واحدة فقط|View once|Ver una vez|Voir une fois|仅查看一次|सिर्फ़ एक बार देखें|Ver uma vez|Один просмотр
 تختفي بعد ما يشوفها الشخص ولا تنحفظ|Disappears after they view it and isn't saved|Desaparece tras verla y no se guarda|Disparaît après visionnage, non enregistrée|对方查看后消失，不会保存|देखने के बाद गायब हो जाती है, सेव नहीं होती|Some depois de vista e não é salva|Исчезает после просмотра и не сохраняется
@@ -3468,9 +3474,45 @@ function picBody(m){
   w.append(im); w.onclick = () => openPic(m);
   return w;
 }
-function showPv(d, once){ $('pvImg').src = d; $('pvHint').textContent = once ? Q.t('مرة واحدة · تختفي بعد ما تسكرها') : ''; $('pv').classList.remove('hidden'); }
-function closePv(){ if($('pv').classList.contains('hidden')) return; $('pv').classList.add('hidden'); $('pvImg').removeAttribute('src'); }
-$('pvX').onclick = closePv; $('pv').onclick = closePv;
+let pvHold = null;
+function pvMark(){
+  const t = (me && me.name ? me.name : '') + ' · ' + new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+  const esc = t.replace(/[<>&]/g, ''), svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="130"><text x="14" y="70" fill="white" fill-opacity=".55" font-size="15" font-family="sans-serif" font-weight="700" transform="rotate(-24 110 65)">' + esc + '</text></svg>';
+  $('pvWm').style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+}
+function showPv(d, once, mid){
+  const im = $('pvImg'); pvMark();
+  if(once){ pvHold = { mid, d, used:false }; im.removeAttribute('src'); im.style.visibility = 'hidden'; $('pvLockT').textContent = Q.t('اضغط مطولاً عشان تشوف الصورة'); $('pvLock').classList.remove('hidden'); $('pvHint').textContent = Q.t('مرة واحدة · تختفي بعد ما تسكرها'); }
+  else { pvHold = null; $('pvLock').classList.add('hidden'); im.style.visibility = ''; im.src = d; $('pvHint').textContent = ''; }
+  $('pv').classList.remove('hidden');
+}
+let pvRaf = 0;
+function pvStop(){ cancelAnimationFrame(pvRaf); pvRaf = 0; const c = $('pvCv'); c.style.display = 'none'; c.width = 0; c.height = 0; }
+function pvFlicker(d){
+  const im = new Image();
+  im.onload = () => {
+    if(!pvHold) return;
+    const w = im.naturalWidth, h = im.naturalHeight, cv = $('pvCv'), ctx = cv.getContext('2d'); cv.width = w; cv.height = h;
+    const o = document.createElement('canvas'); o.width = w; o.height = h; const g = o.getContext('2d'); g.drawImage(im, 0, 0);
+    const sd = g.getImageData(0, 0, w, h), A = new ImageData(w, h), B = new ImageData(w, h), n = w * h;
+    for(let i = 0; i < n; i++){ const k = i * 4, t = Math.random() < .5 ? A : B; t.data[k] = sd.data[k]; t.data[k + 1] = sd.data[k + 1]; t.data[k + 2] = sd.data[k + 2]; t.data[k + 3] = 255; }
+    const ca = document.createElement('canvas'), cb = document.createElement('canvas'); ca.width = cb.width = w; ca.height = cb.height = h;
+    ca.getContext('2d').putImageData(A, 0, 0); cb.getContext('2d').putImageData(B, 0, 0);
+    cv.style.display = 'block'; ctx.globalCompositeOperation = 'copy'; let f = 0;
+    const loop = () => { if(!pvHold) return; ctx.drawImage(f ? ca : cb, 0, 0); f ^= 1; pvRaf = requestAnimationFrame(loop); };
+    loop();
+  };
+  im.src = d;
+}
+function closePv(){ if($('pv').classList.contains('hidden')) return; pvStop(); $('pv').classList.add('hidden'); $('pvImg').removeAttribute('src'); $('pvImg').style.visibility = ''; $('pvLock').classList.add('hidden'); pvHold = null; }
+$('pvX').onclick = e => { e.stopPropagation(); closePv(); };
+$('pv').onclick = () => { if(!pvHold) closePv(); };
+$('pv').addEventListener('pointerdown', e => {
+  if(!pvHold || pvHold.used || e.target.closest('#pvX')) return;
+  const h = pvHold; h.used = true; $('pvLock').classList.add('hidden'); const dd = h.d; h.d = null; pvFlicker(dd);
+  set(R('dmMedia/' + h.mid + '/v'), true).catch(() => {}); set(R('dmMedia/' + h.mid + '/d'), null).catch(() => {}); dmV[h.mid] = true; renderThread(false);
+});
+['pointerup', 'pointercancel'].forEach(k => $('pv').addEventListener(k, () => { if(pvHold && pvHold.used) closePv(); }));
 document.addEventListener('visibilitychange', () => { if(document.hidden) closePv(); });
 window.addEventListener('pagehide', closePv); window.addEventListener('blur', closePv);
 document.addEventListener('contextmenu', e => { if(e.target.closest && e.target.closest('.pv,.picw')) e.preventDefault(); });
@@ -3482,11 +3524,9 @@ async function openPic(m){
       const sn = await get(R('dmMedia/' + mid)); if(!sn.exists()){ dmV[mid] = 'gone'; renderThread(false); return; }
       const val = sn.val(); d = val.d;
       if(val.v || !d){ dmV[mid] = true; renderThread(false); return; }
-      await Promise.all([set(R('dmMedia/' + mid + '/v'), true).catch(() => {}), set(R('dmMedia/' + mid + '/d'), null)]);
-      dmV[mid] = true; renderThread(false);
     } else if(!d) d = await getPic(mid);
     if(!d){ toast(Q.t('ما انفتحت الصورة')); return; }
-    showPv(d, m.once);
+    showPv(d, m.once, mid);
   }catch(e){ toast(Q.t('ما انفتحت الصورة')); }
 }
 $('thPic').onclick = () => { if(peerNow) $('thPicF').click(); };
