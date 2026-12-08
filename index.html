@@ -3130,12 +3130,17 @@ function scShown(d, isV){
   if(isV){ pi.classList.add('hidden'); pv.classList.remove('hidden'); pv.src = d; pv.play().catch(() => {}); }
   else { pv.classList.add('hidden'); pi.classList.remove('hidden'); pi.src = d; }
 }
+function scCrop(v){
+  const r = v.getBoundingClientRect(), A = r.width > 50 && r.height > 50 ? r.width / r.height : 9 / 16, vw = v.videoWidth, vh = v.videoHeight;
+  let sw = vw, sh = vh; if(vw / vh > A) sw = vh * A; else sh = vw / A;
+  return { sx:(vw - sw) / 2, sy:(vh - sh) / 2, sw, sh };
+}
 function snapPhoto(){
   const v = $('scCamV'); if(!v.videoWidth) return;
   $('scFl').classList.remove('blink'); void $('scFl').offsetWidth; $('scFl').classList.add('blink'); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){}
   let d = '';
   outer: for(const sc0 of [1, .85, .7]){
-    const sc = Math.min(1, 1920 / Math.max(v.videoWidth, v.videoHeight)) * sc0, cv = document.createElement('canvas'); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc); cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
+    const c = scCrop(v), sc = Math.min(1, 1920 / Math.max(c.sw, c.sh)) * sc0, cv = document.createElement('canvas'); cv.width = Math.round(c.sw * sc); cv.height = Math.round(c.sh * sc); cv.getContext('2d').drawImage(v, c.sx, c.sy, c.sw, c.sh, 0, 0, cv.width, cv.height);
     for(const q of [.88, .8, .72, .64]){ d = cv.toDataURL('image/jpeg', q); if(d.length <= SCMAXD - 20000) break outer; }
   }
   if(d.length > SCMAXD - 20000){ toast(Q.t('الصورة كبيرة')); return; }
@@ -3153,7 +3158,7 @@ async function startRec(){
   const v = $('scCamV'); if(!v.videoWidth || scRec) return;
   const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => { try{ return window.MediaRecorder && MediaRecorder.isTypeSupported(m); }catch(_){ return false; } });
   if(!mime || !HTMLCanvasElement.prototype.captureStream){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
-  const sc = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+  const c = scCrop(v), sc = Math.min(1, 640 / Math.max(c.sw, c.sh)), W = Math.max(2, Math.round(c.sw * sc / 2) * 2), H = Math.max(2, Math.round(c.sh * sc / 2) * 2);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d'), chunks = [], tk = camTok;
   let rec; try{ rec = new MediaRecorder(cv.captureStream(24), { mimeType:mime, videoBitsPerSecond:700000 }); }catch(_){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
   const R0 = scRec = { rec, t0: 0, done:false, torch:false };
@@ -3168,7 +3173,7 @@ async function startRec(){
   R0.t0 = performance.now(); rec.start(250); $('scShut').classList.add('rec'); $('sc').classList.add('rec'); $('scRecT').classList.remove('hidden'); $('scHint').classList.add('off');
   const draw = () => {
     if(R0.done || tk !== camTok) return;
-    cx.drawImage(v, 0, 0, W, H); const el = performance.now() - R0.t0, p = el / 6000; $('scShut').style.setProperty('--p', Math.min(100, p * 100));
+    cx.drawImage(v, c.sx, c.sy, c.sw, c.sh, 0, 0, W, H); const el = performance.now() - R0.t0, p = el / 6000; $('scShut').style.setProperty('--p', Math.min(100, p * 100));
     const sec = Math.floor(el / 1000); $('scRecS').textContent = '0:0' + Math.min(6, sec);
     if(p >= 1){ stopRec(); return; } requestAnimationFrame(draw);
   };
