@@ -681,11 +681,13 @@
   @media print{.pv{display:none !important}}
   #thList,#chatList{overflow-x:hidden;touch-action:pan-y;--ts:0px;--tp:0}
   #thList .cmsg,#chatList .cmsg{position:relative}
-  .tmx{position:absolute;top:50%;margin-top:-8px;line-height:16px;font-size:11.5px;font-weight:700;opacity:calc(var(--tp,0) * .75);white-space:nowrap;pointer-events:none;color:var(--text);transform:none}
+  .tmx{position:absolute;top:50%;margin-top:-8px;width:56px;text-align:center;line-height:16px;font-size:11.5px;font-weight:700;opacity:calc(var(--tp,0) * .75);white-space:nowrap;pointer-events:none;color:var(--text);transform:none}
   html.ltr .tmx{left:calc(100% + var(--off,40px))}
   html:not(.ltr) .tmx{right:calc(100% + var(--off,40px))}
   .chatlist.tsa > .cmsg,.chatlist.tsa > .mrow{transform:translateX(calc(var(--ts,0px) * var(--dx)));transition:transform .28s cubic-bezier(.2,.9,.25,1)}
   .chatlist.tsa.tsd > .cmsg,.chatlist.tsa.tsd > .mrow{transition:none}
+  #chatList:not(.names) .cmsg .who{display:none}
+  #chatList.names .cmsg .who{animation:arIn .28s both}
   .seen{align-self:flex-end;font-size:11px;font-weight:700;opacity:.65;padding:0 6px;margin-top:-2px}
   .swic{position:absolute;left:-44px;top:50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--w),.18);color:var(--text);font-style:normal;font-size:17px;font-weight:800;opacity:0;pointer-events:none;transform:translateY(-50%);transition:background .15s,color .15s}
   .swic.swr{left:auto;right:-44px}
@@ -3315,7 +3317,7 @@ function subSeen(){
 }
 function pushSeen(peer, t){
   if(!peer || !t || (seenW[peer] || 0) >= t || document.hidden) return; seenW[peer] = t;
-  set(R('rseen/' + peer + '/' + me.uid), Math.max(Date.now(), t)).catch(() => {});
+  set(R('rseen/' + peer + '/' + me.uid), Math.max(Date.now(), t)).catch(e => { try{ console.warn('rseen write failed', e && e.code); }catch(_){} });
 }
 function subMail(){
   subPrefs(); subChatLast(); subSeen();
@@ -4144,7 +4146,7 @@ const msgSg = m => { const l = m.closest('.chatlist'); if(!l) return 1; const lr
         const edge = rtl ? lr.left + parseFloat(cs.paddingLeft) : lr.right - parseFloat(cs.paddingRight);
         l.querySelectorAll('.cmsg').forEach(m => {
           let t = m.querySelector(':scope > .tmx'); if(!t) return;
-          const r = m.getBoundingClientRect(); t.style.setProperty('--off', Math.max(4, rtl ? r.left - edge : edge - r.right) + 'px');
+          const r = m.getBoundingClientRect(); t.style.setProperty('--off', Math.max(0, rtl ? r.left - edge : edge - r.right) + 10 + 'px');
         });
         l.classList.add('tsa', 'tsd');
       } else return;
@@ -4174,6 +4176,10 @@ const fx = (el, c, ms) => { if(!el) return; el.classList.remove(c); void el.offs
 const stagger = box => { [...box.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 10))); box.classList.add('stag'); clearTimeout(box._st); box._st = setTimeout(() => box.classList.remove('stag'), 1100); };
 const delAnim = (el, fn) => { if(el){ el.classList.add('gone'); setTimeout(fn, 280); } else fn(); };
 let chatSeen = null, chatLoaded = false;
+$('chatList').addEventListener('click', e => {
+  if(!e.target.closest || e.target.closest('button,input,a,.rx,.av,.who,.quote')) return;
+  if(!e.target.closest('.cmsg')) return; const l = $('chatList'), at = l.scrollHeight - l.scrollTop - l.clientHeight < 80; l.classList.toggle('names'); if(at) snapEnd(l);
+});
 function paintChat(){
   const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 160 || (l._snap && Date.now() - l._snap < 900), st0 = l.scrollTop;
   l.textContent = '';
@@ -4185,7 +4191,7 @@ function paintChat(){
     const cb = mk('div', 'cb');
     if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
     const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); if(cb.childNodes.length) m.append(cb); m.append(tmEl(c.t));
-    { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, !nx || nx[1].uid !== c.uid)); }
+    { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, true)); }
     m._rep = () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '');
     m._ctx = () => ({ react:e => setReact(k, e), cur:() => myReact(k), items:[
       ['↩️ رد', () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '')],
