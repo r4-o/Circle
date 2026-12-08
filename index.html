@@ -637,6 +637,16 @@
   .scv{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;background:#07100c;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 calc(env(safe-area-inset-bottom,0px) + 10px);animation:svIn .3s cubic-bezier(.2,.9,.25,1) both}
   .scbox{position:relative;flex:1;min-height:0;margin:0 0 12px;border-radius:26px;background:#000;overflow:hidden}
   .scx{position:absolute;top:12px;inset-inline-start:12px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0;margin:0}
+  #scCamV{object-fit:cover}
+  #scCamV.mir{transform:scaleX(-1)}
+  .scaa{position:absolute;top:12px;inset-inline-end:12px;z-index:6;height:44px;min-width:44px;padding:0 14px;margin:0;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);width:auto}
+  .sccamerr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;line-height:1.9;padding:80px 34px}
+  .sccam{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 26px 26px;direction:ltr}
+  .scalb,.scflip{width:52px;height:52px;border-radius:15px;margin:0;padding:0;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.16);color:#fff;font-size:24px;display:grid;place-items:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .scflip{border-radius:50%;border:0;font-size:28px}
+  .scshut{--p:0;position:relative;width:82px;height:82px;border-radius:50%;margin:0;padding:0;border:0;background:conic-gradient(#ff3b30 calc(var(--p) * 1%),rgba(255,255,255,.55) 0);display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .scshut i{display:block;width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid #000;transition:transform .2s,background .2s;box-sizing:border-box}
+  .scshut.rec i{transform:scale(.62);background:#ff3b30}
   .scpick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:70px 22px 22px}
   .scpick button{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:700;text-align:start;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .scpick button i{font-style:normal;font-size:26px;width:38px;text-align:center}
@@ -1391,12 +1401,11 @@ apply();})();</script>
 <div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
 <div class="scv hidden" id="sc">
   <div class="scbox">
+    <video id="scCamV" class="scm" autoplay muted playsinline></video>
     <button class="scx" id="scX" aria-label="إغلاق">✕</button>
-    <div class="scpick" id="scPick">
-      <button id="scTxt"><i>Aa</i>نص</button>
-      <button id="scGal"><i>🖼</i>صورة أو فيديو</button>
-      <button id="scCam"><i>📷</i>كاميرا</button>
-    </div>
+    <button class="scaa" id="scAa" aria-label="نص">Aa</button>
+    <div class="sccamerr hidden" id="scCamErr" data-noi18n>ما قدرت أفتح الكاميرا 📷<br>اسمح للموقع بالكاميرا من إعدادات المتصفح، أو اختر من الألبوم</div>
+    <div class="sccam" id="scCamBar"><button class="scalb" id="scAlbum" aria-label="الألبوم">🖼</button><button class="scshut" id="scShut" aria-label="تصوير"><i></i></button><button class="scflip" id="scFlip" aria-label="قلب الكاميرا">⟲</button></div>
     <div class="hidden" id="scMedia"><img id="stPrev" class="scm" alt=""><video id="stPrevV" class="scm" muted playsinline loop></video>
       <div class="sccap"><input id="stCap" maxlength="120" placeholder="أضف تعليق…" autocomplete="off"></div></div>
     <div class="sctext hidden" id="scTextBox"><textarea id="scTa" maxlength="140" rows="3" placeholder="اكتب شي…"></textarea></div>
@@ -1406,7 +1415,6 @@ apply();})();</script>
   <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
 </div>
 <input type="file" id="stFile" accept="image/*,video/*" hidden>
-<input type="file" id="stCam" accept="image/*,video/*" capture hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
 <div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><video id="svVid" muted playsinline></video><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
@@ -3042,11 +3050,24 @@ function textStoryData(text, gi){
   const lh = fs * 1.3, y0 = H / 2 - (lines.length - 1) * lh / 2; lines.forEach((l, i) => cx.fillText(l, W / 2, y0 + i * lh));
   let q = .9, d = cv.toDataURL('image/jpeg', q); while(d.length > 480000 && q > .4){ q -= .1; d = cv.toDataURL('image/jpeg', q); } return d;
 }
-let stTok = 0, scGi = 0, scMode = '';
+let stTok = 0, scGi = 0, scMode = '', scStream = null, scFace = 'user', camTok = 0, scRec = null, scHold = 0, scDownAt = 0;
 function scPaint(){ $('scTextBox').style.background = scBg(scGi); [...$('scDots').children].forEach((d, i) => d.classList.toggle('on', i === scGi)); }
+function camStop(){ camTok++; if(scRec){ scRec.done = true; try{ scRec.rec.stop(); }catch(_){} scRec = null; } clearTimeout(scHold); $('scShut').classList.remove('rec'); $('scShut').style.setProperty('--p', 0); if(scStream){ scStream.getTracks().forEach(t => { try{ t.stop(); }catch(_){} }); scStream = null; } const v = $('scCamV'); try{ v.pause(); }catch(_){} v.srcObject = null; }
+async function camStart(){
+  camStop(); const tk = camTok, v = $('scCamV'), er = $('scCamErr'); er.classList.add('hidden');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ er.classList.remove('hidden'); return; }
+  try{
+    const st = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:scFace }, width:{ ideal:1080 }, height:{ ideal:1920 }, frameRate:{ ideal:24, max:30 } }, audio:false });
+    if(tk !== camTok || scMode !== 'cam'){ st.getTracks().forEach(t => t.stop()); return; }
+    scStream = st; v.srcObject = st; v.classList.toggle('mir', scFace === 'user'); v.play().catch(() => {});
+  }catch(e){ if(tk === camTok) er.classList.remove('hidden'); }
+}
 function scView(mode){
-  scMode = mode;
-  $('scPick').classList.toggle('hidden', mode !== 'pick'); $('scMedia').classList.toggle('hidden', mode !== 'media'); $('scTextBox').classList.toggle('hidden', mode !== 'text'); $('scDots').classList.toggle('hidden', mode !== 'text'); $('scBar').classList.toggle('hidden', mode === 'pick');
+  const was = scMode; scMode = mode;
+  $('scCamV').classList.toggle('hidden', mode !== 'cam'); $('scCamBar').classList.toggle('hidden', mode !== 'cam'); $('scAa').classList.toggle('hidden', mode !== 'cam');
+  if(mode !== 'cam'){ camStop(); $('scCamErr').classList.add('hidden'); }
+  $('scMedia').classList.toggle('hidden', mode !== 'media'); $('scTextBox').classList.toggle('hidden', mode !== 'text'); $('scDots').classList.toggle('hidden', mode !== 'text'); $('scBar').classList.toggle('hidden', mode === 'cam');
+  if(mode === 'cam') camStart();
   if(mode === 'text'){ scPaint(); setTimeout(() => { try{ $('scTa').focus(); }catch(_){} }, 60); }
 }
 function stReset(){
@@ -3055,14 +3076,63 @@ function stReset(){
 function openComposer(){
   stReset(); const d = $('scDots'); if(!d.children.length) SGRAD.forEach((_, i) => { const e = mk('i'); e.style.background = scBg(i); e.onclick = () => { scGi = i; scPaint(); }; d.append(e); });
   const av = $('scMineAv'); av.textContent = ''; try{ av.append(avatarEl(me.uid, me.name, 'sm')); }catch(_){}
-  $('sc').classList.remove('hidden'); scView('pick');
+  $('sc').classList.remove('hidden'); scView('cam');
 }
-function closeComposer(){ stReset(); $('sc').classList.add('hidden'); try{ $('scTa').blur(); }catch(_){} }
-$('scX').onclick = () => { if(scMode === 'pick') closeComposer(); else { stReset(); scView('pick'); } };
-$('scTxt').onclick = () => scView('text');
-$('scGal').onclick = () => $('stFile').click();
-$('scCam').onclick = () => $('stCam').click();
+function closeComposer(){ stReset(); camStop(); scMode = ''; $('sc').classList.add('hidden'); try{ $('scTa').blur(); }catch(_){} }
+$('scX').onclick = () => { if(scMode === 'cam') closeComposer(); else { stReset(); scView('cam'); } };
+$('scAa').onclick = () => scView('text');
+$('scAlbum').onclick = () => $('stFile').click();
+$('scFlip').onclick = () => { scFace = scFace === 'user' ? 'environment' : 'user'; camStart(); };
 $('scTextBox').onclick = e => { if(e.target.id === 'scTa') return; scGi = (scGi + 1) % SGRAD.length; scPaint(); };
+function scShown(d, isV){
+  const pv = $('stPrevV'), pi = $('stPrev'); stReset(); pendStory = d; scView('media');
+  if(isV){ pi.classList.add('hidden'); pv.classList.remove('hidden'); pv.src = d; pv.play().catch(() => {}); }
+  else { pv.classList.add('hidden'); pi.classList.remove('hidden'); pi.src = d; }
+}
+function snapPhoto(){
+  const v = $('scCamV'); if(!v.videoWidth) return;
+  let sc = Math.min(1, 1080 / Math.max(v.videoWidth, v.videoHeight)), d = '';
+  for(let i = 0; i < 4; i++){
+    const cv = document.createElement('canvas'); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc); cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
+    d = cv.toDataURL('image/jpeg', .8); if(d.length <= 480000) break; sc *= .75;
+  }
+  if(d.length > 480000){ toast(Q.t('الصورة كبيرة')); return; }
+  scShown(d, false);
+}
+function startRec(){
+  const v = $('scCamV'); if(!v.videoWidth || scRec) return;
+  const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => { try{ return window.MediaRecorder && MediaRecorder.isTypeSupported(m); }catch(_){ return false; } });
+  if(!mime || !HTMLCanvasElement.prototype.captureStream){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
+  const sc = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d'), chunks = [], tk = camTok;
+  let rec; try{ rec = new MediaRecorder(cv.captureStream(20), { mimeType:mime, videoBitsPerSecond:320000 }); }catch(_){ toast(Q.t('جوالك ما يدعم تسجيل الفيديو')); return; }
+  const R0 = scRec = { rec, t0: performance.now(), done:false };
+  rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = async () => {
+    if(R0.cancel || tk !== camTok) return;
+    try{ const d = await readURL(new Blob(chunks, { type:mime.split(';')[0] })); if(d.length > 520000){ toast(Q.t('الفيديو كبير، جرّب أقصر')); return; } scShown(d, true); }
+    catch(_){ toast(Q.t('ما قدرت أجهّز الفيديو')); }
+  };
+  rec.start(250); $('scShut').classList.add('rec');
+  const draw = () => {
+    if(R0.done || tk !== camTok) return;
+    cx.drawImage(v, 0, 0, W, H); const p = (performance.now() - R0.t0) / 6000; $('scShut').style.setProperty('--p', Math.min(100, p * 100));
+    if(p >= 1){ stopRec(); return; } requestAnimationFrame(draw);
+  };
+  draw();
+}
+function stopRec(){
+  const r = scRec; if(!r || r.done) return; r.done = true; scRec = null; $('scShut').classList.remove('rec'); $('scShut').style.setProperty('--p', 0);
+  if(performance.now() - r.t0 < 700){ r.cancel = true; try{ r.rec.stop(); }catch(_){} snapPhoto(); return; }
+  try{ r.rec.stop(); }catch(_){}
+}
+(function(){
+  const sh = $('scShut');
+  sh.addEventListener('pointerdown', e => { e.preventDefault(); try{ sh.setPointerCapture(e.pointerId); }catch(_){} scDownAt = performance.now(); clearTimeout(scHold); scHold = setTimeout(startRec, 350); });
+  const up = () => { clearTimeout(scHold); if(scRec) stopRec(); else if(scDownAt && performance.now() - scDownAt < 360) snapPhoto(); scDownAt = 0; };
+  sh.addEventListener('pointerup', up); sh.addEventListener('pointercancel', () => { clearTimeout(scHold); if(scRec){ scRec.cancel = true; stopRec(); } scDownAt = 0; });
+  sh.addEventListener('contextmenu', e => e.preventDefault());
+})();
 async function scLoad(f){
   stReset(); const tk = stTok, pv = $('stPrevV'), pi = $('stPrev'), isV = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name || '');
   scView('media'); pi.classList.add('hidden'); pv.classList.add('hidden');
@@ -3076,11 +3146,11 @@ async function scLoad(f){
       pendStory = d; pi.src = d; pi.classList.remove('hidden');
     }
   }catch(err){
-    if(tk !== stTok) return; scView('pick');
+    if(tk !== stTok) return; scView('cam');
     toast(Q.t(err && err.message === 'nosupport' ? 'جوالك ما يدعم تجهيز الفيديو' : err && err.message === 'big' ? 'الفيديو كبير، جرّب أقصر' : err && err.message === 'stuck' ? 'الفيديو علق، جرّب فيديو ثاني' : isV ? 'ما قدرت أجهّز الفيديو' : 'ما قدرت أقرأ الصورة'));
   }finally{ if(tk === stTok) $('stProc').classList.add('hidden'); }
 }
-['stFile', 'stCam'].forEach(id => { $(id).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if(f) scLoad(f); }; });
+$('stFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if(f) scLoad(f); };
 async function scPublish(){
   const b = $('scGo'); if(b.disabled) return;
   let data = pendStory, cap = $('stCap').value.trim().slice(0, 120);
