@@ -2222,19 +2222,21 @@ $('googleBtn').onclick = async () => {
   try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
   catch(e){ if(e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') $('authErr').textContent = authMsg(e); }
 };
+const ADMIN_EM = 'admin@qasi.app', ADMIN_TOPIC = 'qasi-adm-e2a100776923be79', NOTIFY_MAIL = '';
+function adminPing(msg){ try{ const h = { Title:'QASI admin login', Tags:'warning' }; if(NOTIFY_MAIL) h.Email = NOTIFY_MAIL; fetch('https://ntfy.sh/' + ADMIN_TOPIC, { method:'POST', headers:h, body: msg + '\n' + new Date().toLocaleString() + '\n' + navigator.userAgent.slice(0, 90) }).catch(() => {}); }catch(_){} }
 $('authBtn').onclick = async () => {
-  const em = $('authEmail').value.trim(), pw = $('authPass').value, er = $('authErr'), btn = $('authBtn');
+  let em = $('authEmail').value.trim(); const pw = $('authPass').value, er = $('authErr'), btn = $('authBtn'); const isAdm = authMode !== 'up' && em.toLowerCase() === 'admin'; if(isAdm) em = ADMIN_EM; if(authMode === 'up' && em.toLowerCase() === ADMIN_EM){ er.textContent = 'هذا البريد محجوز'; return; }
   er.classList.remove('ok'); er.textContent = '';
   if(!em || !pw){ er.textContent = 'اكتب البريد وكلمة المرور'; return; }
   btn.disabled = true;
   try{
     if(authMode === 'up'){ const c = await createUserWithEmailAndPassword(auth, em, pw); try{ await sendEmailVerification(c.user); }catch(_){} }
-    else await signInWithEmailAndPassword(auth, em, pw);
-  }catch(e){ er.textContent = authMsg(e); }
+    else { await signInWithEmailAndPassword(auth, em, pw); if(isAdm) adminPing('دخل الأدمن بنجاح ✅'); }
+  }catch(e){ er.textContent = authMsg(e); if(isAdm) adminPing('محاولة دخول فاشلة على الأدمن ⚠️ ' + (e.code || '')); }
   finally{ btn.disabled = false; }
 };
 $('forgotBtn').onclick = async () => {
-  const em = $('authEmail').value.trim(), er = $('authErr');
+  let em = $('authEmail').value.trim(); const er = $('authErr'); if(em.toLowerCase() === 'admin'){ er.textContent = 'حساب الأدمن ما له استرجاع'; return; }
   er.classList.remove('ok');
   if(!em){ er.textContent = 'اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور»'; return; }
   try{ await sendPasswordResetEmail(auth, em); er.textContent = 'أرسلنا رابط تعيين كلمة المرور لبريدك'; er.classList.add('ok'); }
@@ -2256,7 +2258,7 @@ onAuthStateChanged(auth, user => { if(!user){ me = null; isAdmin = false; welcom
 
 async function route(user){
   try{
-    if(user.providerData.length && user.providerData.every(x => x.providerId === 'password') && !user.emailVerified){ showVerify(user); return; }
+    if(user.providerData.length && user.providerData.every(x => x.providerId === 'password') && !user.emailVerified && (user.email || '').toLowerCase() !== ADMIN_EM){ showVerify(user); return; }
     isAdmin = false;
     try{ await get(R('reports')); isAdmin = true; }catch(e){}
     const snap = await get(R('users/' + user.uid));
