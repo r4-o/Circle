@@ -633,7 +633,8 @@
   .sv.hidden{display:none}
   @keyframes svIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
   .sv > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
-  .sv > img.on{opacity:1}
+  .sv > img.on,.sv > video.on{opacity:1}
+  .sv > video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
   .svl,.svr{position:absolute;top:70px;bottom:90px;width:50%}
   .svl{left:0} .svr{right:0}
   .svtop{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 26px;background:linear-gradient(to bottom,rgba(0,0,0,.65),transparent);direction:ltr;pointer-events:none}
@@ -1366,11 +1367,11 @@ apply();})();</script>
   <p class="small" id="shMsg"></p>
 </div></div>
 <div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
-<div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
-<input type="file" id="stFile" accept="image/*" hidden>
+<div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><video id="stPrevV" class="stprev hidden" muted playsinline loop></video><p class="small hidden" id="stProc" data-noi18n>⏳ جاري تجهيز الفيديو… (لين 8 ثواني)</p><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
+<input type="file" id="stFile" accept="image/*,video/*" hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
 <div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
-<div class="sv hidden" id="sv"><img id="svImg" alt=""><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
+<div class="sv hidden" id="sv"><img id="svImg" alt=""><video id="svVid" muted playsinline></video><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
 <div class="sheetbg" id="nickBg"><div class="sheet"><h3>الأسماء المستعارة</h3><p class="small">اسم مستعار للشخص</p><input id="nickIn" maxlength="20" placeholder="اكتب اسم مستعار…" autocomplete="off"><button id="nickSave">حفظ</button><button class="ghost" id="nickClear">إزالة الاسم</button><button class="ghost" id="nickCancel">إلغاء</button></div></div>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
@@ -2371,6 +2372,36 @@ async function fitPhoto(file){
   for(const [s, q] of [[1200, .78], [1000, .7], [800, .64], [600, .58]]){ const d = await shrink(file, s, q); if(d.length <= 480000) return d; }
   throw new Error('big');
 }
+async function fitVideo(file){
+  if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error('nosupport');
+  const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => { try{ return MediaRecorder.isTypeSupported(m); }catch(_){ return false; } });
+  if(!mime) throw new Error('nosupport');
+  const url = URL.createObjectURL(file), v = document.createElement('video');
+  v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url;
+  try{
+    await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('read')); });
+    if(!v.videoWidth) throw new Error('read');
+    const MAXS = 8, dur = Math.min(isFinite(v.duration) && v.duration > 0 ? v.duration : MAXS, MAXS);
+    const sc = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+    const run = bps => new Promise(async (ok, no) => {
+      const chunks = []; let rec;
+      try{ rec = new MediaRecorder(cv.captureStream(24), { mimeType:mime, videoBitsPerSecond:bps }); }catch(e){ no(new Error('nosupport')); return; }
+      rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => ok(new Blob(chunks, { type:mime.split(';')[0] }));
+      rec.onerror = () => no(new Error('read'));
+      try{ v.currentTime = 0; await v.play(); }catch(e){ no(new Error('read')); return; }
+      rec.start(250);
+      const draw = () => { cx.drawImage(v, 0, 0, W, H); if(v.ended || v.currentTime >= dur){ v.pause(); try{ rec.stop(); }catch(_){} return; } requestAnimationFrame(draw); };
+      draw();
+    });
+    let bps = Math.min(600000, Math.floor(2432000 / dur)), blob = null;
+    for(let i = 0; i < 3; i++){ blob = await run(bps); if(blob.size > 0 && blob.size <= 380000) break; bps = Math.floor(bps * .6); }
+    if(!blob || !blob.size) throw new Error('read');
+    const d = await readURL(blob); if(d.length > 520000) throw new Error('big');
+    return d;
+  }finally{ URL.revokeObjectURL(url); v.removeAttribute('src'); }
+}
 async function fitCover(file, wh, limit){
   for(const q of [.82, .7, .58, .45]){ const d = await shrink(file, 0, q, wh); if(d.length <= limit) return d; }
   throw new Error('big');
@@ -2944,25 +2975,41 @@ async function delStory(id, quiet){
   try{ await set(R('storyMedia/' + id), null).catch(() => {}); await set(R('stories/' + id), null); delete storyImg[id]; }catch(_){ if(!quiet) toast(Q.t('ما انحذفت')); }
 }
 /* إضافة قصة */
+let stTok = 0;
+const stReset = () => { stTok++; pendStory = null; const pv = $('stPrevV'); try{ pv.pause(); }catch(_){} pv.removeAttribute('src'); $('stProc').classList.add('hidden'); };
 $('stFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if(!f) return;
-  try{ pendStory = await fitPhoto(f); $('stPrev').src = pendStory; $('stCap').value = ''; $('stBg').classList.add('show'); }
-  catch(_){ toast(Q.t('ما قدرت أقرأ الصورة')); }
+  stReset(); const tk = stTok, pv = $('stPrevV'), pi = $('stPrev'), isV = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name || '');
+  try{
+    $('stCap').value = '';
+    if(isV){
+      pi.classList.add('hidden'); pv.classList.add('hidden'); $('stProc').classList.remove('hidden'); $('stGo').disabled = true; $('stBg').classList.add('show');
+      const d = await fitVideo(f); if(tk !== stTok) return;
+      pendStory = d; pv.src = d; pv.classList.remove('hidden'); pv.play().catch(() => {});
+    }else{
+      pv.classList.add('hidden'); pi.classList.remove('hidden');
+      const d = await fitPhoto(f); if(tk !== stTok) return;
+      pendStory = d; pi.src = d; $('stBg').classList.add('show');
+    }
+  }catch(err){
+    if(tk !== stTok) return; $('stBg').classList.remove('show');
+    toast(Q.t(err && err.message === 'nosupport' ? 'جوالك ما يدعم تجهيز الفيديو' : err && err.message === 'big' ? 'الفيديو كبير، جرّب أقصر' : isV ? 'ما قدرت أجهّز الفيديو' : 'ما قدرت أقرأ الصورة'));
+  }finally{ if(tk === stTok){ $('stProc').classList.add('hidden'); $('stGo').disabled = false; } }
 };
-$('stCancel').onclick = () => { $('stBg').classList.remove('show'); pendStory = null; };
-$('stBg').onclick = e => { if(e.target === $('stBg')){ $('stBg').classList.remove('show'); pendStory = null; } };
+$('stCancel').onclick = () => { $('stBg').classList.remove('show'); stReset(); };
+$('stBg').onclick = e => { if(e.target === $('stBg')){ $('stBg').classList.remove('show'); stReset(); } };
 $('stGo').onclick = async () => {
   if(!pendStory) return; const b = $('stGo'); b.disabled = true;
   try{
     const pr = push(R('stories')), data = pendStory;
     await set(pr, clean({ by:me.name, byUser:me.username, uid:me.uid, t:Date.now(), cap:$('stCap').value.trim().slice(0, 120) }));
     try{ await set(R('storyMedia/' + pr.key), { d:data }); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
-    storyImg[pr.key] = data; $('stBg').classList.remove('show'); pendStory = null; toast(Q.t('انضافت القصة ✓')); burstAt(b, 40);
+    storyImg[pr.key] = data; $('stBg').classList.remove('show'); pendStory = null; toast(Q.t('انضافت القصة ✓')); burstAt(b, 40); stReset();
   }catch(e){ toast(Q.t('ما انضافت القصة')); }
   finally{ b.disabled = false; }
 };
 /* عارض القصص */
-const SV = { grp:null, i:0, raf:0, t0:0, rem:SDUR, paused:false, tok:0 };
+const SV = { grp:null, i:0, raf:0, t0:0, rem:SDUR, dur:SDUR, vid:false, paused:false, tok:0 };
 const svRtl = () => document.documentElement.dir === 'rtl';
 function svBars(){ const bx = $('svBars'); bx.textContent = ''; SV.grp.items.forEach((_, k) => { const i = mk('i'); i.append(mk('b')); if(k < SV.i) i.classList.add('done'); bx.append(i); }); }
 async function svShow(k){
@@ -2975,6 +3022,14 @@ async function svShow(k){
   if(!d){ try{ const sn = await get(R('storyMedia/' + id)); d = sn.exists() ? sn.val().d : null; if(d) storyImg[id] = d; }catch(_){} }
   if(tok !== SV.tok) return;
   if(!d){ svNext(); return; }
+  const vd = $('svVid'), isV = d.startsWith('data:video'); SV.vid = isV; SV.dur = SDUR; SV.rem = SDUR;
+  if(isV){
+    img.removeAttribute('src'); img.classList.remove('on'); vd.classList.remove('on');
+    vd.onloadeddata = () => { if(tok !== SV.tok) return; SV.dur = Math.min(Math.max((vd.duration || 5) * 1000, 2000), 9000); SV.rem = SV.dur; vd.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); vd.currentTime = 0; vd.play().catch(() => {}); svTick(tok); };
+    vd.onerror = () => { if(tok === SV.tok) svNext(); };
+    vd.src = d; vd.load(); return;
+  }
+  vd.pause(); vd.removeAttribute('src'); vd.classList.remove('on');
   img.onload = () => { if(tok !== SV.tok) return; img.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); svTick(tok); };
   img.src = d; if(img.complete && img.naturalWidth) img.onload();
 }
@@ -2982,15 +3037,17 @@ function svTick(tok){
   const bar = $('svBars').children[SV.i] && $('svBars').children[SV.i].firstChild;
   const f = now => {
     if(tok !== SV.tok) return;
-    if(SV.paused){ SV.t0 = now - (SDUR - SV.rem); SV.raf = requestAnimationFrame(f); return; }
-    const el = now - SV.t0; SV.rem = Math.max(0, SDUR - el); if(bar) bar.style.width = Math.min(100, el / SDUR * 100) + '%';
-    if(el >= SDUR){ svNext(); return; } SV.raf = requestAnimationFrame(f);
+    const vd = SV.vid ? $('svVid') : null;
+    if(SV.paused){ if(vd && !vd.paused) vd.pause(); SV.t0 = now - (SV.dur - SV.rem); SV.raf = requestAnimationFrame(f); return; }
+    if(vd && vd.paused && !vd.ended) vd.play().catch(() => {});
+    const el = now - SV.t0; SV.rem = Math.max(0, SV.dur - el); if(bar) bar.style.width = Math.min(100, el / SV.dur * 100) + '%';
+    if(el >= SV.dur){ svNext(); return; } SV.raf = requestAnimationFrame(f);
   };
   SV.raf = requestAnimationFrame(f);
 }
 function svNext(){ if(SV.i < SV.grp.items.length - 1) svShow(SV.i + 1); else svClose(); }
 function svPrev(){ svShow(Math.max(0, SV.i - 1)); }
-function svClose(){ SV.tok++; cancelAnimationFrame(SV.raf); $('sv').classList.add('hidden'); $('svImg').removeAttribute('src'); renderStories(); }
+function svClose(){ SV.tok++; cancelAnimationFrame(SV.raf); $('sv').classList.add('hidden'); $('svImg').removeAttribute('src'); { const vd = $('svVid'); vd.pause(); vd.removeAttribute('src'); vd.classList.remove('on'); } renderStories(); }
 function openStory(grp){
   const sn = sseen(); let k = grp.items.findIndex(([id]) => !sn[id]); if(k < 0) k = 0;
   SV.grp = grp; $('sv').classList.remove('hidden'); svShow(k);
