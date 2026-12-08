@@ -460,6 +460,20 @@
   .stats{display:flex;gap:22px;margin:10px 0 12px;flex-wrap:wrap}
   .stats div{display:flex;gap:6px;align-items:baseline;font-size:14px;color:var(--muted)}
   .stats b{color:var(--text);font-size:19px}
+
+  /* ===== بروفايل: بانر ممزوج بالخلفية + الاسم بالزاوية ===== */
+  #s-profile .phero .pbanner{height:300px;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.55) 70%,transparent 100%);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.55) 70%,transparent 100%)}
+  #s-profile .phero .pbanner::after{display:none}
+  body.wide #s-profile .phero .pbanner{height:300px}
+  #s-profile .pidrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:-118px;position:relative;z-index:2}
+  #s-profile .pid{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+  #s-profile .pid .st-title{font-size:34px;line-height:1.2;margin:0 0 2px;text-align:start;text-shadow:0 2px 14px rgba(0,0,0,.55);max-width:100%;word-break:break-word}
+  #s-profile .pid .sub{direction:ltr;margin:0 0 8px;width:fit-content;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  #s-profile .pid .bdgrow{margin:0}
+  #s-profile #pAvBox{margin-top:0;padding:0;flex:none;justify-content:flex-end}
+  #s-profile .stats{gap:34px;margin:18px 0 14px}
+  #s-profile .stats div{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}
+  #s-profile .stats b{font-size:27px;line-height:1.15;font-weight:800}
   .ptabs{display:flex;border-bottom:1px solid rgba(var(--w),.14);margin:10px 0 6px}
   .ptabs button{flex:1;margin:0;background:none !important;border:0 !important;border-radius:0;box-shadow:none;padding:12px 0;color:var(--muted);border-bottom:3px solid transparent !important}
   .ptabs button.on{color:var(--text);border-bottom-color:var(--gold) !important}
@@ -1015,6 +1029,23 @@
   .setrow{display:flex !important;align-items:center;gap:14px;text-align:start;justify-content:flex-start;width:100%;padding:15px 16px;border-radius:18px;margin:0 !important;font-size:16px;font-weight:600;color:var(--text) !important;text-decoration:none}
   .setrow .ic{font-size:20px;width:26px;text-align:center;flex:none}
   .setrow.danger{color:#ff8a8a !important}
+
+  /* ===== الإعدادات بشكل بطاقات ===== */
+  .setsearch{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);margin:4px 0 14px}
+  .setsearch svg{width:20px;height:20px;fill:none;stroke:var(--text3);stroke-width:2.2;stroke-linecap:round;flex:none}
+  .setsearch input{flex:1;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;outline:0;font-size:16px;color:var(--text);height:auto}
+  #s-settings .setgrp{gap:16px}
+  .setcard{background:var(--glass);border:1px solid var(--edge);border-radius:24px;overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .setcard .setrow,.setcard .themerow,.setcard a.setrow{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:16px 18px;font-size:17px;font-weight:500}
+  .setcard .setrow::after{display:none !important}
+  .setcard > * + .setrow,.setcard > * + a.setrow,.setcard > * + button.setrow,.setcard > * + .themerow{border-top:1px solid rgba(var(--w),.08) !important}
+  .setcard .themerow{flex-wrap:nowrap}
+  .setcard .seg2 button{padding:6px 10px;font-size:12px}
+  .setrow svg.ic,.themerow svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .chv{margin-inline-start:auto;width:9px;height:9px;border-right:2px solid var(--text3);border-bottom:2px solid var(--text3);transform:rotate(135deg);flex:none;opacity:.8}
+  html.ltr .chv{transform:rotate(-45deg)}
+  .setcard .themerow{padding:12px 18px}
+  .setcard .fold .pad{padding:4px 18px 14px}
   a.setrow{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(var(--w),.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   a.setrow:hover{color:var(--text)}
   .wl-logo,.hlogo,.pm-h b{font-family:'Montserrat','Tajawal',sans-serif;font-weight:800;letter-spacing:.2em;padding-inline-start:.2em}
@@ -1352,28 +1383,37 @@ apply();})();</script>
 
   <!-- الإعدادات -->
   <section id="s-settings" class="screen hidden">
-    <div class="topbar"><button class="back" id="setBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2>الإعدادات</h2><span class="sp"></span></div>
+    <div class="topbar"><button class="back" id="setBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>الإعدادات</h2><span class="sp"></span></div>
+    <label class="setsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="setSearch" placeholder="بحث" autocomplete="off"></label>
     <div class="setgrp">
-      <div class="themerow"><span class="ic">🌓</span><b>المظهر</b><span class="seg2" id="themeSeg"><button data-th="auto">تلقائي</button><button data-th="dark">داكن</button><button data-th="light">فاتح</button></span></div>
-      <button class="ghost setrow" id="setPush"><span class="ic">🔔</span>إشعارات الجهاز · <b id="pushNow"></b></button>
-      <button class="ghost setrow" id="setLang"><span class="ic">🌐</span>اللغة · <b id="langNow"></b></button>
-      <button class="ghost setrow" id="setEdit"><span class="ic">✏️</span>تعديل الملف الشخصي</button>
-      <button class="ghost setrow" id="setClips"><span class="ic">🎬</span>المقاطع</button>
-      <button class="ghost setrow" id="setSongs"><span class="ic">🎵</span>الأغاني</button>
-      <button class="ghost setrow" id="setChat"><span class="ic">💬</span>الشات العام</button>
-      <button id="adminBtn" class="ghost setrow hidden"><span class="ic">🚩</span>البلاغات</button>
-      <button id="blkToggle" class="ghost setrow"><span class="ic">🚫</span>المحظورين <span id="blkCount"></span></button>
-      <div class="fold" id="blkBox"><div class="in"><div class="pad" id="blkList"></div></div></div>
-      <a class="ghost setrow" href="privacy.html" target="_blank" rel="noopener"><span class="ic">🔒</span>سياسة الخصوصية</a>
-      <a class="ghost setrow" href="terms.html" target="_blank" rel="noopener"><span class="ic">📄</span>شروط الاستخدام</a>
-      <button id="outBtn" class="ghost setrow"><span class="ic">🚪</span>تسجيل الخروج</button>
-      <button id="delToggle" class="ghost setrow danger"><span class="ic">🗑️</span>حذف حسابي</button>
-      <div class="fold" id="delBox"><div class="in"><div class="pad">
-        <p class="small">يحذف حسابك ومنشوراتك ومقاطعك وأغانيك ورسائلك نهائياً، ولا يمكن التراجع.</p>
-        <input id="delConfirm" placeholder="اكتب: احذف" autocomplete="off">
-        <button id="delBtn" class="danger">احذف حسابي نهائياً</button>
-        <p class="small" id="delMsg"></p>
-      </div></div></div>
+      <div class="setcard">
+        <button class="ghost setrow" id="setEdit"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>تعديل الملف الشخصي<span class="chv"></span></button>
+        <div class="themerow"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><b>المظهر</b><span class="seg2" id="themeSeg"><button data-th="auto">تلقائي</button><button data-th="dark">داكن</button><button data-th="light">فاتح</button></span></div>
+        <button class="ghost setrow" id="setPush"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>إشعارات الجهاز · <b id="pushNow"></b><span class="chv"></span></button>
+        <button class="ghost setrow" id="setLang"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>اللغة · <b id="langNow"></b><span class="chv"></span></button>
+        <button id="blkToggle" class="ghost setrow"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>المحظورين <span id="blkCount"></span><span class="chv"></span></button>
+        <div class="fold" id="blkBox"><div class="in"><div class="pad" id="blkList"></div></div></div>
+      </div>
+      <div class="setcard">
+        <button class="ghost setrow" id="setClips"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>المقاطع<span class="chv"></span></button>
+        <button class="ghost setrow" id="setSongs"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>الأغاني<span class="chv"></span></button>
+        <button class="ghost setrow" id="setChat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>الشات العام<span class="chv"></span></button>
+        <button id="adminBtn" class="ghost setrow hidden"><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>البلاغات<span class="chv"></span></button>
+      </div>
+      <div class="setcard">
+        <a class="ghost setrow" href="privacy.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>سياسة الخصوصية<span class="chv"></span></a>
+        <a class="ghost setrow" href="terms.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>شروط الاستخدام<span class="chv"></span></a>
+      </div>
+      <div class="setcard">
+        <button id="outBtn" class="ghost setrow"><svg class="ic" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>تسجيل الخروج<span class="chv"></span></button>
+        <button id="delToggle" class="ghost setrow danger"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>حذف حسابي<span class="chv"></span></button>
+        <div class="fold" id="delBox"><div class="in"><div class="pad">
+          <p class="small">يحذف حسابك ومنشوراتك ومقاطعك وأغانيك ورسائلك نهائياً، ولا يمكن التراجع.</p>
+          <input id="delConfirm" placeholder="اكتب: احذف" autocomplete="off">
+          <button id="delBtn" class="danger">احذف حسابي نهائياً</button>
+          <p class="small" id="delMsg"></p>
+        </div></div></div>
+      </div>
     </div>
   </section>
 
@@ -1389,11 +1429,15 @@ apply();})();</script>
           <button class="cbtn hidden" id="pEdit" aria-label="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></button>
         </span>
       </div>
-      <div class="pavwrap" id="pAvBox"></div>
+      <div class="pidrow">
+        <div class="pid">
+          <h2 class="st-title" id="pName"></h2>
+          <p class="sub" id="pUser"></p>
+          <div class="bdgrow" id="pBadgeRow"><span id="pBadge"></span><button class="ghost hidden" id="pBadgeBtn" data-noi18n>🏅 لقب</button></div>
+        </div>
+        <div class="pavwrap" id="pAvBox"></div>
+      </div>
     </div>
-    <h2 class="st-title" id="pName" style="margin-top:8px"></h2>
-    <p class="sub" id="pUser" style="direction:ltr;margin-bottom:8px"></p>
-    <div class="bdgrow" id="pBadgeRow"><span id="pBadge"></span><button class="ghost hidden" id="pBadgeBtn" data-noi18n>🏅 لقب</button></div>
     <p class="bio" id="pBio"></p>
     <div class="stats">
       <div><b id="stF">0</b><span>المتابِعون</span></div>
@@ -4207,8 +4251,17 @@ function openMe(){
 function openSettings(){
   show('s-settings'); paintTheme();
   toggleFold($('blkBox'), false); toggleFold($('delBox'), false); $('delConfirm').value = ''; $('delMsg').textContent = ''; renderBlocked();
-  $('adminBtn').classList.toggle('hidden', !isAdmin);
+  $('adminBtn').classList.toggle('hidden', !isAdmin); $('setSearch').value = ''; setFilter('');
 }
+function setFilter(q){
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('#s-settings .setcard').forEach(c => {
+    let any = false;
+    c.querySelectorAll('.setrow,.themerow').forEach(r => { if(r.classList.contains('hidden')) return; const ok = !q || r.textContent.toLowerCase().includes(q); r.style.display = ok ? '' : 'none'; if(ok) any = true; });
+    c.style.display = any ? '' : 'none';
+  });
+}
+$('setSearch').oninput = e => setFilter(e.target.value);
 function refreshMine(){
   postNodes = {}; profNodes = {}; $('postList').textContent = ''; $('pPosts').textContent = '';
   renderPosts(); renderProfPosts();
