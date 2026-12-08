@@ -682,9 +682,9 @@
   #thList,#chatList{overflow-x:hidden;touch-action:pan-y;--ts:0px;--tp:0}
   #thList .cmsg,#chatList .cmsg{position:relative}
   .tmx{position:absolute;top:50%;margin-top:-8px;width:56px;text-align:center;line-height:16px;font-size:11.5px;font-weight:700;opacity:calc(var(--tp,0) * .75);white-space:nowrap;pointer-events:none;color:var(--text);transform:none}
-  html.ltr .tmx{left:calc(100% + var(--off,40px))}
-  html:not(.ltr) .tmx{right:calc(100% + var(--off,40px))}
-  .chatlist.tsa > .cmsg,.chatlist.tsa > .mrow{transform:translateX(calc(var(--ts,0px) * var(--dx)));transition:transform .28s cubic-bezier(.2,.9,.25,1)}
+  .chatlist.tsl .tmx{right:calc(100% + var(--off,40px));left:auto}
+  .chatlist.tsr .tmx{left:calc(100% + var(--off,40px));right:auto}
+  .chatlist.tsa > .cmsg,.chatlist.tsa > .mrow{transform:translateX(calc(var(--ts,0px) * var(--sd,1)));transition:transform .28s cubic-bezier(.2,.9,.25,1)}
   .chatlist.tsa.tsd > .cmsg,.chatlist.tsa.tsd > .mrow{transition:none}
   #chatList:not(.names) .cmsg .who{display:none}
   #chatList.names .cmsg .who{animation:arIn .28s both}
@@ -4133,22 +4133,21 @@ const msgSg = m => { const l = m.closest('.chatlist'); if(!l) return 1; const lr
   document.addEventListener('pointerdown', e => {
     if(e.pointerType === 'mouse') return;
     const x = e.target.closest && e.target.closest('#thList,#chatList'); if(!x || e.target.closest('button,input,a,.rx')) return;
-    l = x; sx = e.clientX; sy = e.clientY; on = false; msg = e.target.closest('.cmsg'); td = svRtl() ? 1 : -1;
+    l = x; sx = e.clientX; sy = e.clientY; on = false; msg = e.target.closest('.cmsg'); td = (msg && msg._rep) ? -msgSg(msg) : (svRtl() ? 1 : -1);
   }, { passive:true });
   document.addEventListener('pointermove', e => {
     if(!l) return; const x = e.clientX - sx, y = e.clientY - sy;
     if(!on){
       if(Math.abs(y) > 12 && Math.abs(y) > Math.abs(x)){ l = null; return; }
       if(x * td > 10 && x * td > Math.abs(y) * 1.3){
-        if(msg && msg._rep && msgSg(msg) === td){ l = null; return; }
         on = true; clearTimeout(tmr);
-        const lr = l.getBoundingClientRect(), cs = getComputedStyle(l), rtl = svRtl();
+        const lr = l.getBoundingClientRect(), cs = getComputedStyle(l), rtl = td > 0;
         const edge = rtl ? lr.left + parseFloat(cs.paddingLeft) : lr.right - parseFloat(cs.paddingRight);
         l.querySelectorAll('.cmsg').forEach(m => {
           let t = m.querySelector(':scope > .tmx'); if(!t) return;
           const r = m.getBoundingClientRect(); t.style.setProperty('--off', Math.max(0, rtl ? r.left - edge : edge - r.right) + 10 + 'px');
         });
-        l.classList.add('tsa', 'tsd');
+        l.classList.remove('tsl', 'tsr'); l.classList.add('tsa', 'tsd', td > 0 ? 'tsl' : 'tsr'); l.style.setProperty('--sd', td);
       } else return;
     }
     const v = Math.min(Math.max(0, x * td) * 2.6, W + 40); setTs(v > W ? W + (v - W) * .25 : v);
@@ -4189,7 +4188,6 @@ function paintChat(){
     const mine = c.uid === me.uid, m = mk('div', 'cmsg' + (mine ? ' mine' : '') + (chatSeen && !chatSeen.has(k) ? ' new' : ''));
     const w = mk('div', 'who', c.by || '—'); w.onclick = () => openProfile(c.uid);
     const cb = mk('div', 'cb');
-    if(mine || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(m, () => set(R('chat/' + k), null).catch(() => {})); cb.append(d); }
     const qe = quoteEl(c.rn, c.rt); m.append(w); if(qe) m.append(qe); m.append(mk('div', '', c.text || '')); const rx = rxEl(k); if(rx) m.append(rx); if(cb.childNodes.length) m.append(cb); m.append(tmEl(c.t));
     { const nx = es[i + 1]; if(mine) l.append(m); else l.append(mrow(c.uid, c.by, m, true)); }
     m._rep = () => replyTo($('chatIn'), mine ? me.name : c.by, c.text || '');
