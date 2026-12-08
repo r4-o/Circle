@@ -657,6 +657,23 @@
   /* سحب الرسالة للرد + علامات القراءة */
   #thList .cmsg,#chatList .cmsg,#thList .mrow,#chatList .mrow{touch-action:pan-y}
   .swing{position:relative}
+  .picw{position:relative;width:min(62vw,240px);min-height:150px;border-radius:12px;overflow:hidden;background:rgba(var(--w),.1);cursor:pointer;margin:1px 0}
+  .picw.ld::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(var(--w),.18) 50%,transparent 70%);background-size:200% 100%;animation:skShim 1.2s linear infinite}
+  .pict{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+  .once{display:flex;align-items:center;gap:9px;padding:4px 2px;font-weight:700;cursor:pointer}
+  .once .oi{width:34px;height:34px;flex:none;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-size:16px}
+  .once.done{opacity:.55;cursor:default}.once.done .oi{border-style:solid}
+  .pcchip{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 10px;padding:10px 14px;border-radius:18px;background:rgba(var(--w),.1);border:1px solid rgba(var(--w),.22);color:var(--text);text-align:start;font-weight:700}
+  .pcchip small{display:block;font-weight:400;opacity:.7;font-size:12px}
+  .pcchip .sw{margin-inline-start:auto;width:44px;height:26px;border-radius:14px;background:rgba(var(--w),.22);position:relative;flex:none;transition:background .2s}
+  .pcchip .sw::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+  .pcchip.on .sw{background:var(--gold)}.pcchip.on .sw::after{transform:translateX(calc(18px * var(--dx) * -1))}
+  .pv{position:fixed;inset:0;z-index:330;background:#000;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+  .pv img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;-webkit-touch-callout:none}
+  .pvtop{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:700}
+  .pvtop span{flex:1;opacity:.85}
+  .pvtop button{width:38px;height:38px;padding:0;margin:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;border:0;font-size:16px}
+  @media print{.pv{display:none !important}}
   #thList,#chatList{overflow-x:hidden;touch-action:pan-y;--ts:0px;--tp:0}
   #thList .cmsg,#chatList .cmsg{position:relative}
   .tmx{position:absolute;top:50%;margin-top:-8px;line-height:16px;font-size:11.5px;font-weight:700;opacity:calc(var(--tp,0) * .75);white-space:nowrap;pointer-events:none;color:var(--text);transform:none}
@@ -1146,7 +1163,7 @@ apply();})();</script>
     <div id="thWrap" class="thwrap"><div id="thList" class="chatlist thlist"></div></div>
     <div class="cbar">
     <div class="repbar hidden" id="thRep"><div class="rq"><b></b><span></span></div><button id="thRepX" aria-label="إلغاء">✕</button></div>
-    <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thSend">↑</button></div>
+    <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thPic" type="button" aria-label="صورة">📷</button><input id="thPicF" type="file" accept="image/*" hidden><button id="thSend">↑</button></div>
     <p class="small" id="thMsg"></p>
     </div>
   </section>
@@ -1335,6 +1352,8 @@ apply();})();</script>
 <div class="sheetbg" id="thmBg"><div class="sheet"><h3>تخصيص المحادثة</h3><p class="small">الثيم</p><div id="thmGrid" class="thmgrid"></div><button id="thmApply">تطبيق</button><button class="ghost" id="thmCancel">إلغاء</button></div></div>
 <div class="sheetbg" id="stBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أضف قصة</h3><img id="stPrev" class="stprev" alt=""><input id="stCap" maxlength="120" placeholder="اكتب تعليق…" autocomplete="off"><p class="small">تنحذف القصة بعد 24 ساعة</p><button id="stGo">انشر القصة</button><button class="acancel" id="stCancel">إلغاء</button></div></div>
 <input type="file" id="stF" accept="image/*" hidden>
+<div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
+<div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
 <div class="sheetbg" id="nickBg"><div class="sheet"><h3>الأسماء المستعارة</h3><p class="small">اسم مستعار للشخص</p><input id="nickIn" maxlength="20" placeholder="اكتب اسم مستعار…" autocomplete="off"><button id="nickSave">حفظ</button><button class="ghost" id="nickClear">إزالة الاسم</button><button class="ghost" id="nickCancel">إلغاء</button></div></div>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -1428,6 +1447,18 @@ apply();})();</script>
 تم ✓|Done ✓|Listo ✓|Terminé ✓|完成 ✓|हो गया ✓|Pronto ✓|Готово ✓
 حذف حسابي|Delete my account|Eliminar mi cuenta|Supprimer mon compte|删除我的账号|मेरा खाता हटाएँ|Excluir minha conta|Удалить аккаунт
 حسابك محظور|Your account is banned|Tu cuenta está bloqueada|Ton compte est banni|你的账号已被封禁|आपका खाता प्रतिबंधित है|Sua conta está banida|Ваш аккаунт заблокирован
+أرسل صورة|Send a photo|Enviar una foto|Envoyer une photo|发送照片|फ़ोटो भेजें|Enviar uma foto|Отправить фото
+مرة واحدة فقط|View once|Ver una vez|Voir une fois|仅查看一次|सिर्फ़ एक बार देखें|Ver uma vez|Один просмотр
+تختفي بعد ما يشوفها الشخص ولا تنحفظ|Disappears after they view it and isn't saved|Desaparece tras verla y no se guarda|Disparaît après visionnage, non enregistrée|对方查看后消失，不会保存|देखने के बाद गायब हो जाती है, सेव नहीं होती|Some depois de vista e não é salva|Исчезает после просмотра и не сохраняется
+إرسال الصورة|Send photo|Enviar foto|Envoyer la photo|发送图片|फ़ोटो भेजें|Enviar foto|Отправить фото
+📷 صورة|📷 Photo|📷 Foto|📷 Photo|📷 照片|📷 फ़ोटो|📷 Foto|📷 Фото
+📷 صورة مرة واحدة|📷 View-once photo|📷 Foto de una vez|📷 Photo éphémère|📷 一次性照片|📷 एक बार वाली फ़ोटो|📷 Foto de uma vez|📷 Одноразовое фото
+اضغط لفتحها|Tap to open|Toca para abrir|Touche pour ouvrir|点按打开|खोलने के लिए टैप करें|Toque para abrir|Нажми, чтобы открыть
+فُتحت|Opened|Abierta|Ouverte|已打开|खोली गई|Aberta|Открыто
+الصورة مو موجودة|Photo unavailable|Foto no disponible|Photo indisponible|图片不可用|फ़ोटो उपलब्ध नहीं|Foto indisponível|Фото недоступно
+ما قدرت أرسل الصورة|Couldn't send the photo|No se pudo enviar la foto|Impossible d'envoyer la photo|图片发送失败|फ़ोटो नहीं भेज पाए|Não foi possível enviar|Не удалось отправить фото
+ما انفتحت الصورة|Couldn't open the photo|No se pudo abrir la foto|Impossible d'ouvrir la photo|无法打开图片|फ़ोटो नहीं खुली|Não foi possível abrir|Не удалось открыть фото
+مرة واحدة · تختفي بعد ما تسكرها|Once · disappears when you close it|Una vez · desaparece al cerrarla|Une fois · disparaît à la fermeture|仅一次 · 关闭后消失|एक बार · बंद करते ही गायब|Uma vez · some ao fechar|Один раз · исчезнет после закрытия
 تمت المشاهدة|Seen|Visto|Vu|已读|देखा गया|Visto|Просмотрено
 حسابي|My account|Mi cuenta|Mon compte|我的账号|मेरा खाता|Minha conta|Мой аккаунт
 قصتك|Your story|Tu historia|Votre story|你的快拍|आपकी स्टोरी|Seu story|Ваша история
@@ -2164,7 +2195,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ [storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -3157,8 +3188,8 @@ const markRead = (uid, t) => { try{ const m = readMap(); if((m[uid] || 0) >= t) 
 function convs(){
   const map = {};
   const add = (peer, name, user, m) => { if(!peer) return; const c = map[peer] || (map[peer] = { uid:peer, name:'', username:'', items:[] }); if(name) c.name = name; if(user) c.username = user; c.items.push(m); };
-  Object.entries(mailData).forEach(([k, m]) => { if(m && !blockSet[m.uid]) add(m.uid, m.from, m.fromUser, { id:k, t:m.t || 0, text:m.text || '', mine:false, rn:m.rn || '', rt:m.rt || '' }); });
-  Object.entries(sentData).forEach(([k, m]) => { if(m && !blockSet[m.to]) add(m.to, m.toName, m.toUser, { id:k, t:m.t || 0, text:m.text || '', mine:true, rn:m.rn || '', rt:m.rt || '' }); });
+  Object.entries(mailData).forEach(([k, m]) => { if(m && !blockSet[m.uid]) add(m.uid, m.from, m.fromUser, { id:k, t:m.t || 0, text:m.text || '', mine:false, rn:m.rn || '', rt:m.rt || '', mid:m.mid || '', once:!!m.once }); });
+  Object.entries(sentData).forEach(([k, m]) => { if(m && !blockSet[m.to]) add(m.to, m.toName, m.toUser, { id:k, t:m.t || 0, text:m.text || '', mine:true, rn:m.rn || '', rt:m.rt || '', mid:m.mid || '', once:!!m.once }); });
   const arr = Object.values(map);
   arr.forEach(c => { c.items.sort((a, b) => a.t - b.t); c.last = c.items[c.items.length - 1]; c.lastIn = [...c.items].reverse().find(x => !x.mine); });
   return arr.sort((a, b) => b.last.t - a.last.t);
@@ -3349,7 +3380,7 @@ function renderThread(first){
     if(x.e){ l.append(sysEl(x.e)); return; }
     const m = x.m;
     const key = m.id || ('t' + m.t); keys.push(key);
-    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); { const qe = quoteEl(m.rn, m.rt); if(qe) b.append(qe); } b.append(mk('div', '', m.text));
+    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '') + (thSeen && !first && !thSeen.has(key) ? ' new' : '')); { const qe = quoteEl(m.rn, m.rt); if(qe) b.append(qe); } b.append(m.mid ? picBody(m) : mk('div', '', m.text));
     const cb = mk('div', 'cb');
     const rid = dmId(peerNow.uid, m.t), rx = rxEl(rid); if(rx) b.append(rx);
     if(cb.childNodes.length) b.append(cb);
@@ -3358,7 +3389,7 @@ function renderThread(first){
     b._rep = () => replyTo($('thIn'), m.mine ? me.name : (peerNow.name || peerNow.username), m.text);
     b._ctx = () => ({ react:e => setReact(rid, e), cur:() => myReact(rid), items:[
       ['↩️ رد', () => replyTo($('thIn'), m.mine ? me.name : (peerNow.name || peerNow.username), m.text)],
-      ['📋 نسخ', () => copyTxt(m.text)],
+      ...(m.mid ? [] : [['📋 نسخ', () => copyTxt(m.text)]]),
       ...(!m.mine ? [['🚩 بلّغ', () => askReport({ kind:'m', cid:String(m.t), target:peerNow.uid, name:peerNow.name, user:peerNow.username, text:m.text })]] : []),
       ['🗑 حذف عندي', () => delAnim(b, () => delMine(m)), true]
     ] });
@@ -3412,6 +3443,76 @@ $('tiDel').onclick = async () => {
 };
 $('tiOpt').onclick = () => { if(!peerNow) return; openMenu([[blockSet[peerNow.uid] ? '✓ محظور' : '🚫 حظر', () => $('tiBlock').click()], ['🚩 بلّغ عن الشخص', () => $('tiRep').click()], ['🗑 حذف المحادثة عندي', () => $('tiDel').click(), true]]); };
 $('thBack').onclick = () => openMsgs();
+/* ---------- صور الدردشة ---------- */
+const dmImg = {}, dmV = {}, dmVOff = {};
+let pendPic = null, picOnce = false;
+async function getPic(mid){ try{ const sn = await get(R('dmMedia/' + mid + '/d')); const d = sn.exists() ? sn.val() : null; if(d) dmImg[mid] = d; return d; }catch(_){ return null; } }
+function watchV(mid){
+  if(dmVOff[mid] || dmV[mid] === true) return;
+  const set_ = v => { if(dmV[mid] === v) return; dmV[mid] = v; if(peerNow && !$('s-thread').classList.contains('hidden')) renderThread(false); };
+  dmVOff[mid] = onValue(R('dmMedia/' + mid + '/v'), sn => set_(sn.val() === true), () => set_('gone'));
+}
+function picBody(m){
+  const mid = m.mid;
+  if(m.once){
+    watchV(mid); const v = dmV[mid];
+    const d = mk('div', 'once' + (v ? ' done' : '')), ic = mk('span', 'oi', v === 'gone' ? '✕' : v ? '✓' : '👁');
+    const tx = v === 'gone' ? 'الصورة مو موجودة' : v ? 'فُتحت' : m.mine ? '📷 صورة مرة واحدة' : 'اضغط لفتحها';
+    d.append(ic, mk('span', '', Q.t(tx)));
+    if(!m.mine && !v) d.onclick = () => openPic(m);
+    return d;
+  }
+  const w = mk('div', 'picw'), im = mk('img', 'pict'); im.draggable = false; im.alt = '';
+  im.onload = () => { const l = $('thList'); if(l.scrollHeight - l.scrollTop - l.clientHeight < 420) snapEnd(l); };
+  if(dmImg[mid]) im.src = dmImg[mid]; else { w.classList.add('ld'); getPic(mid).then(d => { w.classList.remove('ld'); if(d) im.src = d; else w.append(mk('div', 'small', Q.t('الصورة مو موجودة'))); }); }
+  w.append(im); w.onclick = () => openPic(m);
+  return w;
+}
+function showPv(d, once){ $('pvImg').src = d; $('pvHint').textContent = once ? Q.t('مرة واحدة · تختفي بعد ما تسكرها') : ''; $('pv').classList.remove('hidden'); }
+function closePv(){ if($('pv').classList.contains('hidden')) return; $('pv').classList.add('hidden'); $('pvImg').removeAttribute('src'); }
+$('pvX').onclick = closePv; $('pv').onclick = closePv;
+document.addEventListener('visibilitychange', () => { if(document.hidden) closePv(); });
+window.addEventListener('pagehide', closePv); window.addEventListener('blur', closePv);
+document.addEventListener('contextmenu', e => { if(e.target.closest && e.target.closest('.pv,.picw')) e.preventDefault(); });
+async function openPic(m){
+  const mid = m.mid; let d = dmImg[mid];
+  try{
+    if(m.once){
+      if(dmV[mid]) return;
+      const sn = await get(R('dmMedia/' + mid)); if(!sn.exists()){ dmV[mid] = 'gone'; renderThread(false); return; }
+      const val = sn.val(); d = val.d;
+      if(val.v || !d){ dmV[mid] = true; renderThread(false); return; }
+      await Promise.all([set(R('dmMedia/' + mid + '/v'), true).catch(() => {}), set(R('dmMedia/' + mid + '/d'), null)]);
+      dmV[mid] = true; renderThread(false);
+    } else if(!d) d = await getPic(mid);
+    if(!d){ toast(Q.t('ما انفتحت الصورة')); return; }
+    showPv(d, m.once);
+  }catch(e){ toast(Q.t('ما انفتحت الصورة')); }
+}
+$('thPic').onclick = () => { if(peerNow) $('thPicF').click(); };
+$('thPicF').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f || !peerNow) return;
+  try{ pendPic = await fitPhoto(f); $('pcPrev').src = pendPic; picOnce = false; $('pcOnce').classList.remove('on'); $('pcBg').classList.add('show'); }
+  catch(_){ toast(Q.t('ما قدرت أقرأ الصورة')); }
+};
+const pcClose = () => { $('pcBg').classList.remove('show'); pendPic = null; };
+$('pcCancel').onclick = pcClose; $('pcBg').onclick = e => { if(e.target === $('pcBg')) pcClose(); };
+$('pcOnce').onclick = () => { picOnce = !picOnce; $('pcOnce').classList.toggle('on', picOnce); };
+$('pcGo').onclick = async () => {
+  if(!pendPic || !peerNow) return; const b = $('pcGo'); b.disabled = true;
+  const peer = peerNow, data = pendPic, once = picOnce, t = Date.now(), pr = push(R('dmMedia')), mid = pr.key;
+  try{
+    await set(pr, { from:me.uid, to:peer.uid, t, once, d:data });
+    const text = once ? '📷 صورة مرة واحدة' : '📷 صورة', mb = { from:me.name, fromUser:me.username, uid:me.uid, text, t, mid, once }, rp = repSt.th; if(rp){ mb.rn = rp.n; mb.rt = rp.t; }
+    try{ await push(R('mail/' + peer.uid), mb); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
+    if(!once) dmImg[mid] = data;
+    if(rp){ repSt.th = null; paintRep('th'); }
+    const copy = { to:peer.uid, toName:peer.name || '', toUser:peer.username || '', text, t, mid, once }; if(rp){ copy.rn = rp.n; copy.rt = rp.t; }
+    push(R('sent/' + me.uid), copy).catch(() => { sentData = { ...sentData, ['l' + t]: copy }; refreshMsgs(); });
+    pcClose(); burstAt(b, 40);
+  }catch(e){ toast(Q.t('ما قدرت أرسل الصورة')); }
+  finally{ b.disabled = false; }
+};
 async function sendThread(){
   const text = $('thIn').value.trim().slice(0, 500), st = $('thMsg'), btn = $('thSend');
   if(!text || !peerNow || btn.disabled) return;
