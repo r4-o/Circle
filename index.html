@@ -1636,7 +1636,7 @@ apply();})();</script>
     <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
   </div>
 </div>
-<input type="file" id="stFile" accept="image/*,video/*" hidden><input type="file" id="scAudF" accept="audio/*" hidden>
+<input type="file" id="stFile" accept="image/*,video/*" hidden><input type="file" id="scAudF" accept="audio/*,video/*" hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
 <div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><video id="svVid" muted playsinline></video><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
@@ -2111,6 +2111,11 @@ apply();})();</script>
 هذا مو ملف صوت|This isn't an audio file|Este no es un archivo de audio|Ce n'est pas un fichier audio|这不是音频文件|यह ऑडियो फ़ाइल नहीं है|Este não é um arquivo de áudio|Это не аудиофайл
 انضاف الصوت ✓|Audio added ✓|Audio añadido ✓|Audio ajouté ✓|已添加音频 ✓|ऑडियो जोड़ा गया ✓|Áudio adicionado ✓|Звук добавлен ✓
 ما قدرت أقرأ الصوت|Couldn't read the audio|No se pudo leer el audio|Impossible de lire l'audio|无法读取音频|ऑडियो पढ़ नहीं सका|Não foi possível ler o áudio|Не удалось прочитать звук
+جاري تجهيز الصوت…|Preparing audio…|Preparando audio…|Préparation de l'audio…|正在处理音频…|ऑडियो तैयार हो रहा है…|Preparando áudio…|Подготовка звука…
+الملف كبير مرة|File is too large|El archivo es demasiado grande|Fichier trop volumineux|文件太大|फ़ाइल बहुत बड़ी है|Arquivo muito grande|Файл слишком большой
+الصوت كبير|Audio too large|Audio demasiado grande|Audio trop lourd|音频太大|ऑडियो बहुत बड़ा है|Áudio muito grande|Звук слишком большой
+انضاف الصوت ✓ (أول ١٠ ثواني)|Audio added ✓ (first 10 seconds)|Audio añadido ✓ (primeros 10 s)|Audio ajouté ✓ (10 premières secondes)|已添加音频 ✓（前10秒）|ऑडियो जोड़ा गया ✓ (पहले 10 सेकंड)|Áudio adicionado ✓ (primeiros 10 s)|Звук добавлен ✓ (первые 10 с)
+ما قدرت أجهّز الصوت|Couldn't prepare the audio|No se pudo preparar el audio|Impossible de préparer l'audio|无法处理音频|ऑडियो तैयार नहीं हो सका|Não foi possível preparar o áudio|Не удалось подготовить звук
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -3592,13 +3597,29 @@ function scAudioBtn(){
   if(scAud){ scAud = null; scAudioUi(); toast(Q.t('انشال الصوت')); return; }
   $('scAudF').click();
 }
-$('scAudF').onchange = e => {
+$('scAudF').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if(!f) return;
-  if(f.size > 300000){ toast(Q.t('الصوت كبير، الحد ٣٠٠ كيلو')); return; }
-  const r = new FileReader();
-  r.onload = () => { const d = String(r.result); if(!d.startsWith('data:audio/')){ toast(Q.t('هذا مو ملف صوت')); return; } scAud = d; scAudioUi(); toast(Q.t('انضاف الصوت ✓')); };
-  r.onerror = () => toast(Q.t('ما قدرت أقرأ الصوت'));
-  r.readAsDataURL(f);
+  const isA = f.type.startsWith('audio/'), isV = f.type.startsWith('video/');
+  if(!isA && !isV){ toast(Q.t('هذا مو ملف صوت')); return; }
+  if(f.size > 120e6){ toast(Q.t('الملف كبير مرة')); return; }
+  const rd = fn => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r[fn](f); });
+  try{
+    if(isA && f.size <= 300000){ scAud = String(await rd('readAsDataURL')); scAudioUi(); toast(Q.t('انضاف الصوت ✓')); return; }
+    toast(Q.t('جاري تجهيز الصوت…'));
+    const ab = await rd('readAsArrayBuffer'), AC = window.AudioContext || window.webkitAudioContext, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const ctx = new AC(); let buf;
+    try{ buf = await new Promise((ok, no) => { const r = ctx.decodeAudioData(ab, ok, no); if(r && r.then) r.then(ok, no); }); } finally{ try{ ctx.close(); }catch(_){} }
+    const SR = 11025, len = Math.min(buf.duration, 10), off = new OC(1, Math.max(1, Math.ceil(len * SR)), SR), src = off.createBufferSource();
+    src.buffer = buf; src.connect(off.destination); src.start(0);
+    const out = (await off.startRendering()).getChannelData(0), n = out.length, wav = new DataView(new ArrayBuffer(44 + n * 2));
+    const w = (o, t) => { for(let i = 0; i < t.length; i++) wav.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); wav.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+    wav.setUint32(24, SR, true); wav.setUint32(28, SR * 2, true); wav.setUint16(32, 2, true); wav.setUint16(34, 16, true); w(36, 'data'); wav.setUint32(40, n * 2, true);
+    for(let i = 0; i < n; i++){ const v = Math.max(-1, Math.min(1, out[i])); wav.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+    const d = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = no; r.readAsDataURL(new Blob([wav], { type:'audio/wav' })); });
+    if(d.length > 400000){ toast(Q.t('الصوت كبير')); return; }
+    scAud = d; scAudioUi(); toast(Q.t('انضاف الصوت ✓ (أول ١٠ ثواني)'));
+  }catch(err){ toast(Q.t('ما قدرت أجهّز الصوت')); }
 };
 (function(){
   const rail = $('ovRail'), d = $('ovDraw'), dt = $('ovDt'); let cur = null;
