@@ -713,6 +713,7 @@
   .ovb .ci{width:46px;height:46px;border-radius:50%;background:rgba(32,32,34,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;font-size:18px;font-weight:800;border:1px solid rgba(255,255,255,.12)}
   .ovb .ci svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .ovb:active .ci{transform:scale(.9)}
+  .ovb.on .ci{background:var(--gold);color:#111;box-shadow:0 0 0 2px rgba(var(--w),.35)}
   .ovb.ovx{display:none}
   .ovrail.open .ovb.ovx{display:flex}
   .ovb.ovchev .ci{width:46px;border-radius:99px;height:34px}
@@ -1635,7 +1636,7 @@ apply();})();</script>
     <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
   </div>
 </div>
-<input type="file" id="stFile" accept="image/*,video/*" hidden>
+<input type="file" id="stFile" accept="image/*,video/*" hidden><input type="file" id="scAudF" accept="audio/*" hidden>
 <div class="sheetbg" id="pcBg"><div class="sheet asheet"><i class="grab"></i><div class="astars" aria-hidden="true">★ ★ ★</div><h3>أرسل صورة</h3><img id="pcPrev" class="stprev" alt=""><button type="button" class="pcchip" id="pcOnce"><span>👁</span><span>مرة واحدة فقط<small>تختفي بعد ما يشوفها الشخص ولا تنحفظ</small></span><i class="sw"></i></button><button id="pcGo">إرسال الصورة</button><button class="acancel" id="pcCancel">إلغاء</button></div></div>
 <div class="pv hidden" id="pv"><img id="pvImg" alt="" draggable="false"><canvas id="pvCv" class="pvcv"></canvas><div class="pvwm" id="pvWm"></div><div class="pvlock hidden" id="pvLock"><b>👁</b><span data-noi18n id="pvLockT"></span></div><div class="pvtop"><span id="pvHint" data-noi18n></span><button id="pvX" aria-label="إغلاق">✕</button></div></div>
 <div class="sv hidden" id="sv"><img id="svImg" alt=""><video id="svVid" muted playsinline></video><i class="svl" id="svL"></i><i class="svr" id="svR"></i><div class="svtop"><div class="svbars" id="svBars"></div><div class="svhead"><div id="svAv"></div><b id="svName" data-noi18n></b><time id="svTime" data-noi18n></time><span class="svsp"></span><button id="svDel" class="svb hidden" aria-label="حذف">🗑</button><button id="svX" class="svb" aria-label="إغلاق">✕</button></div></div><div class="svcap" id="svCap" data-noi18n></div><div class="svspin"></div></div>
@@ -2104,6 +2105,12 @@ apply();})();</script>
 ما قدرت أحفظ|Couldn't save|No se pudo guardar|Échec de l'enregistrement|保存失败|सहेज नहीं सका|Não foi possível salvar|Не удалось сохранить
 القصة كبيرة، خفّف الإضافات|Story too large, remove some additions|La historia es muy grande, quita algo|Story trop lourde, retire des ajouts|快拍太大，请减少添加内容|स्टोरी बहुत बड़ी है, कुछ हटाएँ|Story muito grande, remova algo|История слишком большая, уберите часть
 ما قدرت أجهّز القصة|Couldn't prepare the story|No se pudo preparar la historia|Impossible de préparer la story|无法处理快拍|स्टोरी तैयार नहीं हो सकी|Não foi possível preparar a story|Не удалось подготовить историю
+الصوت للصور بس|Audio is for photos only|El audio es solo para fotos|L'audio est réservé aux photos|音频仅限照片|ऑडियो केवल फ़ोटो के लिए है|Áudio só para fotos|Звук только для фото
+انشال الصوت|Audio removed|Audio quitado|Audio retiré|已移除音频|ऑडियो हटाया गया|Áudio removido|Звук удалён
+الصوت كبير، الحد ٣٠٠ كيلو|Audio too large, max 300 KB|Audio muy grande, máx. 300 KB|Audio trop lourd, max 300 Ko|音频太大，最大 300 KB|ऑडियो बहुत बड़ा है, अधिकतम 300 KB|Áudio muito grande, máx. 300 KB|Звук слишком большой, макс. 300 КБ
+هذا مو ملف صوت|This isn't an audio file|Este no es un archivo de audio|Ce n'est pas un fichier audio|这不是音频文件|यह ऑडियो फ़ाइल नहीं है|Este não é um arquivo de áudio|Это не аудиофайл
+انضاف الصوت ✓|Audio added ✓|Audio añadido ✓|Audio ajouté ✓|已添加音频 ✓|ऑडियो जोड़ा गया ✓|Áudio adicionado ✓|Звук добавлен ✓
+ما قدرت أقرأ الصوت|Couldn't read the audio|No se pudo leer el audio|Impossible de lire l'audio|无法读取音频|ऑडियो पढ़ नहीं सका|Não foi possível ler o áudio|Не удалось прочитать звук
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -3342,8 +3349,9 @@ function scView(mode){
   if(mode === 'cam'){ const h = $('scHint'); h.classList.remove('off'); clearTimeout(scHintT); scHintT = setTimeout(() => h.classList.add('off'), 4500); camStart(); }
   if(mode === 'text'){ scPaint(); setTimeout(() => { try{ $('scTa').focus(); }catch(_){} }, 60); }
 }
+let scAud = null; const storyAud = {};
 function stReset(){
-  stTok++; pendStory = null; const pv = $('stPrevV'); try{ pv.pause(); }catch(_){} pv.removeAttribute('src'); $('stPrev').removeAttribute('src'); $('stProc').classList.add('hidden'); $('stProcB').style.width = '0'; $('stCap').value = ''; $('scTa').value = ''; ovClear();
+  scAud = null; try{ scAudioUi(); }catch(_){} stTok++; pendStory = null; const pv = $('stPrevV'); try{ pv.pause(); }catch(_){} pv.removeAttribute('src'); $('stPrev').removeAttribute('src'); $('stProc').classList.add('hidden'); $('stProcB').style.width = '0'; $('stCap').value = ''; $('scTa').value = ''; ovClear();
 }
 function openComposer(){
   stReset(); const d = $('scDots'); if(!d.children.length) SGRAD.forEach((_, i) => { const e = mk('i'); e.style.background = scBg(i); e.onclick = () => { scGi = i; scPaint(); }; d.append(e); });
@@ -3578,11 +3586,25 @@ async function ovDownload(){
   }catch(e){ toast(Q.t('ما قدرت أحفظ')); }
   finally{ pr.classList.add('hidden'); }
 }
+function scAudioUi(){ const b = document.querySelector('#ovRail [data-k="a"]'); if(b) b.classList.toggle('on', !!scAud); }
+function scAudioBtn(){
+  if(scCurV){ toast(Q.t('الصوت للصور بس')); return; }
+  if(scAud){ scAud = null; scAudioUi(); toast(Q.t('انشال الصوت')); return; }
+  $('scAudF').click();
+}
+$('scAudF').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  if(f.size > 300000){ toast(Q.t('الصوت كبير، الحد ٣٠٠ كيلو')); return; }
+  const r = new FileReader();
+  r.onload = () => { const d = String(r.result); if(!d.startsWith('data:audio/')){ toast(Q.t('هذا مو ملف صوت')); return; } scAud = d; scAudioUi(); toast(Q.t('انضاف الصوت ✓')); };
+  r.onerror = () => toast(Q.t('ما قدرت أقرأ الصوت'));
+  r.readAsDataURL(f);
+};
 (function(){
   const rail = $('ovRail'), d = $('ovDraw'), dt = $('ovDt'); let cur = null;
   rail.addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if(!b) return; const k = b.dataset.k;
-    if(k === 'x') rail.classList.toggle('open'); else if(k === 'a') toast(Q.t('إضافة الصوت قريباً')); else if(k === 'd') ovDrawOn(true); else if(k === 'v') ovDownload(); else ovOpen(k);
+    if(k === 'x') rail.classList.toggle('open'); else if(k === 'a') scAudioBtn(e); else if(k === 'd') ovDrawOn(true); else if(k === 'v') ovDownload(); else ovOpen(k);
   });
   const pt = e => { const r = d.getBoundingClientRect(); return [ovClamp((e.clientX - r.left) / r.width), ovClamp((e.clientY - r.top) / r.height)]; };
   d.addEventListener('pointerdown', e => { e.preventDefault(); try{ d.setPointerCapture(e.pointerId); }catch(_){} cur = { c:ovCol, w:.012, p:[pt(e)] }; ovStrokes.push(cur); ovRedraw(); });
@@ -3606,8 +3628,9 @@ async function scPublish(){
     }
     const pr = push(R('stories'));
     await set(pr, clean({ by:me.name, byUser:me.username, uid:me.uid, t:Date.now(), cap }));
-    try{ await set(R('storyMedia/' + pr.key), { d:data }); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
-    storyImg[pr.key] = data; burstAt(b, 40); closeComposer(); toast(Q.t('انضافت القصة ✓'));
+    const au = scMode === 'media' && !scCurV && scAud && data.startsWith('data:image/') ? scAud : null;
+    try{ await set(R('storyMedia/' + pr.key), au ? { d:data, a:au } : { d:data }); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
+    storyImg[pr.key] = data; storyAud[pr.key] = au || ''; burstAt(b, 40); closeComposer(); toast(Q.t('انضافت القصة ✓'));
   }catch(e){ toast(Q.t('ما انضافت القصة')); }
   finally{ b.disabled = false; }
 }
@@ -3618,12 +3641,12 @@ const svRtl = () => document.documentElement.dir === 'rtl';
 function svBars(){ const bx = $('svBars'); bx.textContent = ''; SV.grp.items.forEach((_, k) => { const i = mk('i'); i.append(mk('b')); if(k < SV.i) i.classList.add('done'); bx.append(i); }); }
 async function svShow(k){
   SV.i = k; const [id, s] = SV.grp.items[k], tok = ++SV.tok; cancelAnimationFrame(SV.raf); SV.paused = false; SV.rem = SDUR;
-  svBars(); const img = $('svImg'); img.classList.remove('on'); $('sv').classList.add('load');
+  svAudStop(); svBars(); const img = $('svImg'); img.classList.remove('on'); $('sv').classList.add('load');
   $('svName').textContent = SV.grp.uid === me.uid ? Q.t('قصتك') : SV.grp.by; $('svTime').textContent = ago(s.t); $('svCap').textContent = s.cap || '';
   const av = $('svAv'); av.textContent = ''; av.append(avatarEl(SV.grp.uid, SV.grp.by, 'sm'));
   $('svDel').classList.toggle('hidden', !(SV.grp.uid === me.uid || isAdmin)); markSeen(id);
   let d = storyImg[id];
-  if(!d){ try{ const sn = await get(R('storyMedia/' + id)); d = sn.exists() ? sn.val().d : null; if(d) storyImg[id] = d; }catch(_){} }
+  if(!d || storyAud[id] === undefined){ try{ const sn = await get(R('storyMedia/' + id)); if(sn.exists()){ const v = sn.val(); d = v.d; storyImg[id] = d; storyAud[id] = v.a || ''; } }catch(_){} }
   if(tok !== SV.tok) return;
   if(!d){ svNext(); return; }
   const vd = $('svVid'), isV = d.startsWith('data:video'); SV.vid = isV; SV.dur = SDUR; SV.rem = SDUR;
@@ -3635,7 +3658,7 @@ async function svShow(k){
     vd.src = d; vd.load(); return;
   }
   vd.pause(); vd.removeAttribute('src'); vd.classList.remove('on');
-  img.onload = () => { if(tok !== SV.tok) return; img.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); svTick(tok); };
+  img.onload = () => { if(tok !== SV.tok) return; img.classList.add('on'); $('sv').classList.remove('load'); SV.t0 = performance.now(); svAudPlay(id); svTick(tok); };
   img.src = d; if(img.complete && img.naturalWidth) img.onload();
 }
 function svTick(tok){
@@ -3643,19 +3666,22 @@ function svTick(tok){
   const f = now => {
     if(tok !== SV.tok) return;
     const vd = SV.vid ? $('svVid') : null;
-    if(SV.paused){ if(vd && !vd.paused) vd.pause(); SV.t0 = now - (SV.dur - SV.rem); SV.raf = requestAnimationFrame(f); return; }
+    if(SV.paused){ if(SV.au && !SV.au.paused) SV.au.pause(); if(vd && !vd.paused) vd.pause(); SV.t0 = now - (SV.dur - SV.rem); SV.raf = requestAnimationFrame(f); return; }
     if(vd && vd.paused && !vd.ended) vd.play().catch(() => {});
+    if(SV.au && SV.au.src && SV.au.paused && !SV.au.ended) SV.au.play().catch(() => {});
     const el = now - SV.t0; SV.rem = Math.max(0, SV.dur - el); if(bar) bar.style.width = Math.min(100, el / SV.dur * 100) + '%';
     if(el >= SV.dur){ svNext(); return; } SV.raf = requestAnimationFrame(f);
   };
   SV.raf = requestAnimationFrame(f);
 }
+function svAudStop(){ if(SV.au){ try{ SV.au.pause(); }catch(_){} SV.au.removeAttribute('src'); } }
+function svAudPlay(id){ const a = storyAud[id]; if(!a) return; if(!SV.au) SV.au = new Audio(); SV.au.src = a; SV.au.loop = true; SV.au.play().catch(() => {}); }
 function svNext(){ if(SV.i < SV.grp.items.length - 1) svShow(SV.i + 1); else svClose(); }
 function svPrev(){ svShow(Math.max(0, SV.i - 1)); }
-function svClose(){ SV.tok++; cancelAnimationFrame(SV.raf); $('sv').classList.add('hidden'); $('svImg').removeAttribute('src'); { const vd = $('svVid'); vd.pause(); vd.removeAttribute('src'); vd.classList.remove('on'); } renderStories(); }
+function svClose(){ svAudStop(); SV.tok++; cancelAnimationFrame(SV.raf); $('sv').classList.add('hidden'); $('svImg').removeAttribute('src'); { const vd = $('svVid'); vd.pause(); vd.removeAttribute('src'); vd.classList.remove('on'); } renderStories(); }
 function openStory(grp){
   const sn = sseen(); let k = grp.items.findIndex(([id]) => !sn[id]); if(k < 0) k = 0;
-  SV.grp = grp; $('sv').classList.remove('hidden'); svShow(k);
+  SV.grp = grp; if(!SV.au){ SV.au = new Audio(); } $('sv').classList.remove('hidden'); svShow(k);
 }
 $('svX').onclick = svClose;
 $('svDel').onclick = async () => {
