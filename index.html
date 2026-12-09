@@ -1146,6 +1146,12 @@
   .flempty{text-align:center;color:var(--muted);padding:26px 0}
   @keyframes flup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
   @keyframes flfade{from{opacity:0}to{opacity:1}}
+
+  .cxchat{display:flex;flex-direction:column;gap:8px;padding:14px 14px 16px;background:rgba(var(--sol),.97)}
+  .cxchat .cxch{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:6px}
+  .cxchat .cmsg{max-width:82%;align-self:flex-start;margin:0}
+  .cxchat .cmsg.mine{align-self:flex-end}
+  .crow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>(function(){var H=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
 function pref(){try{return localStorage.getItem('qasi-theme')||'auto'}catch(e){return 'auto'}}
@@ -3876,7 +3882,7 @@ $('nameBtn').onclick = async ()=>{
 let mailData = {}, sentData = {}, sentOff = null, peerNow = null, thSeen = null, convSig = null;
 const readKey = () => 'qasi-read-' + me.uid;
 const readMap = () => { try{ return JSON.parse(localStorage.getItem(readKey()) || '{}'); }catch(_){ return {}; } };
-const markRead = (uid, t) => { try{ const m = readMap(); if((m[uid] || 0) >= t) return; m[uid] = t; localStorage.setItem(readKey(), JSON.stringify(m)); }catch(_){} };
+const markRead = (uid, t) => { try{ clearUnr(uid); const m = readMap(); if((m[uid] || 0) >= t) return; m[uid] = t; localStorage.setItem(readKey(), JSON.stringify(m)); }catch(_){} };
 function convs(){
   const map = {};
   const add = (peer, name, user, m) => { if(!peer) return; const c = map[peer] || (map[peer] = { uid:peer, name:'', username:'', items:[] }); if(name) c.name = name; if(user) c.username = user; c.items.push(m); };
@@ -3979,7 +3985,12 @@ $('nickIn').onkeydown = e => { if(e.key === 'Enter') saveNick($('nickIn').value)
 const muteKey = () => 'qasi-mute-' + me.uid;
 const muteMap = () => { try{ return JSON.parse(localStorage.getItem(muteKey()) || '{}'); }catch(_){ return {}; } };
 const isMuted = uid => !!muteMap()[uid];
-const isUnread = (c, rm) => !!c.lastIn && !isMuted(c.uid) && c.lastIn.t > (rm[c.uid] || 0);
+const unrKey = () => 'qasi-unr-' + me.uid, pinKey = () => 'qasi-pin-' + me.uid;
+const unrMap = () => { try{ return JSON.parse(localStorage.getItem(unrKey()) || '{}'); }catch(_){ return {}; } };
+const pinMap = () => { try{ return JSON.parse(localStorage.getItem(pinKey()) || '{}'); }catch(_){ return {}; } };
+const isPinned = uid => !!pinMap()[uid];
+function clearUnr(uid){ try{ const u = unrMap(); if(u[uid]){ delete u[uid]; localStorage.setItem(unrKey(), JSON.stringify(u)); } }catch(_){} }
+const isUnread = (c, rm) => !!unrMap()[c.uid] || (!!c.lastIn && !isMuted(c.uid) && c.lastIn.t > (rm[c.uid] || 0));
 function subPrefs(){
   if(prefsOff) return;
   prefsOff = onValue(R('prefs/' + me.uid), snap => {
@@ -4014,6 +4025,34 @@ function refreshMsgs(){
   if(vis('s-thread') && peerNow) renderThread(false);
   const rm = readMap(); $('tabs').querySelector('[data-t="s-msg"]').classList.toggle('dot', convs().some(c => isUnread(c, rm)));
 }
+
+/* ---------- قائمة الضغطة الطويلة على المحادثة ---------- */
+function chatPrev(c){
+  const name = dispName(c.uid, c.name || ('@' + c.username)), box = mk('div', 'cxchat'), hd = mk('div', 'cxch'), nm = mk('span', '', name); nm.setAttribute('data-noi18n', '');
+  hd.append(avatarEl(c.uid, name, 'sm'), nm); box.append(hd);
+  c.items.slice(-6).forEach(m => {
+    const b = mk('div', 'cmsg' + (m.mine ? ' mine' : '')); b.style.animation = 'none';
+    b.append(mk('div', '', m.mid ? (m.once ? '📷 صورة لمرة وحدة' : '🖼️ صورة') : m.text)); b.append(tmEl(m.t)); box.append(b);
+  });
+  return box;
+}
+async function delConvC(c){
+  if(!confirm('تحذف المحادثة عندك؟')) return;
+  const loc = { ...sentData };
+  await Promise.all(c.items.map(m => { if(String(m.id).startsWith('l')){ delete loc[m.id]; return null; } return set(R((m.mine ? 'sent/' : 'mail/') + me.uid + '/' + m.id), null).catch(() => {}); }));
+  sentData = loc; refreshMsgs();
+}
+function convCtx(c){
+  const unr = isUnread(c, readMap()), pin = isPinned(c.uid), mu = isMuted(c.uid);
+  const flip = (key, getter, v) => { try{ const m = getter(); if(v) m[c.uid] = 1; else delete m[c.uid]; localStorage.setItem(key(), JSON.stringify(m)); }catch(_){} refreshMsgs(); };
+  return { prevEl: () => chatPrev(c), items: [
+    unr ? ['✓ تعليم كمقروء', () => { if(c.lastIn) markRead(c.uid, c.lastIn.t); clearUnr(c.uid); refreshMsgs(); }]
+        : ['🔵 تعليم كغير مقروء', () => { const m = unrMap(); m[c.uid] = 1; try{ localStorage.setItem(unrKey(), JSON.stringify(m)); }catch(_){} refreshMsgs(); }],
+    [pin ? '📌 إلغاء التثبيت' : '📌 تثبيت', () => { flip(pinKey, pinMap, !pin); toast(pin ? 'انلغى التثبيت' : 'تم التثبيت'); }],
+    [mu ? '🔔 إلغاء الكتم' : '🔕 كتم', () => { flip(muteKey, muteMap, !mu); toast(mu ? 'انلغى كتم المحادثة' : 'تم كتم المحادثة'); }],
+    ['🗑 حذف', () => delConvC(c), true]
+  ] };
+}
 function convRow(av, title, sub, time, unread, fn){
   const r = mk('div', 'crow' + (unread ? ' unread' : '')); r.onclick = fn;
   const b = mk('div', 'cinfo'); b.append(mk('div', 'cn', title), mk('div', 'cs', sub));
@@ -4023,7 +4062,7 @@ function convRow(av, title, sub, time, unread, fn){
 function renderConvs(){
   const box = $('convList'); box.textContent = '';
   const sig = {}; 
-  const q = norm($('msgQ').value.replace(/^@/, '')), rm = readMap(), list = convs();
+  const q = norm($('msgQ').value.replace(/^@/, '')), rm = readMap(), pins = pinMap(), list = convs().sort((a, b) => (pins[b.uid] ? 1 : 0) - (pins[a.uid] ? 1 : 0));
   if(!q){
     const g = mk('div', 'av lg globe', '🌍');
     const cl = chatLast && !blockSet[chatLast.uid] ? chatLast : null;
@@ -4033,8 +4072,9 @@ function renderConvs(){
   list.filter(c => !q || norm(c.name || '').includes(q) || norm(c.username || '').startsWith(q)).forEach(c => {
     seen.add(c.uid);
     const l = c.last, name = c.name || ('@' + c.username);
-    const row = convRow(avatarEl(c.uid, name, 'lg'), dispName(c.uid, name) + (isMuted(c.uid) ? ' 🔕' : ''), (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
+    const row = convRow(avatarEl(c.uid, name, 'lg'), dispName(c.uid, name) + (pins[c.uid] ? ' 📌' : '') + (isMuted(c.uid) ? ' 🔕' : ''), (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
     sig[c.uid] = l.t; if(convSig && convSig[c.uid] !== l.t) row.classList.add('bump');
+    row._ctx = () => convCtx(c);
     box.append(row);
   });
   if(q && dir){
@@ -4098,7 +4138,7 @@ function delMine(m){
 }
 function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); }
 function openThread(peer){
-  peerNow = peer; repSt.th = null; paintRep('th'); thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = ''; $('thIn').parentNode.classList.remove('has');
+  clearUnr(peer.uid); peerNow = peer; repSt.th = null; paintRep('th'); thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = ''; $('thIn').parentNode.classList.remove('has');
   setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmId(peer.uid), thmId(peer.uid) !== 'dflt');
   subMail(); renderThread(true); refreshMsgs();
   setTimeout(() => { const l = $('thList'); l.scrollTop = l.scrollHeight; }, 60);
@@ -4752,8 +4792,10 @@ function openCtx(el, cfg){
   const bg = mk('div', 'cxbg'); bg.onclick = cxClose; o.append(bg);
   const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, pad = 14;
   const prev = mk('div', 'cxprev'), menu = mk('div', 'cxmenu'); let bar = null;
-  const cl = el.cloneNode(true); cl.classList.remove('new', 'gone'); cl.querySelectorAll('.cmts,video,button.more').forEach(x => x.remove()); prev.append(cl);
-  prev.style.width = r.width + 'px';
+  const pw = cfg.prevEl ? Math.min(W - 2 * pad, 440) : r.width, pl = cfg.prevEl ? (W - pw) / 2 : r.left;
+  if(cfg.prevEl){ prev.append(cfg.prevEl()); }
+  else{ const cl = el.cloneNode(true); cl.classList.remove('new', 'gone'); cl.querySelectorAll('.cmts,video,button.more').forEach(x => x.remove()); prev.append(cl); }
+  prev.style.width = pw + 'px';
   if(cfg.react){
     bar = mk('div', 'cxbar'); const r1 = mk('div', 'cxrow'), r2 = mk('div', 'cxrow cxrow2'), cur = cfg.cur ? cfg.cur() : null;
     const eb = (e, i) => { const b = mk('button', 'cxe' + (cur === e ? ' on' : ''), e); b.style.setProperty('--i', i); b.setAttribute('data-noi18n', ''); b.onclick = ev => { ev.stopPropagation(); cxClose(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} cfg.react(e); }; return b; };
@@ -4766,16 +4808,16 @@ function openCtx(el, cfg){
   o.append(prev, menu);
   function place(){
     const bh = bar ? bar.offsetHeight : 0, mh = menu.offsetHeight, gap = 10;
-    let ph = Math.min(r.height, H * .42);
+    let ph = Math.min(cfg.prevEl ? prev.firstChild.offsetHeight : r.height, cfg.prevEl ? H * .5 : H * .42);
     const room = H - 2 * 24 - bh - mh - 2 * gap; if(ph > room) ph = Math.max(60, room);
     prev.style.height = ph + 'px';
     const total = bh + (bh ? gap : 0) + ph + gap + mh;
     let top = r.top - (bh ? bh + gap : 0); top = Math.max(24, Math.min(top, H - total - 24));
-    const right = r.left + r.width / 2 > W / 2;
-    const fit = (w, ref) => Math.max(pad, Math.min(right ? r.left + r.width - w : r.left, W - pad - w));
+    const right = cfg.prevEl ? getComputedStyle(document.documentElement).direction === 'rtl' : r.left + r.width / 2 > W / 2;
+    const fit = (w, ref) => Math.max(pad, Math.min(right ? pl + pw - w : pl, W - pad - w));
     if(bar){ bar.style.top = top + 'px'; bar.style.left = fit(bar.offsetWidth) + 'px'; }
     const pt = top + (bh ? bh + gap : 0);
-    prev.style.top = pt + 'px'; prev.style.left = Math.max(pad, Math.min(r.left, W - pad - r.width)) + 'px';
+    prev.style.top = pt + 'px'; prev.style.left = Math.max(pad, Math.min(pl, W - pad - pw)) + 'px';
     menu.style.top = pt + ph + gap + 'px'; menu.style.left = fit(menu.offsetWidth) + 'px';
   }
   place(); requestAnimationFrame(() => { o.classList.add('show'); });
@@ -4786,13 +4828,13 @@ function openCtx(el, cfg){
   const cancel = () => { clearTimeout(t); t = null; };
   document.addEventListener('pointerdown', e => {
     if(e.pointerType === 'mouse' && e.button !== 0) return;
-    const n = e.target.closest && e.target.closest('.cmsg,.post'); if(!n || !n._ctx || e.target.closest('button,input,textarea,a,video,.cmts,.rx')) return;
+    const n = e.target.closest && e.target.closest('.cmsg,.post,.crow'); if(!n || !n._ctx || e.target.closest('button,input,textarea,a,video,.cmts,.rx')) return;
     el = n; sx = e.clientX; sy = e.clientY; cancel();
     t = setTimeout(() => { t = null; fired = Date.now(); const c = n._ctx(); if(c) openCtx(n, c); }, 480);
   }, { passive:true });
   document.addEventListener('pointermove', e => { if(t && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); }, { passive:true });
   ['pointerup', 'pointercancel', 'scroll'].forEach(k => document.addEventListener(k, cancel, { passive:true, capture:true }));
-  document.addEventListener('contextmenu', e => { const n = e.target.closest && e.target.closest('.cmsg,.post'); if(n && n._ctx){ e.preventDefault(); if(Date.now() - fired > 700){ fired = Date.now(); cancel(); const c = n._ctx(); if(c) openCtx(n, c); } } });
+  document.addEventListener('contextmenu', e => { const n = e.target.closest && e.target.closest('.cmsg,.post,.crow'); if(n && n._ctx){ e.preventDefault(); if(Date.now() - fired > 700){ fired = Date.now(); cancel(); const c = n._ctx(); if(c) openCtx(n, c); } } });
   document.addEventListener('click', e => { if(Date.now() - fired < 500){ e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('keydown', e => { if(e.key === 'Escape') cxClose(); });
 })();
