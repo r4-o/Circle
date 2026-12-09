@@ -2308,7 +2308,7 @@ const COLORS = SYR ? ['#1fa35a','#7be0a6','#e9fff1','#ce1126','#ffffff','#7fe3ff
 const rnd = (a,b)=>a+Math.random()*(b-a);
 
 function resize(){
-  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const dpr = Math.min(window.devicePixelRatio||1, 1.5);
   W = innerWidth; H = innerHeight;
   cv.width = W*dpr; cv.height = H*dpr;
   cx.setTransform(dpr,0,0,dpr,0,0);
@@ -2346,7 +2346,6 @@ function shootingStar(){
 }
 
 function frame(t){
-  if(window.__bgPause){ requestAnimationFrame(frame); return; }
   cx.clearRect(0,0,W,H);
 
   if(t > nextStar){ shootingStar(); nextStar = t + rnd(4500,9000); }
@@ -2368,12 +2367,19 @@ function frame(t){
     cx.globalAlpha = d.a*tw; cx.fillStyle = P.b;
     cx.beginPath(); cx.arc(d.dx, d.dy, d.r, 0, 6.283); cx.fill();
   }
-  cx.lineWidth = .6;
-  for(let i=0;i<dust.length;i++){
-    for(let j=i+1;j<dust.length;j++){
-      const a = dust[i], b = dust[j], dx = a.dx-b.dx, dy = a.dy-b.dy, d2 = dx*dx+dy*dy;
-      if(d2 < 9000){ cx.globalAlpha = (1-d2/9000)*.2; cx.strokeStyle = P.a; cx.beginPath(); cx.moveTo(a.dx,a.dy); cx.lineTo(b.dx,b.dy); cx.stroke(); }
+  cx.lineWidth = .6; cx.strokeStyle = P.a;
+  for(let k=0;k<4;k++){
+    const lo = k/4, hi = (k+1)/4; let any = false;
+    cx.beginPath();
+    for(let i=0;i<dust.length;i++){
+      const a = dust[i];
+      for(let j=i+1;j<dust.length;j++){
+        const b = dust[j], dx = a.dx-b.dx; if(dx > 95 || dx < -95) continue;
+        const dy = a.dy-b.dy, f = 1 - (dx*dx+dy*dy)/9000;
+        if(f > lo && f <= hi){ cx.moveTo(a.dx,a.dy); cx.lineTo(b.dx,b.dy); any = true; }
+      }
     }
+    if(any){ cx.globalAlpha = (lo+hi)/2*.2; cx.stroke(); }
   }
 
   for(let i=rings.length-1;i>=0;i--){
@@ -2441,7 +2447,7 @@ addEventListener('pointermove', e=>{
   if(n - lastSpark > 45){ lastSpark = n; spark(e.clientX, e.clientY, 1); }
 });
 addEventListener('pointerdown', e=>{
-  if(reduce || window.__bgPause) return;
+  if(reduce) return;
   rings.push({x:e.clientX,y:e.clientY,r:4,life:.8,w:2});
   spark(e.clientX, e.clientY, 8, 3);
 });
@@ -3690,8 +3696,8 @@ async function openFolList(kind){
   const label = kind === 'followers' ? 'المتابِعون' : 'يتابع', node = kind === 'followers' ? 'followers' : 'follows';
   const bg = mk('div', 'flsb'); bg.id = 'flSheet'; const sh = mk('div', 'flsh'), hd = mk('div', 'flhd'), t = mk('b', ''), lb = mk('span', '', label), ct = mk('span', ''), x = mk('div', 'flx', '✕'), list = mk('div', 'fllist');
   ct.setAttribute('data-noi18n', ''); t.append(lb, ct);
-  const close = () => { window.__bgPause = false; try{ lazyAv.disconnect(); }catch(_){} bg.remove(); }; x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
-  hd.append(t, x); sh.append(hd, list); bg.append(sh); window.__bgPause = true; document.body.append(bg);
+  const close = () => { try{ lazyAv.disconnect(); }catch(_){} bg.remove(); }; x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  hd.append(t, x); sh.append(hd, list); bg.append(sh); document.body.append(bg);
   let key = '';
   const lazyAv = new IntersectionObserver(es => es.forEach(en => {
     if(!en.isIntersecting) return; const el = en.target; lazyAv.unobserve(el); const id = el.dataset.u, d = dirMem[id] || {};
