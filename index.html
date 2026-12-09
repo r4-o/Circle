@@ -3689,9 +3689,13 @@ async function openFolList(kind){
   const label = kind === 'followers' ? 'المتابِعون' : 'يتابع', node = kind === 'followers' ? 'followers' : 'follows';
   const bg = mk('div', 'flsb'); bg.id = 'flSheet'; const sh = mk('div', 'flsh'), hd = mk('div', 'flhd'), t = mk('b', ''), lb = mk('span', '', label), ct = mk('span', ''), x = mk('div', 'flx', '✕'), list = mk('div', 'fllist');
   ct.setAttribute('data-noi18n', ''); t.append(lb, ct);
-  const close = () => bg.remove(); x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  const close = () => { try{ lazyAv.disconnect(); }catch(_){} bg.remove(); }; x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
   hd.append(t, x); sh.append(hd, list); bg.append(sh); document.body.append(bg);
   let key = '';
+  const lazyAv = new IntersectionObserver(es => es.forEach(en => {
+    if(!en.isIntersecting) return; const el = en.target; lazyAv.unobserve(el); const id = el.dataset.u, d = dirMem[id] || {};
+    const real = avatarEl(id, d.name || '', 'sm'); el.replaceWith(real);
+  }), { root:list, rootMargin:'200px' });
   const paint = async val => {
     const ids = Object.keys(val || {}).filter(id => !blockSet[id]).slice(0, 200), k = ids.slice().sort().join(',');
     if(k === key) return; key = k; ct.textContent = ' · ' + ids.length; list.textContent = '';
@@ -3700,7 +3704,8 @@ async function openFolList(kind){
     const rows = ids.map(id => {
       const d = dirMem[id] || {}, row = mk('div', 'flrow'), nm = mk('div', 'fln'), b = mk('b', '', d.name || '…'), u = mk('span', '', d.username ? '@' + d.username : '');
       b.setAttribute('data-noi18n', ''); u.setAttribute('data-noi18n', ''); nm.append(b, u);
-      row.append(avatarEl(id, d.name || '', 'sm'), nm); const bd = badgeEl(id, true); if(bd) row.append(bd);
+      const av = mk('div', 'av sm'); av.style.background = 'rgba(var(--w),.1)'; av.dataset.u = id; lazyAv.observe(av);
+      row.append(av, nm); const bd = badgeEl(id, true); if(bd) row.append(bd);
       row.onclick = () => { close(); openProfile(id); }; list.append(row); return { id, b, u };
     });
     if(ids.some(id => !dirMem[id])){
