@@ -827,6 +827,15 @@
   .sk-col b{width:38%} .sk-col u{width:92%} .sk-col u + u{width:66%} .sk-col s{width:100%;height:150px;border-radius:16px;margin-top:4px}
   .sk-av,.sk-col b,.sk-col u,.sk-col s{background:linear-gradient(100deg,rgba(var(--w),.07) 30%,rgba(var(--w),.18) 50%,rgba(var(--w),.07) 70%) 0 0/250% 100%;animation:skShim 1.4s linear infinite}
   @keyframes skShim{to{background-position:-250% 0}}
+  .sk-row{display:flex;align-items:center;gap:12px;padding:11px 8px}
+  .sk-row .sk-av{width:52px;height:52px}
+  .sk-row.sm .sk-av{width:40px;height:40px}
+  .sk-row .sk-col{gap:8px;padding-top:0}
+  .sk-row .sk-col b{width:44%} .sk-row .sk-col u{width:72%}
+  .sk-clip{height:min(62vh,520px);border-radius:24px;margin:0 0 14px}
+  .sk-clip,.av.skav{background:linear-gradient(100deg,rgba(var(--w),.07) 30%,rgba(var(--w),.18) 50%,rgba(var(--w),.07) 70%) 0 0/250% 100% !important;animation:skShim 1.4s linear infinite}
+  .sk-wrap{animation:skIn .25s ease both}
+  @keyframes skIn{from{opacity:0}to{opacity:1}}
   html{overscroll-behavior-y:contain}
   .ptr{position:fixed;top:0;left:50%;z-index:60;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate(-50%,-60px);
     background:rgba(var(--sol),.85);border:1px solid var(--edge);box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -1573,7 +1582,7 @@ apply();})();</script>
     <p class="small" id="pFol"></p>
     <div class="ptabs" id="pTabs"><i class="ptind" id="ptInd"></i><button data-pt="posts" class="on">المنشورات</button><button data-pt="saved" id="pTabSaved" class="hidden">المحفوظات</button></div>
     <p class="small" id="pCount"></p>
-    <div id="pPosts"></div>
+    <div id="pSk" class="sk-wrap hidden" aria-hidden="true"></div><div id="pPosts"></div>
   </section>
 
   <section id="s-admin" class="screen hidden">
@@ -2558,7 +2567,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [badgesOff, storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); badgesOff = storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; badgeData = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ mailOk = sentOk = clipsOk = songsOk = false; try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [badgesOff, storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); badgesOff = storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; badgeData = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -3196,6 +3205,15 @@ function renderPosts(){
   em.textContent = activeTag ? 'ما في منشورات بهاد الهاشتاق' : homeMode === 'fol' ? 'تابع ناس منشان تشوف منشوراتهم هنا 👥' : 'ما في منشورات لهلق، كن أول واحد ✍️';
   sync($('postList'), postNodes, all, postEl, updPost);
 }
+function skList(n, kind){
+  const w = mk('div', 'sk-wrap'); w.setAttribute('aria-hidden', 'true');
+  for(let i = 0; i < n; i++){
+    if(kind === 'clip'){ w.append(mk('div', 'sk-clip')); continue; }
+    if(kind === 'post'){ const r = mk('div', 'sk-post'), c = mk('div', 'sk-col'); c.append(mk('b'), mk('u'), mk('u'), mk('s')); r.append(mk('i', 'sk-av'), c); w.append(r); continue; }
+    const r = mk('div', 'sk-row' + (kind === 'sm' ? ' sm' : '')), c = mk('div', 'sk-col'); c.append(mk('b'), mk('u')); r.append(mk('i', 'sk-av'), c); w.append(r);
+  }
+  return w;
+}
 function renderProfPosts(){
   const src = profMode === 'saved' ? savedPosts : profPosts;
   const all = Object.entries(src).filter(([id, p]) => p).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 30);
@@ -3781,7 +3799,7 @@ async function openFolList(kind){
     const rows = ids.map(id => {
       const d = dirMem[id] || {}, row = mk('div', 'flrow'), nm = mk('div', 'fln'), b = mk('b', '', d.name || '…'), u = mk('span', '', d.username ? '@' + d.username : '');
       b.setAttribute('data-noi18n', ''); u.setAttribute('data-noi18n', ''); nm.append(b, u);
-      const av = mk('div', 'av sm'); av.style.background = 'rgba(var(--w),.1)'; av.dataset.u = id; lazyAv.observe(av);
+      const av = mk('div', 'av sm skav'); av.dataset.u = id; lazyAv.observe(av);
       row.append(av, nm); const bd = badgeEl(id, true); if(bd) row.append(bd);
       row.onclick = () => { close(); openProfile(id); }; list.append(row); return { id, b, u };
     });
@@ -3791,7 +3809,7 @@ async function openFolList(kind){
     }
   };
   const c = folCache[uid];
-  if(c && c[node]) paint(c[node]); else list.append(mk('p', 'flempty', 'جاري التحميل…'));
+  if(c && c[node]) paint(c[node]); else list.append(skList(6, 'sm'));
   try{
     const fresh = (await get(R(node + '/' + uid))).val() || {};
     (folCache[uid] = folCache[uid] || {})[node] = fresh; await paint(fresh);
@@ -3835,7 +3853,7 @@ async function openProfile(uid){
   profUid = uid;
   show('s-profile'); paintBadges(); $('pBadgeBtn').classList.toggle('hidden', !isAdmin); $('pBadgeBtn').onclick = () => badgeMenu(uid);
   $('pName').textContent = ''; $('pUser').textContent = ''; $('pPill').textContent = ''; $('pBio').textContent = ''; $('pAvBox').textContent = ''; $('pCount').textContent = ''; $('stF').textContent = $('stG').textContent = $('stP').textContent = '0'; profMode = 'posts'; savedPosts = {}; setPTab();
-  $('pBanner').style.backgroundImage = ''; $('pPosts').textContent = ''; profNodes = {}; profPosts = {};
+  $('pBanner').style.backgroundImage = ''; $('pPosts').textContent = ''; profNodes = {}; profPosts = {}; { const k = $('pSk'); k.textContent = ''; k.append(...skList(2, 'post').children); k.classList.remove('hidden'); } $('pCount').textContent = '';
   $('pEdit').classList.toggle('hidden', uid !== me.uid); $('pGear').classList.toggle('hidden', uid !== me.uid); $('fab').classList.toggle('hidden', uid !== me.uid); $('pMsg').classList.toggle('hidden', uid === me.uid); $('pBlock').classList.toggle('hidden', uid === me.uid); $('pFollow').classList.toggle('hidden', uid === me.uid); $('pFol').textContent = ''; $('pTabSaved').classList.toggle('hidden', uid !== me.uid); $('pRep').classList.toggle('hidden', uid === me.uid);
   paintBanner($('pBanner'), uid);
   const [d, p] = await Promise.all([get(R('directory/' + uid)).then(s => s.val() || {}).catch(() => ({})), getProf(uid)]);
@@ -3862,7 +3880,7 @@ async function openProfile(uid){
   paintB(); pb.onclick = async () => { try{ await setBlock(uid, !blockSet[uid]); }catch(_){} paintB(); };
   $('pRep').onclick = () => askReport({ kind:'u', cid:uid, target:uid, name, user:d.username, text:p.bio || '' });
   if(profOff) profOff();
-  profOff = onValue(query(R('posts'), orderByChild('uid'), equalTo(uid)), snap => { profPosts = snap.val() || {}; renderProfPosts(); }, () => { $('pCount').textContent = 'ما قدرت أجيب المنشورات'; });
+  profOff = onValue(query(R('posts'), orderByChild('uid'), equalTo(uid)), snap => { profPosts = snap.val() || {}; $('pSk').classList.add('hidden'); renderProfPosts(); }, () => { $('pSk').classList.add('hidden'); $('pCount').textContent = 'ما قدرت أجيب المنشورات'; });
 }
 function ptInd(){
   const t = $('pTabs'), on = t.querySelector('button.on'), i = $('ptInd'); if(!on || !on.offsetWidth) return;
@@ -3895,12 +3913,14 @@ function stopClips(){
 }
 function openClips(){
   show('s-clips'); $('clipMsg').textContent = ''; renderTagbars();
-  if(!clipsOff) clipsOff = onValue(R('clips'), snap => { clipsData = snap.val() || {}; renderClips(); }, () => { $('clipMsg').textContent = 'ما قدرت أجيب المقاطع'; });
+  if(!clipsOff) clipsOff = onValue(R('clips'), snap => { clipsData = snap.val() || {}; clipsOk = true; renderClips(); }, () => { clipsOk = true; renderClips(); $('clipMsg').textContent = 'ما قدرت أجيب المقاطع'; });
   renderClips();
 }
+let clipsOk = false, songsOk = false;
 function renderClips(){
   stopClips();
   const feed = $('clipFeed'); feed.textContent = '';
+  if(!clipsOk){ feed.className = ''; feed.append(skList(2, 'clip')); return; }
   const all = Object.entries(clipsData).filter(([id, x]) => x && hasTag(x) && !blockSet[x.uid]).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 30);
   if(!all.length){ feed.className = 'empty'; feed.appendChild(mk('p', 'small', activeTag ? 'ما في مقاطع بهاد الهاشتاق' : 'ما في مقاطع لهلق، كن أول واحد 🎬')); return; }
   feed.className = '';
@@ -4150,10 +4170,11 @@ function pushSeen(peer, t){
   if(!peer || !t || (seenW[peer] || 0) >= t || document.hidden) return; seenW[peer] = t;
   set(R('rseen/' + peer + '/' + me.uid), Math.max(Date.now(), t)).catch(e => { try{ console.warn('rseen write failed', e && e.code); }catch(_){} });
 }
+let mailOk = false, sentOk = false;
 function subMail(){
   subPrefs(); subChatLast(); subSeen();
-  if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; refreshMsgs(); }, () => {});
-  if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; refreshMsgs(); }, () => {});
+  if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; mailOk = true; refreshMsgs(); }, () => { mailOk = true; refreshMsgs(); });
+  if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; sentOk = true; refreshMsgs(); }, () => { sentOk = true; refreshMsgs(); });
 }
 function refreshMsgs(){
   const vis = id => $(id) && !$(id).classList.contains('hidden');
@@ -4204,6 +4225,7 @@ function renderConvs(){
     const cl = chatLast && !blockSet[chatLast.uid] ? chatLast : null;
     box.append(convRow(g, 'الشات العام', cl ? (cl.uid === me.uid ? 'إنت: ' : (cl.by || '—') + ': ') + (cl.text || '') : 'الكل يحكي هون 💬', cl ? ago(cl.t) : '', false, openChat));
   }
+  if(!q && !(mailOk && sentOk) && !list.length){ box.append(skList(5)); return; }
   const seen = new Set();
   list.filter(c => !q || norm(c.name || '').includes(q) || norm(c.username || '').startsWith(q)).forEach(c => {
     seen.add(c.uid);
@@ -4470,6 +4492,7 @@ function subNotifs(){
 }
 function renderNotifs(sa){
   const box = $('nList'); box.textContent = '';
+  if(!notifReady){ box.append(skList(6, 'sm')); return; }
   const es = Object.values(notifData).filter(v => v && !blockSet[v.from]).sort((a, b) => (b.t || 0) - (a.t || 0));
   $('nClear').classList.toggle('hidden', !es.length);
   if(!es.length){ box.append(mk('p', 'small', 'ما في إشعارات لهلق')); return; }
@@ -4782,11 +4805,12 @@ function parseSong(u){
 const OKREF = { yt: /^[\w-]{11}$/, sp: /^(track|album|playlist|episode)\/[A-Za-z0-9]{10,30}$/ };
 function openSongs(){
   show('s-songs'); $('songMsg').textContent = ''; renderTagbars();
-  if(!songsOff) songsOff = onValue(R('songs'), snap => { songsData = snap.val() || {}; renderSongs(); }, () => { $('songMsg').textContent = 'ما قدرت أجيب الأغاني'; });
+  if(!songsOff) songsOff = onValue(R('songs'), snap => { songsData = snap.val() || {}; songsOk = true; renderSongs(); }, () => { songsOk = true; renderSongs(); $('songMsg').textContent = 'ما قدرت أجيب الأغاني'; });
   renderSongs();
 }
 function renderSongs(){
   const list = $('songList'); list.textContent = '';
+  if(!songsOk){ list.append(skList(5)); return; }
   const all = Object.entries(songsData).filter(([id, x]) => x && hasTag(x) && !blockSet[x.uid]).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, 30);
   if(!all.length){ list.appendChild(mk('p', 'small', activeTag ? 'ما في أغاني بهاد الهاشتاق' : 'ما في أغاني لهلق، كن أول واحد 🎵')); return; }
   all.forEach(([id, x], i) => {
