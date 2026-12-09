@@ -1133,8 +1133,8 @@
   /* ===== قائمة المتابعين ===== */
   #s-profile .stats div[data-fl]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}
   #s-profile .stats div[data-fl]:active{opacity:.55;transform:scale(.96)}
-  .flsb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;animation:flfade .22s ease both}
-  .flsh{width:100%;max-width:560px;margin:0 auto;max-height:78%;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--edge);border-bottom:0;border-radius:26px 26px 0 0;animation:flup .3s cubic-bezier(.2,.9,.3,1) both;color:var(--text)}
+  .flsb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;animation:flfade .14s ease both}
+  .flsh{width:100%;max-width:560px;margin:0 auto;max-height:78%;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--edge);border-bottom:0;border-radius:26px 26px 0 0;animation:flup .18s ease-out both;color:var(--text);will-change:transform}
   .flhd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px;font-size:18px}
   .flx{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--w),.1);font-size:15px;cursor:pointer}
   .fllist{overflow:auto;padding:4px 14px calc(var(--sb) + 16px);-webkit-overflow-scrolling:touch}
@@ -2346,6 +2346,7 @@ function shootingStar(){
 }
 
 function frame(t){
+  if(window.__bgPause){ requestAnimationFrame(frame); return; }
   cx.clearRect(0,0,W,H);
 
   if(t > nextStar){ shootingStar(); nextStar = t + rnd(4500,9000); }
@@ -2440,7 +2441,7 @@ addEventListener('pointermove', e=>{
   if(n - lastSpark > 45){ lastSpark = n; spark(e.clientX, e.clientY, 1); }
 });
 addEventListener('pointerdown', e=>{
-  if(reduce) return;
+  if(reduce || window.__bgPause) return;
   rings.push({x:e.clientX,y:e.clientY,r:4,life:.8,w:2});
   spark(e.clientX, e.clientY, 8, 3);
 });
@@ -3689,8 +3690,8 @@ async function openFolList(kind){
   const label = kind === 'followers' ? 'المتابِعون' : 'يتابع', node = kind === 'followers' ? 'followers' : 'follows';
   const bg = mk('div', 'flsb'); bg.id = 'flSheet'; const sh = mk('div', 'flsh'), hd = mk('div', 'flhd'), t = mk('b', ''), lb = mk('span', '', label), ct = mk('span', ''), x = mk('div', 'flx', '✕'), list = mk('div', 'fllist');
   ct.setAttribute('data-noi18n', ''); t.append(lb, ct);
-  const close = () => { try{ lazyAv.disconnect(); }catch(_){} bg.remove(); }; x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
-  hd.append(t, x); sh.append(hd, list); bg.append(sh); document.body.append(bg);
+  const close = () => { window.__bgPause = false; try{ lazyAv.disconnect(); }catch(_){} bg.remove(); }; x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  hd.append(t, x); sh.append(hd, list); bg.append(sh); window.__bgPause = true; document.body.append(bg);
   let key = '';
   const lazyAv = new IntersectionObserver(es => es.forEach(en => {
     if(!en.isIntersecting) return; const el = en.target; lazyAv.unobserve(el); const id = el.dataset.u, d = dirMem[id] || {};
@@ -3720,7 +3721,9 @@ async function openFolList(kind){
     (folCache[uid] = folCache[uid] || {})[node] = fresh; await paint(fresh);
   }catch(_){ if(!(c && c[node])){ list.textContent = ''; list.append(mk('p', 'flempty', 'ما قدرت أحمّل القائمة')); } }
 }
-document.querySelector('#s-profile .stats').addEventListener('click', e => { const d = e.target.closest('[data-fl]'); if(d) openFolList(d.dataset.fl); });
+{ const st = document.querySelector('#s-profile .stats'); let tAt = 0;
+  st.addEventListener('pointerup', e => { const d = e.target.closest('[data-fl]'); if(!d || e.pointerType === 'mouse') return; tAt = Date.now(); openFolList(d.dataset.fl); });
+  st.addEventListener('click', e => { const d = e.target.closest('[data-fl]'); if(d && Date.now() - tAt > 700) openFolList(d.dataset.fl); }); }
 const BKS = { gold:1, red:1, mix:1 };
 function badgeEl(uid, small){ const b = badgeData[uid]; if(!b || !b.t) return null; const e = mk('span', 'bdg ' + (BKS[b.k] ? b.k : 'gold') + (small ? ' sm' : ''), '✦ ' + b.t); e.setAttribute('data-noi18n', ''); return e; }
 function paintBadges(){
