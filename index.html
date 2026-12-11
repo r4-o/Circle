@@ -2295,6 +2295,7 @@ apply();})();</script>
 شارك اليوم|Active today:|Activos hoy:|Actifs aujourd'hui :|今天活跃：|आज सक्रिय:|Ativos hoje:|Сегодня активны:
 كن أول من يكتب اليوم|Be the first to write today|Sé el primero en escribir hoy|Sois le premier à écrire aujourd'hui|成为今天第一个发言的人|आज सबसे पहले लिखें|Seja o primeiro a escrever hoje|Напишите первым сегодня
 🌍 الشات العام|🌍 Public chat|🌍 Chat público|🌍 Chat public|🌍 公共聊天|🌍 पब्लिक चैट|🌍 Chat público|🌍 Общий чат
+Firebase رفض الصوت: انشر القواعد الجديدة rules22|Firebase blocked the audio: publish the new rules (rules22)|Firebase bloqueó el audio: publica las nuevas reglas (rules22)|Firebase a bloqué l'audio : publie les nouvelles règles (rules22)|Firebase 拦截了音频：请发布新规则 rules22|Firebase ने ऑडियो रोका: नए नियम rules22 पब्लिश करें|O Firebase bloqueou o áudio: publique as novas regras (rules22)|Firebase заблокировал звук: опубликуйте новые правила rules22
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -4832,7 +4833,7 @@ async function sendVoice(peer, data){
     dmImg[mid] = data;
     const copy = { to:peer.uid, toName:peer.name || '', toUser:peer.username || '', text, t, mid, once:false };
     push(R('sent/' + me.uid), copy).catch(() => { sentData = { ...sentData, ['l' + t]: copy }; refreshMsgs(); });
-  }catch(e){ toast(Q.t('ما قدرت أرسل الرسالة الصوتية')); }
+  }catch(e){ const c = String((e && (e.code || e.message)) || ''); toast(/permission|denied/i.test(c) ? Q.t('Firebase رفض الصوت: انشر القواعد الجديدة rules22') : Q.t('ما قدرت أرسل الرسالة الصوتية') + (c ? ' (' + c.slice(0, 40) + ')' : '')); }
 }
 $('thMic').onclick = () => recStart();
 $('recX').onclick = () => recStop(false);
