@@ -1184,6 +1184,43 @@
   .crow .cn{font-size:16.5px}
   .crow .cmeta i.udot{width:11px;height:11px}
   .crow.unread{background:rgba(var(--ac),.07)}
+  /* ---------- رسائل صوتية ---------- */
+  .vmsg{display:flex;align-items:center;gap:10px;width:min(232px,62vw);box-sizing:border-box;padding:2px 0}
+  .vmsg .vplay{width:38px;height:38px;flex:none;margin:0;padding:0;border-radius:50%;font-size:14px;display:grid;place-items:center;background:rgba(var(--w),.16);color:var(--text);border:0;box-shadow:none}
+  .cmsg.mine .vmsg .vplay{background:rgba(var(--w),.24)}
+  .vmsg.ld .vplay{opacity:.5}
+  .vbars{flex:1;height:30px;display:flex;align-items:center;gap:2px;cursor:pointer;--vp:0%;position:relative;
+    -webkit-mask:linear-gradient(90deg,#000 var(--vp),rgba(0,0,0,.38) var(--vp));mask:linear-gradient(90deg,#000 var(--vp),rgba(0,0,0,.38) var(--vp))}
+  html[dir="rtl"] .vbars{-webkit-mask:linear-gradient(270deg,#000 var(--vp),rgba(0,0,0,.38) var(--vp));mask:linear-gradient(270deg,#000 var(--vp),rgba(0,0,0,.38) var(--vp))}
+  .vbars i{flex:1;min-width:2px;border-radius:2px;background:currentColor;opacity:.9}
+  .vmsg.on .vbars i{animation:vbar 1s ease-in-out infinite alternate}
+  .vmsg.on .vbars i:nth-child(3n){animation-delay:.2s}.vmsg.on .vbars i:nth-child(3n+1){animation-delay:.45s}
+  @keyframes vbar{to{transform:scaleY(.72)}}
+  .vdur{font-size:12px;opacity:.8;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+  .recbar{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px;border-radius:34px;background:rgba(255,59,48,.14);border:1px solid rgba(255,59,48,.4);animation:flfade .15s ease both}
+  .recbar.hidden{display:none}
+  .recbar button{flex:none;width:44px;height:44px;margin:0;padding:0;border-radius:50%;font-size:18px}
+  .recbar #recX{background:rgba(var(--w),.14) !important;color:var(--text)}
+  .recbar #recGo{background:#ff3b30 !important;color:#fff;border:0}
+  .recdot{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:recBlink 1s ease-in-out infinite}
+  @keyframes recBlink{50%{opacity:.25}}
+  .recbar b{font-variant-numeric:tabular-nums;font-size:16px}
+  .recw{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:24px}
+  .recw i{width:4px;height:40%;border-radius:2px;background:#ff3b30;animation:vbar .6s ease-in-out infinite alternate}
+  .recw i:nth-child(2){animation-delay:.15s}.recw i:nth-child(3){animation-delay:.3s}.recw i:nth-child(4){animation-delay:.1s}.recw i:nth-child(5){animation-delay:.25s}
+  .recw i{transform-origin:center}
+  .cform.hidden{display:none}
+  /* ---------- الألقاب جنب الأسماء ---------- */
+  .bslot:empty{display:none}
+  .bslot .bdg.sm{margin-inline-start:4px}
+  .citem b .bdg.sm{margin-inline-start:5px}
+  #thName .bdg.sm{margin-inline-start:6px}
+  .crow .cn .bdg.sm{margin-inline-start:6px}
+  /* ---------- الشات العام ---------- */
+  .chhd{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .chhd b{font-size:17px}
+  .chhd span{font-size:12px;color:var(--muted)}
+  #s-chat .topbar{margin-bottom:2px}
   /* ---------- مشاهدة مع بعض ---------- */
   #wv{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);background:rgba(var(--sol),.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--text);animation:flfade .2s ease both;max-width:640px;margin:0 auto}
   .wvhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -1396,8 +1433,7 @@ apply();})();</script>
 
   <!-- الشات العام -->
   <section id="s-chat" class="screen hidden">
-    <h2 class="st-title">💬 الشات العام</h2>
-    <div class="seg gosw"><button data-go="s-msg">الرسائل</button><button data-go="s-chat" class="on">الشات العام</button></div>
+    <div class="topbar"><button class="back" id="chatBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="chhd"><b>🌍 الشات العام</b><span id="chatAct" data-noi18n></span></div><span class="sp" style="flex:0 0 42px"></span></div>
     <div id="chatList" class="chatlist"></div>
     <div class="cbar">
     <div class="repbar hidden" id="chatRep"><div class="rq"><b></b><span></span></div><button id="chatRepX" aria-label="إلغاء">✕</button></div>
@@ -1473,7 +1509,8 @@ apply();})();</script>
     <div id="thWrap" class="thwrap"><div id="thList" class="chatlist thlist"></div></div>
     <div class="cbar">
     <div class="repbar hidden" id="thRep"><div class="rq"><b></b><span></span></div><button id="thRepX" aria-label="إلغاء">✕</button></div>
-    <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thPic" type="button" aria-label="صورة">📷</button><input id="thPicF" type="file" accept="image/*" hidden><button id="thSend">↑</button></div>
+    <div class="recbar hidden" id="recBar"><button id="recX" type="button" aria-label="إلغاء">✕</button><span class="recdot"></span><b id="recT" data-noi18n>0:00</b><span class="recw"><i></i><i></i><i></i><i></i><i></i></span><button id="recGo" type="button" aria-label="إرسال">↑</button></div>
+    <div class="cform"><input id="thIn" maxlength="500" placeholder="اكتب رسالة…" autocomplete="off"><button id="thMic" type="button" aria-label="رسالة صوتية">🎤</button><button id="thPic" type="button" aria-label="صورة">📷</button><input id="thPicF" type="file" accept="image/*" hidden><button id="thSend">↑</button></div>
     <p class="small" id="thMsg"></p>
     </div>
   </section>
@@ -2246,6 +2283,18 @@ apply();})();</script>
 الصق رابط أي فيديو يوتيوب وشاهدوه مع بعض بنفس اللحظة|Paste any YouTube link and watch it together in sync|Pega cualquier enlace de YouTube y véanlo juntos a la vez|Colle n'importe quel lien YouTube et regardez-le ensemble en même temps|粘贴任意 YouTube 链接，一起同步观看|कोई भी YouTube लिंक पेस्ट करें और साथ में एक ही पल देखें|Cole qualquer link do YouTube e assistam juntos ao mesmo tempo|Вставьте любую ссылку YouTube и смотрите вместе синхронно
 هذا مو رابط يوتيوب|That's not a YouTube link|Ese no es un enlace de YouTube|Ce n'est pas un lien YouTube|这不是 YouTube 链接|यह YouTube लिंक नहीं है|Esse não é um link do YouTube|Это не ссылка YouTube
 الصق الرابط بإيدك|Paste the link manually|Pega el enlace manualmente|Colle le lien à la main|请手动粘贴链接|लिंक खुद पेस्ट करें|Cole o link manualmente|Вставьте ссылку вручную
+🎤 رسالة صوتية|🎤 Voice message|🎤 Mensaje de voz|🎤 Message vocal|🎤 语音消息|🎤 वॉइस मैसेज|🎤 Mensagem de voz|🎤 Голосовое сообщение
+رسالة صوتية|Voice message|Mensaje de voz|Message vocal|语音消息|वॉइस मैसेज|Mensagem de voz|Голосовое сообщение
+الرسالة الصوتية مو موجودة|Voice message not found|Mensaje de voz no encontrado|Message vocal introuvable|找不到语音消息|वॉइस मैसेज नहीं मिला|Mensagem de voz não encontrada|Голосовое сообщение не найдено
+ما اشتغل الصوت|Couldn't play the audio|No se pudo reproducir|Lecture impossible|无法播放|ऑडियो नहीं चला|Não foi possível reproduzir|Не удалось воспроизвести
+جوالك ما يدعم تسجيل الصوت|Your phone can't record audio|Tu móvil no puede grabar audio|Ton téléphone ne peut pas enregistrer l'audio|你的手机无法录音|आपका फ़ोन ऑडियो रिकॉर्ड नहीं कर सकता|Seu celular não grava áudio|Ваш телефон не может записывать звук
+اسمح للموقع بالمايك من إعدادات المتصفح|Allow microphone access in browser settings|Permite el micrófono en los ajustes del navegador|Autorise le micro dans les réglages du navigateur|请在浏览器设置中允许麦克风|ब्राउज़र सेटिंग में माइक की अनुमति दें|Permita o microfone nas configurações do navegador|Разрешите микрофон в настройках браузера
+التسجيل قصير مرة|Recording too short|Grabación muy corta|Enregistrement trop court|录音太短|रिकॉर्डिंग बहुत छोटी है|Gravação muito curta|Запись слишком короткая
+الرسالة الصوتية طويلة|Voice message too long|Mensaje de voz muy largo|Message vocal trop long|语音消息太长|वॉइस मैसेज बहुत लंबा है|Mensagem de voz muito longa|Голосовое сообщение слишком длинное
+ما قدرت أرسل الرسالة الصوتية|Couldn't send the voice message|No se pudo enviar el mensaje de voz|Impossible d'envoyer le message vocal|无法发送语音消息|वॉइस मैसेज नहीं भेज सका|Não foi possível enviar a mensagem de voz|Не удалось отправить голосовое
+شارك اليوم|Active today:|Activos hoy:|Actifs aujourd'hui :|今天活跃：|आज सक्रिय:|Ativos hoje:|Сегодня активны:
+كن أول من يكتب اليوم|Be the first to write today|Sé el primero en escribir hoy|Sois le premier à écrire aujourd'hui|成为今天第一个发言的人|आज सबसे पहले लिखें|Seja o primeiro a escrever hoje|Напишите первым сегодня
+🌍 الشات العام|🌍 Public chat|🌍 Chat público|🌍 Chat public|🌍 公共聊天|🌍 पब्लिक चैट|🌍 Chat público|🌍 Общий чат
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -2376,7 +2425,7 @@ const WELCOME_MSG = "أهلاً فيكم 🤍";
 
 const $ = id => document.getElementById(id);
 const SCREENS = ['s-login','s-auth','s-verify','s-register','s-banned','s-home','s-clips','s-songs','s-msg','s-edit','s-settings','s-profile','s-admin','s-search','s-chat','s-thread','s-thinfo','s-notif','s-end'];
-const TABBED = { 's-home':'s-home', 's-clips':'s-clips', 's-songs':'s-clips', 's-msg':'s-msg', 's-chat':'s-msg', 's-notif':'s-home', 's-search':'s-search', 's-profile':'s-none' };
+const TABBED = { 's-home':'s-home', 's-clips':'s-clips', 's-songs':'s-clips', 's-msg':'s-msg', 's-notif':'s-home', 's-search':'s-search', 's-profile':'s-none' };
 const ORDER = ['s-login','s-auth','s-verify','s-register','s-home','s-search','s-notif','s-clips','s-songs','s-chat','s-msg','s-thread','s-thinfo','s-profile','s-edit','s-settings','s-admin'];
 let curScreen = null, swTok = 0;
 
@@ -2426,7 +2475,7 @@ const show = id => {
 
   document.body.classList.toggle('wide', !['s-login','s-auth','s-verify','s-register','s-banned','s-end'].includes(id));
   document.body.classList.toggle('fs', id === 's-thread' || id === 's-thinfo' || id === 's-chat');
-  document.body.classList.toggle('fs-tab', id === 's-chat');
+  document.body.classList.toggle('fs-tab', false);
   syncTheme();
   const h1 = card.offsetHeight;
   if(!reduce && h0 && h1 && h0 !== h1){
@@ -3229,7 +3278,8 @@ function postEl(id, p, i){
   const av = avatarEl(p.uid, p.by, 'sm'); av.onclick = () => openProfile(p.uid);
   const tm = mk('time', '', ago(p.t));
   const meta = mk('div', 'pmeta'); meta.onclick = () => openProfile(p.uid);
-  meta.append(mk('b', '', p.by || 'مجهول'), mk('small', '', '@' + (p.byUser || '')), mk('span', 'dot', '·'), tm);
+  const bs = mk('span', 'bslot'); bs.dataset.u = p.uid; fillSlot(bs);
+  meta.append(mk('b', '', p.by || 'مجهول'), bs, mk('small', '', '@' + (p.byUser || '')), mk('span', 'dot', '·'), tm);
   head.append(meta); col.append(head);
   if(p.title) col.append(mk('div', 'ptitle', p.title));
   if(p.text) col.append(mk('div', 'body', p.text));
@@ -3918,7 +3968,11 @@ async function openFolList(kind){
   st.addEventListener('click', e => { const d = e.target.closest('[data-fl]'); if(d && Date.now() - tAt > 700) openFolList(d.dataset.fl); }); }
 const BKS = { gold:1, red:1, mix:1 };
 function badgeEl(uid, small){ const b = badgeData[uid]; if(!b || !b.t) return null; const e = mk('span', 'bdg ' + (BKS[b.k] ? b.k : 'gold') + (small ? ' sm' : ''), '✦ ' + b.t); e.setAttribute('data-noi18n', ''); return e; }
+function fillSlot(el){ el.textContent = ''; const b = badgeEl(el.dataset.u, true); if(b) el.append(b); }
 function paintBadges(){
+  document.querySelectorAll('.bslot').forEach(fillSlot);
+  if(peerNow && curScreen === 's-thread') setHead();
+  if(curScreen === 's-msg') renderConvs();
   const box = $('pBadge'); if(box && profUid){ box.textContent = ''; const e = badgeEl(profUid); if(e) box.append(e); }
   if(chatOff && curScreen === 's-chat') paintChat();
 }
@@ -4271,9 +4325,22 @@ function pushSeen(peer, t){
   set(R('rseen/' + peer + '/' + me.uid), Math.max(Date.now(), t)).catch(e => { try{ console.warn('rseen write failed', e && e.code); }catch(_){} });
 }
 let mailOk = false, sentOk = false;
+function dmNotify(nd){
+  try{
+    if(!pushOn()) return;
+    const fresh = Object.entries(nd).filter(([k, v]) => v && !mailData[k] && v.uid !== me.uid && !blockSet[v.uid] && !isMuted(v.uid) && Date.now() - (v.t || 0) < 120e3);
+    const inThread = peerNow && !$('s-thread').classList.contains('hidden') && !document.hidden;
+    fresh.forEach(([k, v]) => {
+      if(inThread && peerNow.uid === v.uid) return;
+      if(!document.hidden) return;
+      const body = (dispName(v.uid, v.from || '') || '') + ': ' + (v.text === VOICE_TXT ? Q.t(VOICE_TXT) : String(v.text || '').slice(0, 90)), opt = { body, icon:'icon-192.png', tag:'qasi-dm-' + v.uid, renotify:true };
+      try{ navigator.serviceWorker.ready.then(r => r.showNotification('QASI', opt)).catch(() => { new Notification('QASI', opt); }); }catch(_){ try{ new Notification('QASI', opt); }catch(e){} }
+    });
+  }catch(_){}
+}
 function subMail(){
   subPrefs(); subChatLast(); subSeen();
-  if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { mailData = snap.val() || {}; mailOk = true; refreshMsgs(); }, () => { mailOk = true; refreshMsgs(); });
+  if(!inboxOff) inboxOff = onValue(R('mail/' + me.uid), snap => { const nd = snap.val() || {}; if(mailOk) dmNotify(nd); mailData = nd; mailOk = true; refreshMsgs(); }, () => { mailOk = true; refreshMsgs(); });
   if(!sentOff) sentOff = onValue(R('sent/' + me.uid), snap => { sentData = snap.val() || {}; sentOk = true; refreshMsgs(); }, () => { sentOk = true; refreshMsgs(); });
 }
 function refreshMsgs(){
@@ -4514,6 +4581,7 @@ function renderConvs(){
     const l = c.last, name = c.name || ('@' + c.username);
     const row = convRow(avatarEl(c.uid, name, 'lg'), dispName(c.uid, name) + (pins[c.uid] ? ' 📌' : '') + (isMuted(c.uid) ? ' 🔕' : ''), (l.mine ? 'إنت: ' : '') + l.text, ago(l.t), isUnread(c, rm), () => openThread({ uid:c.uid, name:c.name, username:c.username }));
     sig[c.uid] = l.t; if(convSig && convSig[c.uid] !== l.t) row.classList.add('bump');
+    { const bd = badgeEl(c.uid, true); if(bd) row.querySelector('.cn').append(bd); }
     row._ctx = () => convCtx(c);
     box.append(row);
   });
@@ -4576,7 +4644,7 @@ function delMine(m){
   if(String(m.id).startsWith('l')){ const d = { ...sentData }; delete d[m.id]; sentData = d; refreshMsgs(); return; }
   set(R((m.mine ? 'sent/' : 'mail/') + me.uid + '/' + m.id), null).catch(() => toast('ما انحذفت'));
 }
-function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); }
+function setHead(){ const pr = peerNow; if(!pr) return; const nm = dispName(pr.uid, pr.name || ('@' + pr.username)), sp = mk('span', '', nm); sp.setAttribute('data-noi18n', ''); const h = $('thName'); h.textContent = ''; h.append(avatarEl(pr.uid, pr.name || nm, 'sm'), sp); { const bd = badgeEl(pr.uid, true); if(bd) h.append(bd); } }
 function openThread(peer){
   clearUnr(peer.uid); peerNow = peer; repSt.th = null; paintRep('th'); thSeen = null; evSeen = null; curThm = th0(thmId(peer.uid)); show('s-thread'); $('thMsg').textContent = ''; $('thIn').value = ''; $('thIn').parentNode.classList.remove('has');
   setHead(); $('thQ').value = ''; $('thQ').classList.add('hidden'); applyTheme(thmId(peer.uid), thmId(peer.uid) !== 'dflt');
@@ -4614,7 +4682,7 @@ $('tiDel').onclick = async () => {
   sentData = loc; openMsgs();
 };
 $('tiOpt').onclick = () => { if(!peerNow) return; openMenu([[blockSet[peerNow.uid] ? '✓ محظور' : '🚫 حظر', () => $('tiBlock').click()], ['🚩 بلّغ عن الشخص', () => $('tiRep').click()], ['🗑 حذف المحادثة عندي', () => $('tiDel').click(), true]]); };
-$('thBack').onclick = () => openMsgs();
+$('thBack').onclick = () => { if(rec) recStop(false); openMsgs(); };
 /* ---------- صور الدردشة ---------- */
 const dmImg = {}, dmV = {}, dmVOff = {};
 let pendPic = null, picOnce = false;
@@ -4626,6 +4694,7 @@ function watchV(mid){
 }
 function picBody(m){
   const mid = m.mid;
+  if(m.text === VOICE_TXT) return voiceBody(m);
   if(m.once){
     watchV(mid); const v = dmV[mid];
     const d = mk('div', 'once' + (v ? ' done' : '')), ic = mk('span', 'oi', v === 'gone' ? '✕' : v ? '✓' : '👁');
@@ -4695,6 +4764,79 @@ async function openPic(m){
     showPv(d, m.once, mid);
   }catch(e){ toast(Q.t('ما انفتحت الصورة')); }
 }
+/* ---------- الرسائل الصوتية ---------- */
+const VOICE_TXT = '🎤 رسالة صوتية';
+const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+let vmCur = null;
+function voiceBody(m){
+  const w = mk('div', 'vmsg'), pb = mk('button', 'vplay', '▶'), bars = mk('div', 'vbars'), du = mk('span', 'vdur', '0:00');
+  pb.type = 'button'; du.setAttribute('data-noi18n', '');
+  let seed = 0; for(const ch of String(m.mid)) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  for(let i = 0; i < 26; i++){ seed = (seed * 1103515245 + 12345) >>> 0; const h = 22 + (seed % 78); const b = mk('i'); b.style.height = h + '%'; bars.append(b); }
+  w.append(pb, bars, du);
+  let au = null;
+  const paint = () => { if(!au) return; const d = isFinite(au.duration) ? au.duration : 0, f = d ? au.currentTime / d : 0; bars.style.setProperty('--vp', (f * 100) + '%'); du.textContent = fmtDur(au.paused && !au.currentTime ? d : au.currentTime); };
+  const load = async () => {
+    if(au) return au; let d = dmImg[m.mid]; if(!d){ w.classList.add('ld'); d = await getPic(m.mid); w.classList.remove('ld'); }
+    if(!d){ toast(Q.t('الرسالة الصوتية مو موجودة')); return null; }
+    au = new Audio(d); au.preload = 'auto';
+    au.addEventListener('loadedmetadata', paint); au.addEventListener('timeupdate', paint);
+    au.addEventListener('ended', () => { pb.textContent = '▶'; w.classList.remove('on'); au.currentTime = 0; paint(); });
+    au.addEventListener('pause', () => { pb.textContent = '▶'; w.classList.remove('on'); });
+    au.addEventListener('play', () => { pb.textContent = '❚❚'; w.classList.add('on'); });
+    return au;
+  };
+  pb.onclick = async e => {
+    e.stopPropagation(); const a = await load(); if(!a) return;
+    if(a.paused){ if(vmCur && vmCur !== a) vmCur.pause(); vmCur = a; a.play().catch(() => toast(Q.t('ما اشتغل الصوت'))); } else a.pause();
+  };
+  bars.onclick = async e => { e.stopPropagation(); const a = await load(); if(!a || !isFinite(a.duration)) return; const r = bars.getBoundingClientRect(); let f = (e.clientX - r.left) / r.width; if(getComputedStyle(bars).direction === 'rtl') f = 1 - f; a.currentTime = Math.max(0, Math.min(1, f)) * a.duration; paint(); };
+  if(dmImg[m.mid]) load();
+  return w;
+}
+let rec = null;
+function recUi(on){
+  const bar = $('recBar'); bar.classList.toggle('hidden', !on); $('thIn').parentNode.classList.toggle('hidden', on);
+}
+async function recStart(){
+  if(rec || !peerNow) return;
+  if(!navigator.mediaDevices || !window.MediaRecorder){ toast(Q.t('جوالك ما يدعم تسجيل الصوت')); return; }
+  let st; try{ st = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }catch(_){ toast(Q.t('اسمح للموقع بالمايك من إعدادات المتصفح')); return; }
+  const mt = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'].find(t => { try{ return MediaRecorder.isTypeSupported(t); }catch(_){ return false; } });
+  let mr; try{ mr = new MediaRecorder(st, mt ? { mimeType:mt, audioBitsPerSecond:32000 } : { audioBitsPerSecond:32000 }); }catch(_){ try{ mr = new MediaRecorder(st); }catch(e){ st.getTracks().forEach(t => t.stop()); toast(Q.t('جوالك ما يدعم تسجيل الصوت')); return; } }
+  rec = { mr, st, ch:[], t0:Date.now(), send:false, peer:peerNow, iv:0 };
+  mr.ondataavailable = e => { if(e.data && e.data.size) rec.ch.push(e.data); };
+  mr.onstop = () => recDone();
+  mr.start(250); recUi(true); $('recT').textContent = '0:00';
+  rec.iv = setInterval(() => { if(!rec) return; const s = (Date.now() - rec.t0) / 1000; $('recT').textContent = fmtDur(s); if(s >= 60){ rec.send = true; try{ rec.mr.stop(); }catch(_){} } }, 250);
+  try{ if(navigator.vibrate) navigator.vibrate(20); }catch(_){}
+}
+function recStop(send){ if(!rec) return; rec.send = send; try{ rec.mr.state !== 'inactive' ? rec.mr.stop() : recDone(); }catch(_){ recDone(); } }
+async function recDone(){
+  const r = rec; if(!r) return; rec = null; clearInterval(r.iv); try{ r.st.getTracks().forEach(t => t.stop()); }catch(_){} recUi(false);
+  const dur = (Date.now() - r.t0) / 1000;
+  if(!r.send) return;
+  if(dur < 1){ toast(Q.t('التسجيل قصير مرة')); return; }
+  const blob = new Blob(r.ch, { type:(r.mr.mimeType || 'audio/mp4').split(';')[0] });
+  let data = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = () => ok(''); fr.readAsDataURL(blob); });
+  if(!data.startsWith('data:audio/')) data = data.replace(/^data:[^;,]*/, 'data:audio/mp4');
+  if(data.length > 500000){ toast(Q.t('الرسالة الصوتية طويلة')); return; }
+  await sendVoice(r.peer, data);
+}
+async function sendVoice(peer, data){
+  const t = Date.now(), pr = push(R('dmMedia')), mid = pr.key, text = VOICE_TXT;
+  try{
+    await set(pr, { from:me.uid, to:peer.uid, t, once:false, d:data });
+    const mb = { from:me.name, fromUser:me.username, uid:me.uid, text, t, mid, once:false };
+    try{ await push(R('mail/' + peer.uid), mb); }catch(err){ await set(pr, null).catch(() => {}); throw err; }
+    dmImg[mid] = data;
+    const copy = { to:peer.uid, toName:peer.name || '', toUser:peer.username || '', text, t, mid, once:false };
+    push(R('sent/' + me.uid), copy).catch(() => { sentData = { ...sentData, ['l' + t]: copy }; refreshMsgs(); });
+  }catch(e){ toast(Q.t('ما قدرت أرسل الرسالة الصوتية')); }
+}
+$('thMic').onclick = () => recStart();
+$('recX').onclick = () => recStop(false);
+$('recGo').onclick = () => recStop(true);
 $('thPic').onclick = () => { if(peerNow) $('thPicF').click(); };
 $('thPicF').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if(!f || !peerNow) return;
@@ -5194,7 +5336,7 @@ function cmtUI(box, id, p){
     const fresh = cSeen !== null; 
     btn.innerHTML = ICO.cmt + (es.length ? '<span>' + es.length + '</span>' : '');
     es.forEach(([k, c]) => {
-      const it = mk('div', 'citem' + (fresh && !cSeen.has(k) ? ' new' : '')); const nm = mk('b', '', c.by || '—'); nm.onclick = () => openProfile(c.uid);
+      const it = mk('div', 'citem' + (fresh && !cSeen.has(k) ? ' new' : '')); const nm = mk('b', '', c.by || '—'); nm.onclick = () => openProfile(c.uid); { const bd = badgeEl(c.uid, true); if(bd) nm.append(bd); }
       it.append(nm, mk('span', '', c.text || ''));
       if(c.uid !== me.uid){ const r = mk('button', '', '🚩'); r.onclick = () => askReport({ kind:'k', cid:id + ':' + k, target:c.uid, name:c.by, user:c.byUser, text:c.text || '' }); it.append(r); }
       if(c.uid === me.uid || p.uid === me.uid || isAdmin){ const d = mk('button', '', '🗑'); d.onclick = () => delAnim(it, () => set(R('comments/' + id + '/' + k), null).catch(() => {})); it.append(d); }
@@ -5360,7 +5502,13 @@ $('chatList').addEventListener('click', e => {
   if(!e.target.closest || e.target.closest('button,input,a,.rx,.av,.who,.quote')) return;
   if(!e.target.closest('.cmsg')) return; const l = $('chatList'), at = l.scrollHeight - l.scrollTop - l.clientHeight < 80; l.classList.toggle('names'); if(at) snapEnd(l);
 });
+$('chatBack').onclick = () => openMsgs();
+function paintChatAct(){
+  const day = Date.now() - 864e5, us = new Set(Object.values(chatData).filter(c => c && (c.t || 0) > day).map(c => c.uid)), n = us.size;
+  $('chatAct').textContent = n ? Q.t('شارك اليوم') + ' ' + n : Q.t('كن أول من يكتب اليوم');
+}
 function paintChat(){
+  try{ paintChatAct(); }catch(_){}
   const l = $('chatList'), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 160 || (l._snap && Date.now() - l._snap < 900), st0 = l.scrollTop;
   l.textContent = '';
   const es = Object.entries(chatData).filter(([k, c]) => c && !blockSet[c.uid]).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
