@@ -1179,11 +1179,36 @@
   .hdav .av{box-shadow:0 0 0 2px rgba(var(--w),.14),0 6px 18px rgba(0,0,0,.3)}
   .hbtn{transition:transform .15s,background .2s}.hbtn:active{transform:scale(.9)}
   /* الرسائل */
-  .crow{padding:11px 10px;margin:2px 0;border-radius:20px}
-  .crow:active{background:rgba(var(--w),.09)}
+  #convList .crow{padding:11px 10px;margin:2px 0;border-radius:20px}
+  #convList .crow:active{background:rgba(var(--w),.09)}
   .crow .cn{font-size:16.5px}
   .crow .cmeta i.udot{width:11px;height:11px}
   .crow.unread{background:rgba(var(--ac),.07)}
+  /* ---------- مشاهدة مع بعض ---------- */
+  #wv{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);background:rgba(var(--sol),.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--text);animation:flfade .2s ease both;max-width:640px;margin:0 auto}
+  .wvhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .wvav{width:40px;height:40px;flex:none}
+  .wvn{flex:1;min-width:0}.wvn b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wvn span{font-size:12.5px;color:var(--muted)}
+  .wvx{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--w),.1);font-size:15px;cursor:pointer;flex:none}
+  .wvpl{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;flex:none;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .wvpl iframe,.wvpl video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .wvpl.au{aspect-ratio:auto;background:rgba(var(--w),.06);padding:22px 14px;border:1px solid var(--edge);box-shadow:none}
+  .wvpl.au audio{width:100%;display:block}
+  .wvtap{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+  .wvtap.on{display:grid}
+  .wvtitle{font-weight:800;font-size:15px;margin:10px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wvchat{flex:1;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px 2px}
+  .wvm{max-width:78%;padding:8px 13px;border-radius:18px;background:rgba(var(--w),.09);font-size:14.5px;align-self:flex-start;word-break:break-word;animation:flfade .2s ease both}
+  .wvm.mine{align-self:flex-end;background:linear-gradient(180deg,rgba(var(--ac3),.95),rgba(var(--ac),.9));color:var(--btn)}
+  .wvsys{align-self:center;margin-top:auto;font-size:12.5px;color:var(--muted)}
+  .wvin{display:flex;gap:8px;flex:none;margin:0}
+  .wvin input{flex:1;margin:0;border-radius:99px}
+  .wvin button{width:46px;height:46px;margin:0;padding:0;border-radius:50%;flex:none}
+  .winv{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;top:calc(env(safe-area-inset-top) + 12px);z-index:96;display:flex;align-items:center;gap:10px;padding:12px;border-radius:22px;background:var(--glass2);border:1px solid var(--edge);box-shadow:0 18px 50px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--text);animation:wInvIn .3s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes wInvIn{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+  .winv .wit{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.winv .wit b{display:block;font-size:15px}
+  .winv button{width:auto;margin:0;padding:8px 14px;font-size:13px;border-radius:99px;flex:none}
+  .wpq{margin:0 0 6px;border-radius:14px}
   .crow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>(function(){var H=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
@@ -1664,7 +1689,7 @@ apply();})();</script>
       <div class="sccap"><input id="stCap" maxlength="120" placeholder="أضف تعليق…" autocomplete="off"></div></div>
     <div class="sctext hidden" id="scTextBox"><textarea id="scTa" maxlength="140" rows="3" placeholder="اكتب شي…"></textarea></div>
     <div class="scdots hidden" id="scDots"></div>
-    <div class="scproc hidden" id="stProc"><span data-noi18n>⏳ جاري تجهيز الفيديو…</span><div class="bar"><b id="stProcB"></b></div></div>
+    <div class="scproc hidden" id="stProc"><span>⏳ جاري تجهيز الفيديو…</span><div class="bar"><b id="stProcB"></b></div></div>
     <div class="scbar hidden" id="scBar"><button class="scmine" id="scMine"><span id="scMineAv"></span><span>قصتك</span></button><button class="scsend" id="scGo" aria-label="نشر">➤</button></div>
   </div>
 </div>
@@ -2148,6 +2173,63 @@ apply();})();</script>
 الصوت كبير|Audio too large|Audio demasiado grande|Audio trop lourd|音频太大|ऑडियो बहुत बड़ा है|Áudio muito grande|Звук слишком большой
 انضاف الصوت ✓ (أول ١٠ ثواني)|Audio added ✓ (first 10 seconds)|Audio añadido ✓ (primeros 10 s)|Audio ajouté ✓ (10 premières secondes)|已添加音频 ✓（前10秒）|ऑडियो जोड़ा गया ✓ (पहले 10 सेकंड)|Áudio adicionado ✓ (primeiros 10 s)|Звук добавлен ✓ (первые 10 с)
 ما قدرت أجهّز الصوت|Couldn't prepare the audio|No se pudo preparar el audio|Impossible de préparer l'audio|无法处理音频|ऑडियो तैयार नहीं हो सका|Não foi possível preparar o áudio|Не удалось подготовить звук
+أضف تعليق…|Add a caption…|Añade un texto…|Ajoute une légende…|添加说明…|कैप्शन जोड़ें…|Adicione uma legenda…|Добавьте подпись…
+إغلاق|Close|Cerrar|Fermer|关闭|बंद करें|Fechar|Закрыть
+اكتب شي أول|Write something first|Escribe algo primero|Écris quelque chose d'abord|请先写点什么|पहले कुछ लिखें|Escreva algo primeiro|Сначала напишите что-нибудь
+اكتب شي…|Write something…|Escribe algo…|Écris quelque chose…|写点什么…|कुछ लिखें…|Escreva algo…|Напишите что-нибудь…
+الألبوم|Album|Álbum|Album|相册|एल्बम|Álbum|Альбом
+تصوير|Camera|Cámara|Caméra|拍摄|कैमरा|Câmera|Камера
+فلاش|Flash|Flash|Flash|闪光灯|फ़्लैश|Flash|Вспышка
+قلب الكاميرا|Flip camera|Girar cámara|Retourner la caméra|翻转镜头|कैमरा पलटें|Virar câmera|Сменить камеру
+عرض عريض|Wide view|Vista amplia|Vue large|广角|वाइड व्यू|Visão ampla|Широкий вид
+نشر|Post|Publicar|Publier|发布|पोस्ट करें|Publicar|Опубликовать
+اضغط للصورة · اضغط مطوّلاً للفيديو|Tap for photo · hold for video|Toca para foto · mantén para vídeo|Touche pour photo · maintiens pour vidéo|点按拍照 · 长按录像|फ़ोटो के लिए टैप · वीडियो के लिए दबाए रखें|Toque para foto · segure para vídeo|Нажмите — фото · удерживайте — видео
+اسمح للموقع بالكاميرا من إعدادات المتصفح، أو اختر من الألبوم|Allow camera access in browser settings, or pick from the album|Permite la cámara en los ajustes del navegador o elige del álbum|Autorise la caméra dans les réglages du navigateur ou choisis dans l'album|请在浏览器设置中允许相机，或从相册选择|ब्राउज़र सेटिंग में कैमरा की अनुमति दें, या एल्बम से चुनें|Permita a câmera nas configurações do navegador ou escolha do álbum|Разрешите доступ к камере в настройках браузера или выберите из альбома
+ما قدرت أفتح الكاميرا 📷|Couldn't open the camera 📷|No se pudo abrir la cámara 📷|Impossible d'ouvrir la caméra 📷|无法打开相机 📷|कैमरा नहीं खुल सका 📷|Não foi possível abrir a câmera 📷|Не удалось открыть камеру 📷
+⏳ جاري تجهيز الفيديو…|⏳ Preparing video…|⏳ Preparando vídeo…|⏳ Préparation de la vidéo…|⏳ 正在处理视频…|⏳ वीडियो तैयार हो रहा है…|⏳ Preparando vídeo…|⏳ Подготовка видео…
+الفيديو علق، جرّب فيديو ثاني|Video got stuck, try another one|El vídeo se atascó, prueba otro|La vidéo a bloqué, essaie-en une autre|视频卡住了，换一个试试|वीडियो अटक गया, दूसरा आज़माएँ|O vídeo travou, tente outro|Видео зависло, попробуйте другое
+الفيديو كبير، جرّب أقصر|Video too large, try a shorter one|Vídeo muy grande, prueba uno más corto|Vidéo trop lourde, essaie plus court|视频太大，换个短一点的|वीडियो बहुत बड़ा है, छोटा आज़माएँ|Vídeo muito grande, tente um mais curto|Видео слишком большое, попробуйте короче
+جوالك ما يدعم تجهيز الفيديو|Your phone can't process video|Tu móvil no puede procesar vídeo|Ton téléphone ne peut pas traiter la vidéo|你的手机无法处理视频|आपका फ़ोन वीडियो प्रोसेस नहीं कर सकता|Seu celular não processa vídeo|Ваш телефон не может обработать видео
+جوالك ما يدعم تسجيل الفيديو|Your phone can't record video|Tu móvil no puede grabar vídeo|Ton téléphone ne peut pas enregistrer de vidéo|你的手机无法录制视频|आपका फ़ोन वीडियो रिकॉर्ड नहीं कर सकता|Seu celular não grava vídeo|Ваш телефон не может записывать видео
+ما قدرت أجهّز الفيديو|Couldn't prepare the video|No se pudo preparar el vídeo|Impossible de préparer la vidéo|无法处理视频|वीडियो तैयार नहीं हो सका|Não foi possível preparar o vídeo|Не удалось подготовить видео
+شافها الحين|Seen just now|Visto ahora|Vu à l'instant|刚刚已看|अभी देखा|Visto agora|Просмотрено только что
+أضافها|Added by|Añadido por|Ajouté par|添加者|जोड़ा|Adicionado por|Добавил(а)
+ما انحذفت|Couldn't delete|No se eliminó|Pas supprimé|删除失败|हटाया नहीं गया|Não foi excluído|Не удалено
+انشال ✓|Removed ✓|Quitado ✓|Retiré ✓|已移除 ✓|हटाया गया ✓|Removido ✓|Убрано ✓
+ما في محظورين ✓|No blocked users ✓|No hay usuarios bloqueados ✓|Aucun utilisateur bloqué ✓|没有屏蔽的用户 ✓|कोई ब्लॉक किया उपयोगकर्ता नहीं ✓|Nenhum usuário bloqueado ✓|Нет заблокированных ✓
+🚫 المحظورون|🚫 Blocked|🚫 Bloqueados|🚫 Bloqués|🚫 已屏蔽|🚫 ब्लॉक किए गए|🚫 Bloqueados|🚫 Заблокированные
+🏅 لقب|🏅 Badge|🏅 Insignia|🏅 Badge|🏅 徽章|🏅 बैज|🏅 Selo|🏅 Значок
+✦ ادمن (ذهبي وأحمر)|✦ Admin (gold & red)|✦ Admin (oro y rojo)|✦ Admin (or et rouge)|✦ 管理员（金红）|✦ एडमिन (सुनहरा-लाल)|✦ Admin (dourado e vermelho)|✦ Админ (золото и красный)
+✦ مشرف (ذهبي)|✦ Moderator (gold)|✦ Moderador (oro)|✦ Modérateur (or)|✦ 版主（金）|✦ मॉडरेटर (सुनहरा)|✦ Moderador (dourado)|✦ Модератор (золото)
+✦ مميز (أحمر)|✦ Featured (red)|✦ Destacado (rojo)|✦ Vedette (rouge)|✦ 精选（红）|✦ फ़ीचर्ड (लाल)|✦ Destaque (vermelho)|✦ Избранный (красный)
+✏️ لقب مخصص…|✏️ Custom badge…|✏️ Insignia personalizada…|✏️ Badge personnalisé…|✏️ 自定义徽章…|✏️ कस्टम बैज…|✏️ Selo personalizado…|✏️ Свой значок…
+✖ إزالة اللقب|✖ Remove badge|✖ Quitar insignia|✖ Retirer le badge|✖ 移除徽章|✖ बैज हटाएँ|✖ Remover selo|✖ Убрать значок
+اكتب اللقب (لين 18 حرف)|Type the badge (up to 18 characters)|Escribe la insignia (hasta 18 caracteres)|Écris le badge (18 caractères max)|输入徽章（最多18个字符）|बैज लिखें (18 अक्षर तक)|Digite o selo (até 18 caracteres)|Введите значок (до 18 символов)
+ادمن|Admin|Admin|Admin|管理员|एडमिन|Admin|Админ
+مشرف|Moderator|Moderador|Modérateur|版主|मॉडरेटर|Moderador|Модератор
+مميز|Featured|Destacado|Vedette|精选|फ़ीचर्ड|Destaque|Избранный
+أحمر|Red|Rojo|Rouge|红色|लाल|Vermelho|Красный
+ذهبي وأحمر|Gold & red|Oro y rojo|Or et rouge|金红|सुनहरा-लाल|Dourado e vermelho|Золото и красный
+شاهد مع مين؟|Watch with who?|¿Ver con quién?|Regarder avec qui ?|和谁一起看？|किसके साथ देखें?|Assistir com quem?|Смотреть с кем?
+ابحث عن صديق…|Search for a friend…|Busca a un amigo…|Cherche un ami…|搜索好友…|दोस्त खोजें…|Procure um amigo…|Найдите друга…
+ما لقيت أحد|No one found|No se encontró a nadie|Personne trouvé|没有找到|कोई नहीं मिला|Ninguém encontrado|Никого не найдено
+عندك مشاهدة شغالة|You already have a watch party on|Ya tienes una sesión activa|Tu as déjà une séance en cours|你已有进行中的一起看|आपकी एक वॉच पार्टी पहले से चल रही है|Você já tem uma sessão ativa|У вас уже идёт совместный просмотр
+ما قدرت أرسل الدعوة|Couldn't send the invite|No se pudo enviar la invitación|Impossible d'envoyer l'invitation|无法发送邀请|न्योता नहीं भेज सका|Não foi possível enviar o convite|Не удалось отправить приглашение
+يدعوك تشاهدون مع بعض 👥|invites you to watch together 👥|te invita a ver juntos 👥|t'invite à regarder ensemble 👥|邀请你一起看 👥|आपको साथ देखने बुला रहा है 👥|convida você para assistir junto 👥|приглашает посмотреть вместе 👥
+رفض|Decline|Rechazar|Refuser|拒绝|मना करें|Recusar|Отклонить
+قبول|Accept|Aceptar|Accepter|接受|स्वीकार करें|Aceitar|Принять
+الدعوة انتهت|The invite expired|La invitación expiró|L'invitation a expiré|邀请已过期|न्योता खत्म हो गया|O convite expirou|Приглашение истекло
+▶ اضغط للمزامنة|▶ Tap to sync|▶ Toca para sincronizar|▶ Touche pour synchroniser|▶ 点击同步|▶ सिंक के लिए टैप करें|▶ Toque para sincronizar|▶ Нажмите для синхронизации
+استنى صديقك يوافق|Wait for your friend to accept|Espera a que tu amigo acepte|Attends que ton ami accepte|等待好友接受|दोस्त के स्वीकार करने तक रुकें|Espere seu amigo aceitar|Подождите, пока друг примет
+ما انرسلت|Not sent|No enviado|Non envoyé|未发送|नहीं भेजा गया|Não enviado|Не отправлено
+انتهت المشاهدة|Watch party ended|La sesión terminó|La séance est terminée|一起看已结束|वॉच पार्टी खत्म हुई|A sessão terminou|Совместный просмотр завершён
+صديقك ما قبل الدعوة|Your friend declined|Tu amigo rechazó|Ton ami a refusé|好友拒绝了邀请|आपके दोस्त ने मना कर दिया|Seu amigo recusou|Друг отклонил приглашение
+تشاهدون مع بعض 👥|Watching together 👥|Viendo juntos 👥|Vous regardez ensemble 👥|正在一起看 👥|साथ देख रहे हैं 👥|Assistindo juntos 👥|Смотрите вместе 👥
+بانتظار الموافقة…|Waiting for them to accept…|Esperando que acepte…|En attente d'acceptation…|等待对方接受…|स्वीकार का इंतज़ार…|Aguardando aceitar…|Ожидание ответа…
+اكتبوا تعليقاتكم هنا 💬|Chat about it here 💬|Comenten aquí 💬|Discutez ici 💬|在这里聊天 💬|यहाँ बात करें 💬|Comentem aqui 💬|Обсуждайте здесь 💬
+ما قدرت أحمّل يوتيوب|Couldn't load YouTube|No se pudo cargar YouTube|Impossible de charger YouTube|无法加载 YouTube|YouTube लोड नहीं हो सका|Não foi possível carregar o YouTube|Не удалось загрузить YouTube
+👥 شاهد مع صديق|👥 Watch with a friend|👥 Ver con un amigo|👥 Regarder avec un ami|👥 和好友一起看|👥 दोस्त के साथ देखें|👥 Assistir com um amigo|👥 Смотреть с другом
+شاهد مع صديق|Watch with a friend|Ver con un amigo|Regarder avec un ami|和好友一起看|दोस्त के साथ देखें|Assistir com um amigo|Смотреть с другом
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -2567,7 +2649,7 @@ const okH = x => isAdmin ? (x.length > 0 && x.length <= 40 && !/[\s.$#\[\]\/]/.t
 function flashGo(){ const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'هلق'; if(s < 3600) return Math.floor(s/60) + ' د'; if(s < 86400) return Math.floor(s/3600) + ' س'; return Math.floor(s/86400) + ' يوم'; };
-function offAll(){ mailOk = sentOk = clipsOk = songsOk = false; try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [badgesOff, storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); badgesOff = storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; badgeData = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
+function offAll(){ mailOk = sentOk = clipsOk = songsOk = false; try{ wInvOff && wInvOff(); }catch(_){} wInvOff = null; try{ wClose(true); }catch(_){} try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [badgesOff, storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); badgesOff = storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; badgeData = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
 function openAuth(mode){
@@ -3259,7 +3341,7 @@ function openHome(first){
   if(!followOff) followOff = onValue(R('follows/' + me.uid), snap => { followSet = snap.val() || {}; if(homeMode === 'fol') renderPosts(); }, () => {});
   if(!saveOff) saveOff = onValue(R('saves/' + me.uid), snap => { saveSet = snap.val() || {}; renderPosts(); renderProfPosts(); if(profMode === 'saved' && curScreen === 's-profile') loadSaved(); }, () => {});
   if(!blocksOff) blocksOff = onValue(R('blocks/' + me.uid), snap => { blockSet = snap.val() || {}; renderPosts(); renderProfPosts(); renderClips(); renderSongs(); renderBlocked(); }, () => {});
-  subMail(); subNotifs();
+  subMail(); subNotifs(); subWInv();
   if(!likesOff) likesOff = onValue(R('likes'), snap => { likesData = snap.val() || {}; if(!likesReady){ likesReady = true; rescoreNow = true; } renderPosts(); renderProfPosts(); }, () => {});
   if(!reactsOff) reactsOff = onValue(R('reacts'), snap => {
     reactsData = snap.val() || {};
@@ -3841,7 +3923,7 @@ function badgeMenu(uid){
     ['✦ مشرف (ذهبي)', () => put('مشرف', 'gold')],
     ['✦ مميز (أحمر)', () => put('مميز', 'red')],
     ['✏️ لقب مخصص…', () => {
-      const t = String(prompt('اكتب اللقب (لين 18 حرف)') || '').trim().slice(0, 18); if(!t) return;
+      const t = String(prompt(Q.t('اكتب اللقب (لين 18 حرف)')) || '').trim().slice(0, 18); if(!t) return;
       setTimeout(() => openMenu([['ذهبي', () => put(t, 'gold')], ['أحمر', () => put(t, 'red')], ['ذهبي وأحمر', () => put(t, 'mix')]]), 120);
     }],
     ...(badgeData[uid] ? [['✖ إزالة اللقب', () => set(R('badges/' + uid), null).then(() => toast('انشال ✓')).catch(() => toast('ما تم')), true]] : [])
@@ -3955,6 +4037,8 @@ function renderClips(){
     if(x.title) cap.append(mk('div', 'ctitle', x.title));
     if(x.desc) cap.append(mk('div', 'cdesc', x.desc));
     const tg = tagsEl(x.tags); if(tg) cap.append(tg);
+    { const wb = mk('button', '', '👥'); wb.title = 'شاهد مع صديق'; wb.style.cssText = 'width:auto;margin:0;padding:3px 10px;font-size:12px;background:#000a;color:var(--gold2);border:1px solid rgba(var(--ac),.53)';
+      wb.onclick = e => { e.stopPropagation(); wPick({ kind:x.kind, ref:x.ref, url:x.url, title:x.title || '', au:false }); }; row.append(wb); }
     el.append(mk('div', 'play', '▶'), cap); feed.append(el); clipObs.observe(el);
   });
 }
@@ -4181,6 +4265,164 @@ function refreshMsgs(){
   if(vis('s-msg')) renderConvs();
   if(vis('s-thread') && peerNow) renderThread(false);
   const rm = readMap(); $('tabs').querySelector('[data-t="s-msg"]').classList.toggle('dot', convs().some(c => isUnread(c, rm)));
+}
+
+/* ---------- مشاهدة مع بعض ---------- */
+let wOff = null, wInvOff = null, WS = null, wSkew = 0, wApplyUntil = 0, wP = null, wLast = null, wInvSeen = {}, wTapT = 0, ytApiP = null;
+try{ onValue(R('.info/serverTimeOffset'), s => { wSkew = s.val() || 0; }); }catch(_){}
+const wNow = () => Date.now() + wSkew;
+const ytApi = () => ytApiP || (ytApiP = new Promise((ok, no) => {
+  if(window.YT && window.YT.Player) return ok(window.YT);
+  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { try{ prev && prev(); }catch(_){} ok(window.YT); };
+  const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = () => { ytApiP = null; no(); }; document.head.append(sc);
+}));
+async function wNameOf(uid){
+  if(dirMem[uid]) return dirMem[uid];
+  const d = (typeof dir !== 'undefined' && dir) ? dir.find(x => x.uid === uid) : null;
+  if(d) return dirMem[uid] = { name:d.name, username:d.username };
+  try{ dirMem[uid] = (await get(R('directory/' + uid))).val() || {}; }catch(_){ dirMem[uid] = {}; }
+  return dirMem[uid];
+}
+function wPick(item){
+  const old = $('wPick'); if(old) old.remove();
+  const bg = mk('div', 'flsb'); bg.id = 'wPick'; const sh = mk('div', 'flsh'), hd = mk('div', 'flhd'), t = mk('b', '', 'شاهد مع مين؟'), x = mk('div', 'flx', '✕'), q = mk('input', 'wpq'), list = mk('div', 'fllist');
+  q.placeholder = 'ابحث عن صديق…'; q.autocomplete = 'off';
+  const close = () => bg.remove(); x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  hd.append(t, x); sh.append(hd, mk('div', 'pad'), list); sh.children[1].append(q); bg.append(sh); document.body.append(bg);
+  const all = ((typeof dir !== 'undefined' && dir) ? dir : []).filter(u => u.uid !== me.uid && !blockSet[u.uid]);
+  const paint = () => {
+    const s = norm(q.value.replace(/^@/, '')); list.textContent = '';
+    let arr = all.filter(u => !s || norm(u.name || '').includes(s) || norm(u.username || '').startsWith(s));
+    arr.sort((a, b) => (followSet[b.uid] ? 1 : 0) - (followSet[a.uid] ? 1 : 0));
+    if(!s) arr = arr.filter(u => followSet[u.uid]).concat(arr.filter(u => !followSet[u.uid])).slice(0, 40); else arr = arr.slice(0, 40);
+    if(!arr.length){ list.append(mk('p', 'flempty', 'ما لقيت أحد')); return; }
+    arr.forEach(u => {
+      const row = mk('div', 'flrow'), nm = mk('div', 'fln'), b = mk('b', '', u.name || '—'), un = mk('span', '', '@' + (u.username || ''));
+      b.setAttribute('data-noi18n', ''); un.setAttribute('data-noi18n', ''); nm.append(b, un); row.append(avatarEl(u.uid, u.name || '', 'sm'), nm);
+      row.onclick = () => { close(); wInvite(u.uid, item); }; list.append(row);
+    });
+  };
+  q.oninput = paint; paint();
+}
+async function wInvite(to, item){
+  if(WS){ toast(Q.t('عندك مشاهدة شغالة')); return; }
+  const room = push(R('watch')).key, body = { a:me.uid, b:to, kind:item.kind, title:String(item.title || '').slice(0, 80), t:serverTimestamp() };
+  if(item.kind === 'yt') body.ref = item.ref; else { body.url = item.url; if(item.au) body.au = true; }
+  try{
+    await set(R('watch/' + room), body);
+    await set(R('winv/' + to + '/' + room), { from:me.uid, name:me.name, title:body.title, t:serverTimestamp() });
+  }catch(err){ toast(Q.t('ما قدرت أرسل الدعوة')); try{ set(R('watch/' + room), null); }catch(_){} return; }
+  wOpen(room);
+}
+function subWInv(){
+  if(wInvOff || !me) return;
+  wInvOff = onValue(R('winv/' + me.uid), snap => {
+    const d = snap.val() || {};
+    Object.entries(d).forEach(([room, v]) => {
+      if(!v || wInvSeen[room]) return; wInvSeen[room] = 1;
+      if(blockSet[v.from] || wNow() - (v.t || 0) > 10 * 60e3){ set(R('winv/' + me.uid + '/' + room), null).catch(() => {}); return; }
+      wInvAsk(room, v);
+    });
+  }, () => {});
+}
+function wInvAsk(room, v){
+  const old = $('wInv'); if(old) old.remove();
+  const c = mk('div', 'winv'); c.id = 'wInv';
+  const tx = mk('div', 'wit'), nb = mk('b', '', v.name || '—'), ln = mk('span', '', Q.t('يدعوك تشاهدون مع بعض 👥') + (v.title ? ' · ' + v.title : ''));
+  nb.setAttribute('data-noi18n', ''); ln.setAttribute('data-noi18n', ''); tx.append(nb, ln);
+  const no = mk('button', 'ghost', 'رفض'), ok = mk('button', '', 'قبول');
+  const gone = () => { c.remove(); set(R('winv/' + me.uid + '/' + room), null).catch(() => {}); };
+  no.onclick = () => { gone(); set(R('watch/' + room + '/end'), true).catch(() => {}); };
+  ok.onclick = async () => {
+    gone(); if(WS){ toast(Q.t('عندك مشاهدة شغالة')); return; }
+    try{ await set(R('watch/' + room + '/ok'), true); wOpen(room); }catch(_){ toast(Q.t('الدعوة انتهت')); }
+  };
+  c.append(avatarEl(v.from, v.name || '', 'sm'), tx, no, ok); document.body.append(c);
+  try{ if(navigator.vibrate) navigator.vibrate(30); }catch(_){}
+  if(document.hidden && pushOn()){ try{ navigator.serviceWorker.ready.then(r => r.showNotification('QASI', { body:(v.name || '') + ' ' + Q.t('يدعوك تشاهدون مع بعض 👥'), icon:'icon-192.png', tag:'qasi-w-' + room })).catch(() => {}); }catch(_){} }
+  setTimeout(() => { if(c.isConnected) c.remove(); }, 60e3);
+}
+function wUi(){
+  const o = mk('div'); o.id = 'wv';
+  o.innerHTML = '<div class="wvhd"><div class="wvav"></div><div class="wvn"><b data-noi18n></b><span></span></div><div class="wvx">✕</div></div><div class="wvpl"><div class="wvtap">▶ اضغط للمزامنة</div></div><div class="wvtitle" data-noi18n></div><div class="wvchat"></div><form class="wvin"><input maxlength="200" autocomplete="off" placeholder="اكتب شي…"><button>➤</button></form>';
+  document.body.append(o); return o;
+}
+async function wOpen(room){
+  wClose(true); try{ stopClips(); }catch(_){}
+  const o = wUi(); WS = { room, ok:false, st:null, fr:null, built:false };
+  o.querySelector('.wvx').onclick = () => wEnd();
+  o.querySelector('.wvtap').onclick = () => { o.querySelector('.wvtap').classList.remove('on'); if(WS && WS.st) wApply(WS.st, true); else if(wP) wP.play(); };
+  o.querySelector('.wvin').onsubmit = e => {
+    e.preventDefault(); const i = o.querySelector('.wvin input'), t = i.value.trim(); if(!t || !WS) return;
+    if(!WS.ok){ toast(Q.t('استنى صديقك يوافق')); return; }
+    i.value = ''; push(R('watch/' + room + '/m'), { uid:me.uid, text:t.slice(0, 200), t:serverTimestamp() }).catch(() => toast(Q.t('ما انرسلت')));
+  };
+  wOff = onValue(R('watch/' + room), snap => {
+    const v = snap.val();
+    if(!WS || WS.room !== room) return;
+    if(!v || v.end){ const was = WS.ok; wClose(false); toast(Q.t(!v || was ? 'انتهت المشاهدة' : 'صديقك ما قبل الدعوة')); return; }
+    const fr = v.a === me.uid ? v.b : v.a;
+    if(!WS.fr){ WS.fr = fr; wNameOf(fr).then(d => { if(!WS || WS.fr !== fr) return; o.querySelector('.wvn b').textContent = d.name || '—'; const av = o.querySelector('.wvav'); av.textContent = ''; av.append(avatarEl(fr, d.name || '', 'sm')); }); }
+    WS.ok = !!v.ok; WS.host = v.a === me.uid;
+    o.querySelector('.wvn span').textContent = Q.t(WS.ok ? 'تشاهدون مع بعض 👥' : 'بانتظار الموافقة…');
+    o.querySelector('.wvtitle').textContent = v.title || '';
+    if(!WS.built){ WS.built = true; wBuild(o.querySelector('.wvpl'), v); }
+    if(v.st && (!WS.st || v.st.at !== WS.st.at || v.st.by !== WS.st.by)){ WS.st = v.st; if(v.st.by !== me.uid) wApply(v.st, false); }
+    wMsgs(o.querySelector('.wvchat'), v.m || {});
+  }, () => { if(WS && WS.room === room){ wClose(false); toast(Q.t('انتهت المشاهدة')); } });
+}
+function wMsgs(box, m){
+  const arr = Object.values(m).filter(x => x && x.text).sort((a, b) => (a.t || 0) - (b.t || 0)).slice(-60), key = arr.length + ':' + (arr.length ? arr[arr.length - 1].t : 0);
+  if(box.dataset.k === key) return; box.dataset.k = key; box.textContent = '';
+  if(!arr.length) box.append(mk('div', 'wvsys', 'اكتبوا تعليقاتكم هنا 💬'));
+  arr.forEach(x => { const b = mk('div', 'wvm' + (x.uid === me.uid ? ' mine' : ''), x.text); b.setAttribute('data-noi18n', ''); box.append(b); });
+  box.scrollTop = box.scrollHeight;
+}
+function wBuild(pl, v){
+  const onLocal = () => { if(Date.now() < wApplyUntil || !WS || !WS.ok || !wP) return; wPush(); };
+  if(v.kind === 'yt'){
+    const host = mk('div'); pl.append(host);
+    ytApi().then(Y => {
+      if(!WS || !pl.isConnected) return;
+      const p = new Y.Player(host, { host:'https://www.youtube-nocookie.com', videoId:v.ref, width:'100%', height:'100%', playerVars:{ playsinline:1, rel:0, modestbranding:1 },
+        events:{ onReady:() => { if(WS && WS.st) wApply(WS.st, false); }, onStateChange:e => { if(e.data === 1 || e.data === 2 || e.data === 0) onLocal(); } } });
+      wP = { cur:() => { try{ return p.getCurrentTime() || 0; }catch(_){ return 0; } }, playing:() => { try{ return p.getPlayerState() === 1; }catch(_){ return false; } },
+        play:() => { try{ p.playVideo(); }catch(_){} }, pause:() => { try{ p.pauseVideo(); }catch(_){} }, seek:t => { try{ p.seekTo(t, true); }catch(_){} }, kill:() => { try{ p.destroy(); }catch(_){} } };
+    }).catch(() => toast(Q.t('ما قدرت أحمّل يوتيوب')));
+  } else {
+    pl.classList.toggle('au', !!v.au);
+    const m = document.createElement(v.au ? 'audio' : 'video'); m.src = v.url; m.controls = true; m.playsInline = true; m.setAttribute('playsinline', ''); m.preload = 'auto'; pl.append(m);
+    ['play', 'pause', 'seeked', 'ended'].forEach(ev => m.addEventListener(ev, onLocal));
+    m.addEventListener('loadedmetadata', () => { if(WS && WS.st) wApply(WS.st, false); }, { once:true });
+    wP = { cur:() => m.currentTime || 0, playing:() => !m.paused && !m.ended, play:() => { const r = m.play(); if(r && r.catch) r.catch(() => wNeedTap()); }, pause:() => m.pause(), seek:t => { try{ m.currentTime = t; }catch(_){} }, kill:() => { try{ m.pause(); m.removeAttribute('src'); m.load(); }catch(_){} } };
+  }
+}
+function wNeedTap(){ const t = document.querySelector('#wv .wvtap'); if(t) t.classList.add('on'); }
+function wPush(){
+  const p = wP.playing(), pos = Math.max(0, wP.cur());
+  if(wLast){ const exp = wLast.p ? wLast.pos + (Date.now() - wLast.lt) / 1000 : wLast.pos; if(wLast.p === p && Math.abs(exp - pos) < 1.2) return; }
+  wLast = { p, pos, lt:Date.now() };
+  set(R('watch/' + WS.room + '/st'), { p, pos, at:serverTimestamp(), by:me.uid }).catch(() => {});
+}
+function wApply(st, gesture){
+  if(!wP) return;
+  const target = Math.max(0, st.p ? st.pos + Math.max(0, wNow() - st.at) / 1000 : st.pos);
+  wApplyUntil = Date.now() + 1300; wLast = { p:st.p, pos:target, lt:Date.now() };
+  if(Math.abs(wP.cur() - target) > .8) wP.seek(target);
+  if(st.p){ wP.play(); clearTimeout(wTapT); wTapT = setTimeout(() => { if(WS && wP && !wP.playing() && WS.st && WS.st.p) wNeedTap(); }, 1800); }
+  else wP.pause();
+  if(gesture){ const t = document.querySelector('#wv .wvtap'); if(t) t.classList.remove('on'); }
+}
+function wEnd(){
+  if(!WS) return; const { room, host, ok, fr } = WS;
+  set(R('watch/' + room + '/end'), true).catch(() => {});
+  if(host){ setTimeout(() => set(R('watch/' + room), null).catch(() => {}), 1500); if(!ok && fr) set(R('winv/' + fr + '/' + room), null).catch(() => {}); }
+  wClose(false);
+}
+function wClose(silent){
+  try{ wOff && wOff(); }catch(_){} wOff = null; clearTimeout(wTapT);
+  try{ wP && wP.kill(); }catch(_){} wP = null; wLast = null; WS = null;
+  const o = $('wv'); if(o) o.remove();
 }
 
 /* ---------- قائمة الضغطة الطويلة على المحادثة ---------- */
@@ -4831,6 +5073,10 @@ function renderSongs(){
       box.append(f);
     }
     const tg = tagsEl(x.tags); if(tg) box.append(tg);
+    if(isFile || x.kind === 'yt'){
+      const wb = mk('button', 'ghost', '👥 شاهد مع صديق'); wb.style.cssText = 'width:auto;padding:4px 12px;font-size:12px;margin-top:8px;margin-inline-end:6px';
+      wb.onclick = () => wPick({ kind:isFile ? 'file' : 'yt', ref:x.ref, url:x.url, title:x.title || '', au:isFile }); box.appendChild(wb);
+    }
     if(x.uid === me.uid || isAdmin){
       const d = mk('button', 'ghost', '🗑 حذف'); d.style.cssText = 'width:auto;padding:4px 12px;font-size:12px;margin-top:8px';
       d.onclick = () => { if(confirm('تحذف الأغنية؟')){ delFile(x.path); set(R('songs/' + id), null).catch(() => {}); } }; box.appendChild(d);
