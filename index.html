@@ -1209,6 +1209,16 @@
   .winv .wit{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.winv .wit b{display:block;font-size:15px}
   .winv button{width:auto;margin:0;padding:8px 14px;font-size:13px;border-radius:99px;flex:none}
   .wpq{margin:0 0 6px;border-radius:14px}
+  .wlpad{padding:4px 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:10px}
+  .wlhint{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .wlrow{display:flex;gap:8px}.wlrow input{flex:1;margin:0;border-radius:14px}.wlrow button{width:48px;margin:0;padding:0;border-radius:14px;flex:none}
+  .wlprev:empty{display:none}
+  .wlprev{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:rgba(var(--w),.06);border:1px solid var(--edge);animation:flfade .2s ease both}
+  .wlprev img{width:112px;height:63px;object-fit:cover;border-radius:10px;flex:none;background:rgba(var(--w),.08)}
+  .wlprev b{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .wlprev .wlbad{margin:0 6px;font-size:13.5px;color:#ff6b6b}
+  .wlpad > button:last-child{margin:2px 0 0}
+  .wlpad > button:disabled{opacity:.45}
   .crow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>(function(){var H=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
@@ -1452,13 +1462,13 @@ apply();})();</script>
   </section>
 
   <section id="s-msg" class="screen hidden">
-    <div class="topbar"><span class="sp" style="flex:0 0 42px"></span><h2>الرسائل</h2><button class="back" id="msgNew" aria-label="رسالة جديدة"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
+    <div class="topbar"><button class="back" id="msgWatch" aria-label="شاهد مع صديق"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="3"/><path d="M10 8.2v5.6l4.6-2.8z"/><path d="M8 21h8"/></svg></button><h2>الرسائل</h2><button class="back" id="msgNew" aria-label="رسالة جديدة"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
     <input id="msgQ" class="msgq" placeholder="🔍 ابحث عن شخص أو محادثة…" autocomplete="off" maxlength="30">
     <div id="convList" class="convlist"></div>
   </section>
 
   <section id="s-thread" class="screen hidden">
-    <div class="topbar"><button class="back" id="thBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="thName" style="cursor:pointer"></h2><span class="sp" style="flex:0 0 42px"></span></div>
+    <div class="topbar"><button class="back" id="thBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="thName" style="cursor:pointer"></h2><button class="back" id="thWatch" aria-label="شاهد مع صديق"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="3"/><path d="M10 8.2v5.6l4.6-2.8z"/><path d="M8 21h8"/></svg></button></div>
     <input id="thQ" class="msgq hidden" placeholder="🔍 بحث في المحادثة…" autocomplete="off" maxlength="30">
     <div id="thWrap" class="thwrap"><div id="thList" class="chatlist thlist"></div></div>
     <div class="cbar">
@@ -2230,6 +2240,12 @@ apply();})();</script>
 ما قدرت أحمّل يوتيوب|Couldn't load YouTube|No se pudo cargar YouTube|Impossible de charger YouTube|无法加载 YouTube|YouTube लोड नहीं हो सका|Não foi possível carregar o YouTube|Не удалось загрузить YouTube
 👥 شاهد مع صديق|👥 Watch with a friend|👥 Ver con un amigo|👥 Regarder avec un ami|👥 和好友一起看|👥 दोस्त के साथ देखें|👥 Assistir com um amigo|👥 Смотреть с другом
 شاهد مع صديق|Watch with a friend|Ver con un amigo|Regarder avec un ami|和好友一起看|दोस्त के साथ देखें|Assistir com um amigo|Смотреть с другом
+شاهد مع صديق 👥|Watch with a friend 👥|Ver con un amigo 👥|Regarder avec un ami 👥|和好友一起看 👥|दोस्त के साथ देखें 👥|Assistir com um amigo 👥|Смотреть с другом 👥
+أرسل الدعوة|Send invite|Enviar invitación|Envoyer l'invitation|发送邀请|न्योता भेजें|Enviar convite|Отправить приглашение
+الصق رابط يوتيوب…|Paste a YouTube link…|Pega un enlace de YouTube…|Colle un lien YouTube…|粘贴 YouTube 链接…|YouTube लिंक पेस्ट करें…|Cole um link do YouTube…|Вставьте ссылку YouTube…
+الصق رابط أي فيديو يوتيوب وشاهدوه مع بعض بنفس اللحظة|Paste any YouTube link and watch it together in sync|Pega cualquier enlace de YouTube y véanlo juntos a la vez|Colle n'importe quel lien YouTube et regardez-le ensemble en même temps|粘贴任意 YouTube 链接，一起同步观看|कोई भी YouTube लिंक पेस्ट करें और साथ में एक ही पल देखें|Cole qualquer link do YouTube e assistam juntos ao mesmo tempo|Вставьте любую ссылку YouTube и смотрите вместе синхронно
+هذا مو رابط يوتيوب|That's not a YouTube link|Ese no es un enlace de YouTube|Ce n'est pas un lien YouTube|这不是 YouTube 链接|यह YouTube लिंक नहीं है|Esse não é um link do YouTube|Это не ссылка YouTube
+الصق الرابط بإيدك|Paste the link manually|Pega el enlace manualmente|Colle le lien à la main|请手动粘贴链接|लिंक खुद पेस्ट करें|Cole o link manualmente|Вставьте ссылку вручную
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -4425,6 +4441,30 @@ function wClose(silent){
   const o = $('wv'); if(o) o.remove();
 }
 
+function wLink(to){
+  const old = $('wLink'); if(old) old.remove();
+  const bg = mk('div', 'flsb'); bg.id = 'wLink'; const sh = mk('div', 'flsh'), hd = mk('div', 'flhd'), t = mk('b', '', 'شاهد مع صديق 👥'), x = mk('div', 'flx', '✕'), pad = mk('div', 'wlpad');
+  const row = mk('div', 'wlrow'), inp = mk('input'), paste = mk('button', 'ghost', '📋'), prev = mk('div', 'wlprev'), go = mk('button', '', to ? 'أرسل الدعوة' : 'التالي');
+  inp.placeholder = 'الصق رابط يوتيوب…'; inp.autocomplete = 'off'; inp.inputMode = 'url'; paste.type = 'button'; go.disabled = true;
+  const close = () => bg.remove(); x.onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  row.append(inp, paste); pad.append(mk('p', 'wlhint', 'الصق رابط أي فيديو يوتيوب وشاهدوه مع بعض بنفس اللحظة'), row, prev, go);
+  hd.append(t, x); sh.append(hd, pad); bg.append(sh); document.body.append(bg); setTimeout(() => inp.focus(), 250);
+  let cur = null, tk = 0;
+  const check = async () => {
+    const m = inp.value.trim().match(YT), my = ++tk; prev.textContent = ''; go.disabled = !m; cur = null;
+    if(!m){ if(inp.value.trim()) prev.append(mk('p', 'wlbad', 'هذا مو رابط يوتيوب')); return; }
+    cur = { kind:'yt', ref:m[1], title:'' };
+    const im = mk('img'); im.src = 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg'; im.alt = ''; const tt = mk('b', '', '…'); tt.setAttribute('data-noi18n', ''); prev.append(im, tt);
+    try{ const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + m[1])); const j = await r.json(); if(my !== tk) return; cur.title = String(j.title || '').slice(0, 80); tt.textContent = cur.title || ''; }
+    catch(_){ if(my === tk) tt.textContent = ''; }
+  };
+  inp.oninput = check;
+  paste.onclick = async () => { try{ inp.value = await navigator.clipboard.readText(); check(); }catch(_){ toast(Q.t('الصق الرابط بإيدك')); inp.focus(); } };
+  go.onclick = () => { if(!cur) return; close(); if(to) wInvite(to, cur); else wPick(cur); };
+  inp.onkeydown = e => { if(e.key === 'Enter' && !go.disabled) go.click(); };
+}
+$('msgWatch').onclick = () => wLink(null);
+$('thWatch').onclick = () => { if(peerNow && peerNow.uid) wLink(peerNow.uid); };
 /* ---------- قائمة الضغطة الطويلة على المحادثة ---------- */
 function chatPrev(c){
   const name = dispName(c.uid, c.name || ('@' + c.username)), box = mk('div', 'cxchat'), hd = mk('div', 'cxch'), nm = mk('span', '', name); nm.setAttribute('data-noi18n', '');
